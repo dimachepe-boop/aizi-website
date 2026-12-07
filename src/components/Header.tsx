@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import { useState } from 'react'
 
 export default function Header() {
@@ -10,8 +11,15 @@ export default function Header() {
     <header className="fixed top-0 w-full z-50 bg-slate-900/80 backdrop-blur-md border-b border-slate-800">
       <nav className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
-          <Link href="/" className="text-2xl font-bold gradient-text">
-            Azi
+          <Link href="/" className="flex items-center gap-3">
+            <Image 
+              src="/logo.png" 
+              alt="Aizi Logo" 
+              width={40} 
+              height={40}
+              className="rounded-xl"
+            />
+            <span className="text-2xl font-bold text-white">Aizi</span>
           </Link>
 
           <div className="hidden md:flex items-center gap-8">
@@ -19,13 +27,13 @@ export default function Header() {
               href="/hub" 
               className="text-slate-300 hover:text-white transition-colors"
             >
-              Azi Hub
+              Aizi Hub
             </Link>
             <Link 
               href="/lab" 
               className="text-slate-300 hover:text-white transition-colors"
             >
-              Azi Lab
+              Aizi Lab
             </Link>
             <Link 
               href="/#contact" 
@@ -47,8 +55,8 @@ export default function Header() {
 
         {isMenuOpen && (
           <div className="md:hidden mt-4 pb-4 flex flex-col gap-4">
-            <Link href="/hub" className="text-slate-300 hover:text-white">Azi Hub</Link>
-            <Link href="/lab" className="text-slate-300 hover:text-white">Azi Lab</Link>
+            <Link href="/hub" className="text-slate-300 hover:text-white">Aizi Hub</Link>
+            <Link href="/lab" className="text-slate-300 hover:text-white">Aizi Lab</Link>
             <Link href="/#contact" className="text-blue-400">Связаться</Link>
           </div>
         )}
