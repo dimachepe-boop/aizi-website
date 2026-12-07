@@ -7,11 +7,11 @@ import Footer from '@/components/Footer'
 const inter = Inter({ subsets: ['latin', 'cyrillic'] })
 
 export const metadata: Metadata = {
-  title: 'Azi — ИИ для бизнеса и обучение',
-  description: 'Платформа искусственного интеллекта для компаний (Azi Hub) и практическое обучение ИИ для профессионалов (Azi Lab)',
+  title: 'Aizi — ИИ для бизнеса и обучение',
+  description: 'Платформа искусственного интеллекта для компаний (Aizi Hub) и практическое обучение ИИ для профессионалов (Aizi Lab)',
   keywords: 'искусственный интеллект, ИИ для бизнеса, обучение ИИ, автоматизация, AI инструменты',
   openGraph: {
-    title: 'Azi — ИИ инфраструктура',
+    title: 'Aizi — ИИ инфраструктура',
     description: 'Готовые ИИ-решения для бизнеса и образование для специалистов',
     type: 'website',
     locale: 'ru_RU',
