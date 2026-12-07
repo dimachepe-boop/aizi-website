@@ -80,7 +80,7 @@ export default function HubPage() {
         <div className="container mx-auto">
           <div className="text-center mb-12">
             <h1 className="text-4xl md:text-5xl font-bold mb-4 gradient-text">
-              AIzi Hub
+              Aizi Hub
             </h1>
             <p className="text-xl text-slate-300 mb-2">
               Готовая B2B-платформа для управления бизнесом
@@ -240,7 +240,7 @@ export default function HubPage() {
           <div className="p-8 rounded-2xl bg-slate-800/50 border border-slate-700">
             <EmailForm 
               source="hub"
-              title="Запросить демо AIzi Hub"
+              title="Запросить демо Aizi Hub"
               description="Оставьте заявку — покажем платформу в действии, обсудим задачи вашего бизнеса"
               buttonText="Запросить демо"
             />
