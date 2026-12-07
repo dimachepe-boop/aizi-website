@@ -8,53 +8,46 @@ export interface Product {
 
 export const HUB_PRODUCTS: Product[] = [
   {
-    id: 'audit',
-    name: 'AI Аудит',
-    description: 'Комплексный анализ бизнес-процессов компании для определения точек внедрения искусственного интеллекта',
+    id: 'cost',
+    name: 'Cost Control',
+    description: 'Управление затратами сети магазинов. Контроль расходов, анализ себестоимости.',
     status: 'available',
-    category: 'Консалтинг'
+    category: 'Финансы'
   },
   {
-    id: 'chat-support',
-    name: 'Chat Support AI',
-    description: 'Интеллектуальный бот для автоматизации клиентской поддержки 24/7',
-    status: 'beta',
-    category: 'Автоматизация'
+    id: 'profit',
+    name: 'Profit',
+    description: 'Анализ прибыльности. Отслеживание доходов, расчет маржинальности.',
+    status: 'available',
+    category: 'Аналитика'
   },
   {
-    id: 'doc-analyzer',
-    name: 'Doc Analyzer',
-    description: 'Автоматический анализ и извлечение данных из документов, договоров и отчетов',
-    status: 'soon',
-    category: 'Документы'
+    id: 'rent',
+    name: 'Rent Control',
+    description: 'Управление арендой. Договоры, платежи, индексация.',
+    status: 'available',
+    category: 'Операции'
   },
   {
-    id: 'sales-assistant',
-    name: 'Sales Assistant',
-    description: 'ИИ-помощник для отдела продаж: скрипты, анализ звонков, прогнозирование сделок',
-    status: 'soon',
-    category: 'Продажи'
-  },
-  {
-    id: 'hr-screening',
-    name: 'HR Screening',
-    description: 'Автоматический скрининг резюме и первичные собеседования с кандидатами',
-    status: 'soon',
+    id: 'hr',
+    name: 'HR Hunter',
+    description: 'Рекрутинг и управление персоналом. Вакансии, кандидаты.',
+    status: 'available',
     category: 'HR'
   },
   {
-    id: 'marketing-content',
-    name: 'Content Generator',
-    description: 'Генерация маркетинговых материалов, постов и рекламных текстов',
-    status: 'soon',
-    category: 'Маркетинг'
+    id: 'vm',
+    name: 'VM Demo',
+    description: 'Визуальный мерчандайзинг. Планограммы, выкладка.',
+    status: 'beta',
+    category: 'Ритейл'
   },
   {
-    id: 'analytics',
-    name: 'AI Analytics',
-    description: 'Умная аналитика данных бизнеса с прогнозированием и рекомендациями',
-    status: 'soon',
-    category: 'Аналитика'
+    id: 'priority',
+    name: 'Priority',
+    description: 'Управление задачами. Интеграция с Apple Notes и Calendar.',
+    status: 'available',
+    category: 'Продуктивность'
   }
 ]
 
