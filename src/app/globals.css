@@ -3,6 +3,12 @@
 @tailwind utilities;
 
 :root {
+  --foreground-rgb: 15, 23, 42;
+  --background-start-rgb: 248, 250, 252;
+  --background-end-rgb: 241, 245, 249;
+}
+
+[data-theme='dark'] {
   --foreground-rgb: 255, 255, 255;
   --background-start-rgb: 15, 23, 42;
   --background-end-rgb: 2, 6, 23;
@@ -16,6 +22,7 @@ body {
       rgb(var(--background-end-rgb))
     )
     rgb(var(--background-start-rgb));
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 @layer utilities {
@@ -24,11 +31,280 @@ body {
   }
 }
 
-/* Кастомные стили для Azi */
+/* Кастомные стили для Aizi */
 .gradient-text {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-500;
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-500 to-purple-600;
+}
+
+[data-theme='dark'] .gradient-text {
+  @apply from-blue-400 to-purple-500;
 }
 
 .card-hover {
   @apply transition-all duration-300 hover:scale-[1.02] hover:border-opacity-100;
+}
+
+/* Переопределения для светлой темы */
+.bg-slate-900\/80 {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(226, 232, 240, 1) !important;
+}
+
+[data-theme='dark'] .bg-slate-900\/80 {
+  background-color: rgba(15, 23, 42, 0.8) !important;
+  border-color: rgba(30, 41, 59, 1) !important;
+}
+
+.bg-slate-800\/50 {
+  background-color: rgba(255, 255, 255, 0.8) !important;
+  border-color: rgba(226, 232, 240, 1) !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme='dark'] .bg-slate-800\/50 {
+  background-color: rgba(30, 41, 59, 0.5) !important;
+  border-color: rgba(51, 65, 85, 1) !important;
+  box-shadow: none;
+}
+
+.bg-slate-950 {
+  background-color: rgb(248, 250, 252) !important;
+}
+
+[data-theme='dark'] .bg-slate-950 {
+  background-color: rgb(2, 6, 23) !important;
+}
+
+.border-slate-800 {
+  border-color: rgb(226, 232, 240) !important;
+}
+
+[data-theme='dark'] .border-slate-800 {
+  border-color: rgb(30, 41, 59) !important;
+}
+
+.border-slate-700 {
+  border-color: rgb(203, 213, 225) !important;
+}
+
+[data-theme='dark'] .border-slate-700 {
+  border-color: rgb(51, 65, 85) !important;
+}
+
+.text-slate-300 {
+  color: rgb(71, 85, 105) !important;
+}
+
+[data-theme='dark'] .text-slate-300 {
+  color: rgb(203, 213, 225) !important;
+}
+
+.text-slate-400 {
+  color: rgb(100, 116, 139) !important;
+}
+
+[data-theme='dark'] .text-slate-400 {
+  color: rgb(148, 163, 184) !important;
+}
+
+.text-slate-500 {
+  color: rgb(148, 163, 184) !important;
+}
+
+[data-theme='dark'] .text-slate-500 {
+  color: rgb(100, 116, 139) !important;
+}
+
+.text-white {
+  color: rgb(15, 23, 42) !important;
+}
+
+[data-theme='dark'] .text-white {
+  color: rgb(255, 255, 255) !important;
+}
+
+.hover\:text-white:hover {
+  color: rgb(15, 23, 42) !important;
+}
+
+[data-theme='dark'] .hover\:text-white:hover {
+  color: rgb(255, 255, 255) !important;
+}
+
+.bg-slate-700 {
+  background-color: rgb(226, 232, 240) !important;
+}
+
+[data-theme='dark'] .bg-slate-700 {
+  background-color: rgb(51, 65, 85) !important;
+}
+
+.bg-slate-800 {
+  background-color: rgb(241, 245, 249) !important;
+}
+
+[data-theme='dark'] .bg-slate-800 {
+  background-color: rgb(30, 41, 59) !important;
+}
+
+.bg-slate-900 {
+  background-color: rgb(248, 250, 252) !important;
+}
+
+[data-theme='dark'] .bg-slate-900 {
+  background-color: rgb(15, 23, 42) !important;
+}
+
+.bg-slate-900\/30 {
+  background-color: rgba(241, 245, 249, 0.5) !important;
+}
+
+[data-theme='dark'] .bg-slate-900\/30 {
+  background-color: rgba(15, 23, 42, 0.3) !important;
+}
+
+.hover\:border-blue-500\/50:hover {
+  border-color: rgba(59, 130, 246, 0.5) !important;
+}
+
+.hover\:border-purple-500\/50:hover {
+  border-color: rgba(139, 92, 246, 0.5) !important;
+}
+
+.hover\:text-blue-400:hover {
+  color: rgb(37, 99, 235) !important;
+}
+
+[data-theme='dark'] .hover\:text-blue-400:hover {
+  color: rgb(96, 165, 250) !important;
+}
+
+.hover\:text-purple-400:hover {
+  color: rgb(124, 58, 237) !important;
+}
+
+[data-theme='dark'] .hover\:text-purple-400:hover {
+  color: rgb(167, 139, 250) !important;
+}
+
+.text-blue-400 {
+  color: rgb(37, 99, 235) !important;
+}
+
+[data-theme='dark'] .text-blue-400 {
+  color: rgb(96, 165, 250) !important;
+}
+
+.text-purple-400 {
+  color: rgb(124, 58, 237) !important;
+}
+
+[data-theme='dark'] .text-purple-400 {
+  color: rgb(167, 139, 250) !important;
+}
+
+.bg-blue-600 {
+  background-color: rgb(37, 99, 235) !important;
+}
+
+[data-theme='dark'] .bg-blue-600 {
+  background-color: rgb(37, 99, 235) !important;
+}
+
+.hover\:bg-blue-500:hover {
+  background-color: rgb(59, 130, 246) !important;
+}
+
+.bg-purple-600 {
+  background-color: rgb(124, 58, 237) !important;
+}
+
+.hover\:bg-purple-500:hover {
+  background-color: rgb(139, 92, 246) !important;
+}
+
+.bg-green-600 {
+  background-color: rgb(22, 163, 74) !important;
+}
+
+.bg-yellow-600 {
+  background-color: rgb(202, 138, 4) !important;
+}
+
+.bg-slate-600 {
+  background-color: rgb(148, 163, 184) !important;
+}
+
+[data-theme='dark'] .bg-slate-600 {
+  background-color: rgb(71, 85, 105) !important;
+}
+
+.bg-slate-700\/50 {
+  background-color: rgba(226, 232, 240, 0.5) !important;
+}
+
+[data-theme='dark'] .bg-slate-700\/50 {
+  background-color: rgba(51, 65, 85, 0.5) !important;
+}
+
+.bg-slate-900\/50 {
+  background-color: rgba(241, 245, 249, 0.5) !important;
+}
+
+[data-theme='dark'] .bg-slate-900\/50 {
+  background-color: rgba(15, 23, 42, 0.5) !important;
+}
+
+.hover\:bg-slate-600:hover {
+  background-color: rgb(203, 213, 225) !important;
+}
+
+[data-theme='dark'] .hover\:bg-slate-600:hover {
+  background-color: rgb(71, 85, 105) !important;
+}
+
+.hover\:bg-slate-700:hover {
+  background-color: rgb(226, 232, 240) !important;
+}
+
+[data-theme='dark'] .hover\:bg-slate-700:hover {
+  background-color: rgb(51, 65, 85) !important;
+}
+
+.hover\:bg-slate-800:hover {
+  background-color: rgb(241, 245, 249) !important;
+}
+
+[data-theme='dark'] .hover\:bg-slate-800:hover {
+  background-color: rgb(30, 41, 59) !important;
+}
+
+/* Формы */
+input, select, textarea {
+  background-color: rgb(248, 250, 252) !important;
+  border-color: rgb(226, 232, 240) !important;
+  color: rgb(15, 23, 42) !important;
+}
+
+[data-theme='dark'] input,
+[data-theme='dark'] select,
+[data-theme='dark'] textarea {
+  background-color: rgb(30, 41, 59) !important;
+  border-color: rgb(51, 65, 85) !important;
+  color: rgb(255, 255, 255) !important;
+}
+
+input::placeholder {
+  color: rgb(148, 163, 184) !important;
+}
+
+[data-theme='dark'] input::placeholder {
+  color: rgb(100, 116, 139) !important;
+}
+
+/* Анимация переключения */
+* {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-in-out;
 }
