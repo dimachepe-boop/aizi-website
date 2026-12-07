@@ -1,0 +1,37 @@
+import type { Metadata } from 'next'
+import { Inter } from 'next/font/google'
+import './globals.css'
+import Header from '@/components/Header'
+import Footer from '@/components/Footer'
+
+const inter = Inter({ subsets: ['latin', 'cyrillic'] })
+
+export const metadata: Metadata = {
+  title: 'Azi — ИИ для бизнеса и обучение',
+  description: 'Платформа искусственного интеллекта для компаний (Azi Hub) и практическое обучение ИИ для профессионалов (Azi Lab)',
+  keywords: 'искусственный интеллект, ИИ для бизнеса, обучение ИИ, автоматизация, AI инструменты',
+  openGraph: {
+    title: 'Azi — ИИ инфраструктура',
+    description: 'Готовые ИИ-решения для бизнеса и образование для специалистов',
+    type: 'website',
+    locale: 'ru_RU',
+  },
+}
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return (
+    <html lang="ru">
+      <body className={inter.className}>
+        <Header />
+        <main className="min-h-screen">
+          {children}
+        </main>
+        <Footer />
+      </body>
+    </html>
+  )
+}
