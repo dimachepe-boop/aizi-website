@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import EmailForm from '@/components/EmailForm'
 
 export default function Home() {
@@ -7,8 +8,17 @@ export default function Home() {
       {/* Hero секция */}
       <section className="pt-32 pb-20 px-4">
         <div className="container mx-auto text-center">
-          <h1 className="text-5xl md:text-7xl font-bold mb-6 gradient-text animate-fade-in">
-            Azi
+          <div className="flex justify-center mb-6">
+            <Image 
+              src="/logo.png" 
+              alt="Aizi Logo" 
+              width={120} 
+              height={120}
+              className="rounded-3xl"
+            />
+          </div>
+          <h1 className="text-5xl md:text-7xl font-bold mb-6 text-white">
+            Aizi
           </h1>
           <p className="text-xl md:text-2xl text-slate-300 mb-4 max-w-3xl mx-auto text-balance">
             Платформа искусственного интеллекта для бизнеса и профессионалов
@@ -24,11 +34,11 @@ export default function Home() {
             >
               <div className="text-4xl mb-4">🏢</div>
               <h2 className="text-3xl font-bold mb-4 group-hover:text-blue-400 transition-colors">
-                Azi Hub
+                Aizi Hub
               </h2>
               <p className="text-slate-400 mb-6">
-                7 готовых ИИ-продуктов для автоматизации бизнеса. 
-                Аудит, внедрение, поддержка по подписке.
+                Готовая B2B-платформа: Cost Control, Profit, Rent, HR Hunter, VM и Priority. 
+                Локальное развертывание, Excel-интеграция.
               </p>
               <span className="text-blue-400 font-medium">Для компаний →</span>
             </Link>
@@ -39,7 +49,7 @@ export default function Home() {
             >
               <div className="text-4xl mb-4">🎓</div>
               <h2 className="text-3xl font-bold mb-4 group-hover:text-purple-400 transition-colors">
-                Azi Lab
+                Aizi Lab
               </h2>
               <p className="text-slate-400 mb-6">
                 Практические курсы по работе с ИИ. 
@@ -54,7 +64,7 @@ export default function Home() {
       {/* Преимущества */}
       <section className="py-20 px-4 bg-slate-900/30">
         <div className="container mx-auto">
-          <h2 className="text-3xl font-bold text-center mb-12">Почему Azi?</h2>
+          <h2 className="text-3xl font-bold text-center mb-12">Почему Aizi?</h2>
 
           <div className="grid md:grid-cols-3 gap-8">
             <div className="text-center p-6">
