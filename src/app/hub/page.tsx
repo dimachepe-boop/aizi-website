@@ -89,19 +89,19 @@ export default function HubPage() {
         <div className="container mx-auto">
           <div className="flex flex-wrap justify-center gap-6 md:gap-10">
             <div className="text-center">
-              <div className="text-2xl font-bold text-slate-900 dark:text-white">6</div>
+              <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">6</div>
               <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">модулей</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-slate-900 dark:text-white">35%</div>
+              <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">35%</div>
               <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">рост эффективности</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-slate-900 dark:text-white">24/7</div>
+              <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">24/7</div>
               <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">поддержка</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-slate-900 dark:text-white">100%</div>
+              <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">100%</div>
               <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">локально</div>
             </div>
           </div>
