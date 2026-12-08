@@ -16,7 +16,7 @@ export default function Home() {
               Aizi Lab — практическое обучение работе с искусственным интеллектом.
             </p>
 
-            <div className="flex flex-wrap gap-4">
+            <div className="flex flex-wrap gap-4 mb-8">
               <Link 
                 href="/hub"
                 className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-medium px-8 py-3 rounded-lg transition-colors"
@@ -29,6 +29,22 @@ export default function Home() {
                 className="inline-flex items-center gap-2 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium px-8 py-3 rounded-lg border border-slate-300 dark:border-slate-600 hover:border-slate-400 transition-colors"
               >
                 Aizi Lab — обучение
+              </Link>
+            </div>
+
+            <div className="flex flex-wrap gap-4">
+              <Link 
+                href="/calculator"
+                className="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 font-medium hover:underline"
+              >
+                🧮 Рассчитать ROI от ИИ →
+              </Link>
+
+              <Link 
+                href="/blog"
+                className="inline-flex items-center gap-2 text-slate-600 dark:text-slate-400 font-medium hover:underline"
+              >
+                📚 Читать блог →
               </Link>
             </div>
           </div>
