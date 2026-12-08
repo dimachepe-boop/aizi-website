@@ -11,7 +11,6 @@ const NAV_ITEMS = [
   { href: '/', label: 'Главная' },
   { href: '/hub', label: 'Aizi Hub' },
   { href: '/lab', label: 'Aizi Lab' },
-  { href: '/demos', label: 'Демо' },
   { href: '/pricing', label: 'Цены' },
   { href: '/blog', label: 'Блог' },
   { href: '/faq', label: 'FAQ' },
