@@ -7,7 +7,7 @@ export default function Home() {
       {/* Hero */}
       <section className="pt-28 pb-10 px-6">
         <div className="container mx-auto text-center">
-          <h1 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-3">
+          <h1 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-3 text-center">
             ИИ-платформа с цифровыми ассистентами для бизнеса
           </h1>
           <p className="text-base text-slate-600 dark:text-slate-400 max-w-xl mx-auto mb-6">
@@ -25,7 +25,7 @@ export default function Home() {
 
             <Link 
               href="/lab"
-              className="inline-flex items-center gap-2 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-medium px-5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 hover:border-slate-400 transition-colors"
+              className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4"
             >
               Aizi Lab — обучение
             </Link>
@@ -34,7 +34,7 @@ export default function Home() {
       </section>
 
       {/* Статистика */}
-      <section className="py-6 px-6 bg-slate-50 dark:bg-slate-800/50">
+      <section className="py-6 px-6 bg-slate-50 dark:bg-slate-800/50" dark:bg-slate-800/50">
         <div className="container mx-auto">
           <div className="flex flex-wrap justify-center gap-8 md:gap-16">
             <div className="text-center">
@@ -56,7 +56,7 @@ export default function Home() {
       {/* Продукты */}
       <section className="py-8 px-6">
         <div className="container mx-auto">
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2 text-center">
+          <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-4 text-center">
             Продукты Aizi
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-400 text-center mb-6">
@@ -66,7 +66,7 @@ export default function Home() {
           <div className="grid md:grid-cols-2 gap-4 max-w-3xl mx-auto">
             <Link 
               href="/hub" 
-              className="group p-5 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition-all"
+              className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4"
             >
               <div className="w-10 h-10 bg-slate-100 dark:bg-slate-700 rounded-lg flex items-center justify-center mb-3 text-lg">
                 🏢
@@ -84,7 +84,7 @@ export default function Home() {
 
             <Link 
               href="/lab" 
-              className="group p-5 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition-all"
+              className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4"
             >
               <div className="w-10 h-10 bg-slate-100 dark:bg-slate-700 rounded-lg flex items-center justify-center mb-3 text-lg">
                 🎓
@@ -104,12 +104,12 @@ export default function Home() {
       </section>
 
       {/* ROI и Блог */}
-      <section className="py-6 px-6 bg-slate-50 dark:bg-slate-800/50">
+      <section className="py-6 px-6 bg-slate-50 dark:bg-slate-800/50" dark:bg-slate-800/50">
         <div className="container mx-auto">
           <div className="grid md:grid-cols-2 gap-4 max-w-3xl mx-auto">
             <Link 
               href="/calculator"
-              className="group flex items-center gap-3 p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition-all"
+              className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4"
             >
               <span className="text-2xl">🧮</span>
               <div>
@@ -124,7 +124,7 @@ export default function Home() {
 
             <Link 
               href="/blog"
-              className="group flex items-center gap-3 p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition-all"
+              className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4"
             >
               <span className="text-2xl">📚</span>
               <div>
@@ -144,7 +144,7 @@ export default function Home() {
       <section id="contact" className="py-8 px-6">
         <div className="container mx-auto max-w-md">
           <div className="text-center mb-4">
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-1">
+            <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-4 text-center">
               Свяжитесь с нами
             </h2>
             <p className="text-xs text-slate-600 dark:text-slate-400">
@@ -152,7 +152,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="p-5 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
+          <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4">
             <EmailForm 
               source="general"
               title=""
