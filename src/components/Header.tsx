@@ -11,8 +11,9 @@ const NAV_ITEMS = [
   { href: '/', label: 'Главная' },
   { href: '/hub', label: 'Aizi Hub' },
   { href: '/lab', label: 'Aizi Lab' },
+  { href: '/demos', label: 'Демо' },
   { href: '/blog', label: 'Блог' },
-  { href: '/calculator', label: 'Калькулятор ROI' },
+  { href: '/calculator', label: 'ROI' },
 ]
 
 export default function Header() {
