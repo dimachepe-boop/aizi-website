@@ -63,7 +63,7 @@ export default function BlogPage() {
       {/* Hero */}
       <section className="px-6 py-12">
         <div className="container mx-auto">
-          <h1 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-4 text-center">
             Блог Aizi
           </h1>
           <p className="text-xl text-slate-600 dark:text-slate-300 max-w-2xl">
@@ -110,7 +110,7 @@ export default function BlogPage() {
                     </span>
                   </div>
 
-                  <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2">
+                  <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 text-center">
                     {post.title}
                   </h2>
 
@@ -140,7 +140,7 @@ export default function BlogPage() {
       {/* CTA */}
       <section className="px-6 py-12 bg-slate-50 dark:bg-slate-800/50">
         <div className="container mx-auto text-center">
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4 text-center">
             Хотите больше материалов?
           </h2>
           <p className="text-slate-600 dark:text-slate-400 mb-6 max-w-xl mx-auto">
