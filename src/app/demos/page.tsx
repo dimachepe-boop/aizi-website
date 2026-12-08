@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import DemoWrapper from '@/components/DemoWrapper'
 
 const DEMOS = [
   {
@@ -84,8 +85,27 @@ export default function DemosPage() {
             Демо-версии модулей
           </h1>
           <p className="text-xl text-slate-600 dark:text-slate-300 max-w-2xl">
-            Попробуйте интерфейс Aizi Hub прямо в браузере. Демо-режим с тестовыми данными.
+            Попробуйте интерфейс Aizi Hub прямо в браузере. Демо-режим с ограниченным доступом — только просмотр.
           </p>
+        </div>
+      </section>
+
+      {/* Информация о демо-режиме */}
+      <section className="px-6 py-4">
+        <div className="container mx-auto">
+          <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl p-4 max-w-4xl">
+            <div className="flex items-start gap-3">
+              <span className="text-2xl">ℹ️</span>
+              <div>
+                <h3 className="font-bold text-blue-900 dark:text-blue-300 mb-1">О демо-режиме</h3>
+                <ul className="text-sm text-blue-800 dark:text-blue-400 space-y-1">
+                  <li>• Только просмотр — редактирование недоступно</li>
+                  <li>• Ограниченное время: 3 минуты на демо</li>
+                  <li>• По истечении времени — переход к форме запроса полного доступа</li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -104,6 +124,11 @@ export default function DemosPage() {
                   <div className="absolute top-4 right-4">
                     <span className="text-xs px-2 py-1 bg-white/20 text-white rounded-full backdrop-blur-sm">
                       {demo.version}
+                    </span>
+                  </div>
+                  <div className="absolute bottom-4 left-4">
+                    <span className="text-xs px-2 py-1 bg-black/30 text-white rounded-full backdrop-blur-sm">
+                      🔒 Демо-режим
                     </span>
                   </div>
                 </div>
@@ -137,15 +162,15 @@ export default function DemosPage() {
         </div>
       </section>
 
-      {/* Модальное окно с демо */}
+      {/* Модальное окно с защищённым демо */}
       {activeDemo && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
           <div 
-            className="absolute inset-0 bg-black/80 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/90 backdrop-blur-sm"
             onClick={() => setActiveDemo(null)}
           />
 
-          <div className="relative w-full max-w-6xl h-[90vh] bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-2xl">
+          <div className="relative w-full max-w-7xl h-[95vh] bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-2xl">
             {/* Заголовок */}
             <div className="flex items-center justify-between p-4 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
               <div className="flex items-center gap-3">
@@ -155,7 +180,7 @@ export default function DemosPage() {
                     {activeDemo.name} — Демо
                   </h3>
                   <span className="text-xs text-slate-500 dark:text-slate-400">
-                    {activeDemo.version} • Тестовые данные
+                    {activeDemo.version} • Только просмотр • 3 минуты
                   </span>
                 </div>
               </div>
@@ -178,14 +203,17 @@ export default function DemosPage() {
               </div>
             </div>
 
-            {/* iframe с демо */}
+            {/* Защищённое демо */}
             <div className="w-full h-full bg-slate-100 dark:bg-slate-900">
-              <iframe
-                src={activeDemo.demoUrl}
-                className="w-full h-full border-0"
-                title={`${activeDemo.name} Demo`}
-                sandbox="allow-scripts allow-same-origin"
-              />
+              <DemoWrapper title={activeDemo.name} demoUrl={activeDemo.demoUrl}>
+                <iframe
+                  src={activeDemo.demoUrl}
+                  className="w-full h-full border-0"
+                  title={`${activeDemo.name} Demo`}
+                  sandbox="allow-scripts allow-same-origin"
+                  style={{ pointerEvents: 'auto' }}
+                />
+              </DemoWrapper>
             </div>
           </div>
         </div>
