@@ -38,15 +38,15 @@ export default function Home() {
         <div className="container mx-auto">
           <div className="flex flex-wrap justify-center gap-8 md:gap-16">
             <div className="text-center">
-              <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">35%</div>
+              <div className="text-2xl font-bold text-slate-900 dark:text-white">35%</div>
               <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">Рост производительности</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">24/7</div>
+              <div className="text-2xl font-bold text-slate-900 dark:text-white">24/7</div>
               <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">Поддержка клиентов</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">100%</div>
+              <div className="text-2xl font-bold text-slate-900 dark:text-white">100%</div>
               <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">Локальное развертывание</div>
             </div>
           </div>
@@ -68,7 +68,7 @@ export default function Home() {
               href="/hub" 
               className="group p-5 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition-all"
             >
-              <div className="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center mb-3 text-lg">
+              <div className="w-10 h-10 bg-slate-100 dark:bg-slate-700 rounded-lg flex items-center justify-center mb-3 text-lg">
                 🏢
               </div>
               <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
@@ -84,18 +84,18 @@ export default function Home() {
 
             <Link 
               href="/lab" 
-              className="group p-5 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-purple-500 transition-all"
+              className="group p-5 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition-all"
             >
-              <div className="w-10 h-10 bg-purple-100 dark:bg-purple-900/30 rounded-lg flex items-center justify-center mb-3 text-lg">
+              <div className="w-10 h-10 bg-slate-100 dark:bg-slate-700 rounded-lg flex items-center justify-center mb-3 text-lg">
                 🎓
               </div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                 Aizi Lab
               </h3>
               <p className="text-xs text-slate-600 dark:text-slate-400 mb-3">
                 Практические курсы по работе с ИИ. От основ до автоматизации процессов.
               </p>
-              <span className="inline-flex items-center gap-1 text-purple-600 dark:text-purple-400 text-xs font-medium">
+              <span className="inline-flex items-center gap-1 text-blue-600 dark:text-blue-400 text-xs font-medium">
                 Подробнее →
               </span>
             </Link>
@@ -103,7 +103,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ROI и Блог — компактные */}
+      {/* ROI и Блог */}
       <section className="py-6 px-6 bg-slate-50 dark:bg-slate-800/50">
         <div className="container mx-auto">
           <div className="grid md:grid-cols-2 gap-4 max-w-3xl mx-auto">
@@ -124,11 +124,11 @@ export default function Home() {
 
             <Link 
               href="/blog"
-              className="group flex items-center gap-3 p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-purple-500 transition-all"
+              className="group flex items-center gap-3 p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition-all"
             >
               <span className="text-2xl">📚</span>
               <div>
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-purple-600 transition-colors">
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-blue-600 transition-colors">
                   Читать блог
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
