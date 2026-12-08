@@ -7,7 +7,7 @@ export default function Lab() {
       {/* Hero Lab */}
       <section className="px-4 py-12">
         <div className="container mx-auto">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 gradient-text">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4 gradient-text text-center">
             Aizi Lab
           </h1>
           <p className="text-xl text-slate-300 mb-2">
@@ -23,7 +23,7 @@ export default function Lab() {
       {/* Курсы */}
       <section className="px-4 py-12 bg-slate-900/30">
         <div className="container mx-auto">
-          <h2 className="text-2xl font-bold mb-8">Программы обучения</h2>
+          <h2 className="text-2xl font-bold mb-8 text-center">Программы обучения</h2>
 
           <div className="grid md:grid-cols-3 gap-6 mb-12">
             {LAB_COURSES.map((course) => (
