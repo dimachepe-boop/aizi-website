@@ -42,7 +42,7 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold mb-4">Контакты</h4>
             <ul className="space-y-2 text-sm text-slate-400">
-              <li>hello@aizi.ru</li>
+              <li></li>
               <li><a href="https://t.me/AI_on_easy" className="hover:text-white">Telegram</a></li>
             </ul>
           </div>
