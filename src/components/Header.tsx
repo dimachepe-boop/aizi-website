@@ -14,7 +14,6 @@ const NAV_ITEMS = [
   { href: '/pricing', label: 'Цены' },
   { href: '/blog', label: 'Блог' },
   { href: '/faq', label: 'FAQ' },
-  { href: '/team', label: 'Команда' },
 ]
 
 export default function Header() {
