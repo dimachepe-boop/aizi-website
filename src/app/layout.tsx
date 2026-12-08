@@ -11,11 +11,17 @@ export const metadata: Metadata = {
   title: 'Aizi — ИИ для бизнеса и обучение',
   description: 'Платформа искусственного интеллекта для компаний (Aizi Hub) и практическое обучение ИИ для профессионалов (Aizi Lab)',
   keywords: 'искусственный интеллект, ИИ для бизнеса, обучение ИИ, автоматизация, AI инструменты',
+  icons: {
+    icon: '/favicon.png',
+    shortcut: '/favicon.ico',
+    apple: '/logo.png',
+  },
   openGraph: {
     title: 'Aizi — ИИ инфраструктура',
     description: 'Готовые ИИ-решения для бизнеса и образование для специалистов',
     type: 'website',
     locale: 'ru_RU',
+    images: ['/logo.png'],
   },
 }
 
