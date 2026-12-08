@@ -14,7 +14,7 @@ export default function TeamPage() {
       <section className="px-6 py-8">
         <div className="container mx-auto text-center">
           <h1 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-3 text-center">
-            О команде
+            О нас
           </h1>
           <p className="text-base text-slate-600 dark:text-slate-400 max-w-xl mx-auto mb-6 text-center">
             Создаём инструменты, которые реально работают
