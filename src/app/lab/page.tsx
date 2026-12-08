@@ -41,7 +41,7 @@ export default function LabPage() {
       {/* Hero */}
       <section className="px-6 py-8">
         <div className="container mx-auto text-center">
-          <h1 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-2">
+          <h1 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-3 text-center">
             Aizi Lab
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
@@ -116,7 +116,7 @@ export default function LabPage() {
       {/* CTA */}
       <section className="px-6 py-6">
         <div className="container mx-auto max-w-md">
-          <div className="p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
+          <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4">
             <EmailForm 
               source="lab"
               title="Записаться на курс"
