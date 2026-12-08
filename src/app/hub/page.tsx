@@ -11,7 +11,6 @@ const MODULES = [
     version: 'v1.5',
     description: 'Управление затратами сети магазинов',
     icon: '💰',
-    color: 'from-emerald-500 to-teal-600',
     demoUrl: '/demos/cost.html',
     stat: '-30%',
     statLabel: 'к затратам'
@@ -22,7 +21,6 @@ const MODULES = [
     version: 'v4.3',
     description: 'Анализ прибыльности и маржинальности',
     icon: '📈',
-    color: 'from-blue-500 to-indigo-600',
     demoUrl: '/demos/profit.html',
     stat: '+25%',
     statLabel: 'к прибыли'
@@ -33,7 +31,6 @@ const MODULES = [
     version: 'v2.0',
     description: 'Управление арендой и договорами',
     icon: '🏢',
-    color: 'from-purple-500 to-pink-600',
     demoUrl: '/demos/rent.html',
     stat: '100%',
     statLabel: 'контроль платежей'
@@ -44,7 +41,6 @@ const MODULES = [
     version: 'v7.3',
     description: 'Рекрутинг и управление персоналом',
     icon: '👥',
-    color: 'from-orange-500 to-red-600',
     demoUrl: '/demos/hr.html',
     stat: '-40%',
     statLabel: 'ко времени найма'
@@ -55,7 +51,6 @@ const MODULES = [
     version: 'Demo',
     description: 'Визуальный мерчандайзинг',
     icon: '🎨',
-    color: 'from-cyan-500 to-blue-600',
     demoUrl: '/demos/vm.html',
     stat: '2x',
     statLabel: 'скорость планограмм'
@@ -66,7 +61,6 @@ const MODULES = [
     version: 'v1.1',
     description: 'Задачи и приоритеты с AI',
     icon: '⚡',
-    color: 'from-yellow-500 to-orange-600',
     demoUrl: '/demos/portal.html',
     stat: '+50%',
     statLabel: 'к продуктивности'
@@ -78,10 +72,10 @@ export default function HubPage() {
 
   return (
     <div className="min-h-screen pt-24 pb-8">
-      {/* Hero — компактный */}
+      {/* Hero */}
       <section className="px-6 py-8">
         <div className="container mx-auto text-center">
-          <h1 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-2 text-center">
+          <h1 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-2">
             Aizi Hub
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
@@ -90,31 +84,31 @@ export default function HubPage() {
         </div>
       </section>
 
-      {/* Статистика — акценты */}
+      {/* Статистика */}
       <section className="px-6 py-4">
         <div className="container mx-auto">
           <div className="flex flex-wrap justify-center gap-6 md:gap-10">
             <div className="text-center">
-              <div className="text-2xl md:text-3xl font-bold text-blue-600 dark:text-blue-400">6</div>
+              <div className="text-2xl font-bold text-slate-900 dark:text-white">6</div>
               <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">модулей</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl md:text-3xl font-bold text-green-600 dark:text-green-400">35%</div>
+              <div className="text-2xl font-bold text-slate-900 dark:text-white">35%</div>
               <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">рост эффективности</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl md:text-3xl font-bold text-purple-600 dark:text-purple-400">24/7</div>
+              <div className="text-2xl font-bold text-slate-900 dark:text-white">24/7</div>
               <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">поддержка</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl md:text-3xl font-bold text-orange-600 dark:text-orange-400">100%</div>
+              <div className="text-2xl font-bold text-slate-900 dark:text-white">100%</div>
               <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">локально</div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Модули с демо */}
+      {/* Модули */}
       <section className="px-6 py-6">
         <div className="container mx-auto">
           <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-4 text-center">
@@ -125,10 +119,10 @@ export default function HubPage() {
             {MODULES.map((mod) => (
               <div
                 key={mod.id}
-                className="group bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4 hover:shadow-lg transition-all"
+                className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4"
               >
                 <div className="flex items-start justify-between mb-3">
-                  <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${mod.color} flex items-center justify-center text-lg`}>
+                  <div className="w-10 h-10 bg-slate-100 dark:bg-slate-700 rounded-lg flex items-center justify-center text-lg">
                     {mod.icon}
                   </div>
                   <span className="text-xs px-2 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 rounded">
@@ -143,7 +137,6 @@ export default function HubPage() {
                   {mod.description}
                 </p>
 
-                {/* Акцент — статистика */}
                 <div className="flex items-center gap-2 mb-3">
                   <span className="text-lg font-bold text-blue-600 dark:text-blue-400">
                     {mod.stat}
@@ -217,7 +210,7 @@ export default function HubPage() {
         </div>
       )}
 
-      {/* Процесс — компактный */}
+      {/* Процесс */}
       <section className="px-6 py-6 bg-slate-50 dark:bg-slate-800/50">
         <div className="container mx-auto">
           <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-4 text-center">
@@ -226,26 +219,26 @@ export default function HubPage() {
 
           <div className="flex flex-wrap justify-center gap-4 md:gap-8 max-w-3xl mx-auto">
             <div className="text-center">
-              <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center mx-auto mb-2 text-sm font-bold text-blue-600 dark:text-blue-400">1</div>
+              <div className="w-8 h-8 bg-slate-200 dark:bg-slate-700 rounded-full flex items-center justify-center mx-auto mb-2 text-sm font-bold text-slate-700 dark:text-slate-300">1</div>
               <div className="text-xs font-medium text-slate-900 dark:text-white">Аудит</div>
             </div>
             <div className="text-center">
-              <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center mx-auto mb-2 text-sm font-bold text-blue-600 dark:text-blue-400">2</div>
+              <div className="w-8 h-8 bg-slate-200 dark:bg-slate-700 rounded-full flex items-center justify-center mx-auto mb-2 text-sm font-bold text-slate-700 dark:text-slate-300">2</div>
               <div className="text-xs font-medium text-slate-900 dark:text-white">Пилот</div>
             </div>
             <div className="text-center">
-              <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center mx-auto mb-2 text-sm font-bold text-blue-600 dark:text-blue-400">3</div>
+              <div className="w-8 h-8 bg-slate-200 dark:bg-slate-700 rounded-full flex items-center justify-center mx-auto mb-2 text-sm font-bold text-slate-700 dark:text-slate-300">3</div>
               <div className="text-xs font-medium text-slate-900 dark:text-white">Внедрение</div>
             </div>
             <div className="text-center">
-              <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center mx-auto mb-2 text-sm font-bold text-blue-600 dark:text-blue-400">4</div>
+              <div className="w-8 h-8 bg-slate-200 dark:bg-slate-700 rounded-full flex items-center justify-center mx-auto mb-2 text-sm font-bold text-slate-700 dark:text-slate-300">4</div>
               <div className="text-xs font-medium text-slate-900 dark:text-white">Поддержка</div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Технологии — компактно */}
+      {/* Технологии */}
       <section className="px-6 py-6">
         <div className="container mx-auto">
           <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-4 text-center">
