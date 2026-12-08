@@ -21,7 +21,6 @@ export default function DemoWrapper({ children, title, demoUrl }: DemoWrapperPro
         }
         if (prev <= 0) {
           clearInterval(timer)
-          // Перенаправляем на форму связи
           window.location.href = '/#contact'
           return 0
         }
@@ -41,94 +40,172 @@ export default function DemoWrapper({ children, title, demoUrl }: DemoWrapperPro
   return (
     <div className="relative w-full h-full">
       {/* Плашка демо-режима */}
-      <div className="absolute top-0 left-0 right-0 z-50 bg-gradient-to-r from-blue-600 to-purple-600 text-white px-4 py-3 flex items-center justify-between shadow-lg">
-        <div className="flex items-center gap-3">
-          <span className="text-xl">🔒</span>
+      <div className="absolute top-0 left-0 right-0 z-50 bg-gradient-to-r from-blue-600 to-purple-600 text-white px-4 py-2.5 flex items-center justify-between shadow-lg">
+        <div className="flex items-center gap-2">
+          <span className="text-lg">🔒</span>
           <div>
-            <div className="font-bold text-sm">Демо-режим</div>
-            <div className="text-xs text-blue-100">Только просмотр — данные недоступны для редактирования</div>
+            <div className="font-bold text-xs">Демо-режим — только просмотр</div>
+            <div className="text-[10px] text-blue-200">Доступны: навигация и фильтры. Редактирование заблокировано.</div>
           </div>
         </div>
 
-        <div className="flex items-center gap-4">
-          {/* Таймер */}
-          <div className={`text-sm font-mono px-3 py-1 rounded ${timeLeft <= 30 ? 'bg-red-500 animate-pulse' : 'bg-white/20'}`}>
+        <div className="flex items-center gap-3">
+          <div className={`text-xs font-mono px-2 py-1 rounded ${timeLeft <= 30 ? 'bg-red-500 animate-pulse' : 'bg-white/20'}`}>
             ⏱️ {formatTime(timeLeft)}
           </div>
 
           <Link
             href="/#contact"
-            className="bg-white text-blue-600 text-sm font-bold px-4 py-2 rounded-lg hover:bg-blue-50 transition-colors"
+            className="bg-white text-blue-600 text-xs font-bold px-3 py-1.5 rounded-lg hover:bg-blue-50 transition-colors"
           >
             Полный доступ →
           </Link>
         </div>
       </div>
 
-      {/* Предупреждение о времени */}
+      {/* Предупреждение */}
       {showWarning && (
-        <div className="absolute top-16 left-1/2 -translate-x-1/2 z-50 bg-red-500 text-white px-6 py-3 rounded-lg shadow-xl animate-bounce">
-          <div className="text-sm font-bold">⏰ Осталось {formatTime(timeLeft)}</div>
-          <div className="text-xs">Запросите полный доступ, чтобы продолжить</div>
+        <div className="absolute top-14 left-1/2 -translate-x-1/2 z-50 bg-red-500 text-white px-4 py-2 rounded-lg shadow-xl animate-bounce text-center">
+          <div className="text-xs font-bold">⏰ Осталось {formatTime(timeLeft)}</div>
         </div>
       )}
 
       {/* Водяной знак */}
       <div className="absolute inset-0 pointer-events-none z-40 overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rotate-[-45deg] text-[120px] font-bold text-black/5 dark:text-white/5 select-none whitespace-nowrap">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rotate-[-45deg] text-[100px] font-bold text-black/5 dark:text-white/5 select-none whitespace-nowrap">
           DEMO DEMO DEMO
         </div>
       </div>
 
-      {/* Контент с блокировкой */}
-      <div className="w-full h-full pt-16 pointer-events-auto">
-        <div className="w-full h-full" style={{ pointerEvents: 'none' }}>
-          {children}
-        </div>
+      {/* Контент */}
+      <div className="w-full h-full pt-12">
+        {children}
       </div>
 
-      {/* Скрипт блокировки взаимодействий */}
+      {/* Скрипт блокировки */}
       <script
         dangerouslySetInnerHTML={{
           __html: `
-            document.addEventListener('DOMContentLoaded', function() {
-              // Блокируем все интерактивные элементы
-              const blockInteraction = (e) => {
-                e.preventDefault()
-                e.stopPropagation()
-                return false
-              }
+            (function() {
+              // Ждём загрузки iframe
+              setTimeout(function() {
+                try {
+                  const iframe = document.querySelector('iframe[title*="Demo"]')
+                  if (!iframe) return
 
-              // Блокируем формы
-              document.querySelectorAll('input, textarea, select').forEach(el => {
-                el.readOnly = true
-                el.disabled = true
-                el.addEventListener('click', blockInteraction)
-                el.addEventListener('keydown', blockInteraction)
-              })
+                  const doc = iframe.contentDocument || iframe.contentWindow.document
+                  if (!doc) return
 
-              // Блокируем кнопки
-              document.querySelectorAll('button, [role="button"], a').forEach(el => {
-                el.addEventListener('click', blockInteraction)
-                el.style.pointerEvents = 'none'
-                el.style.opacity = '0.6'
-                el.style.cursor = 'not-allowed'
-              })
+                  // Блокируем ВСЁ по умолчанию
+                  doc.body.style.pointerEvents = 'none'
+                  doc.body.style.userSelect = 'none'
 
-              // Блокируем контекстное меню (правый клик)
-              document.addEventListener('contextmenu', blockInteraction)
+                  // Разблокируем только навигацию (левая панель) и фильтры
+                  // Ищем типичные селекторы для навигации
+                  const navSelectors = [
+                    'nav', '.sidebar', '.side-nav', '.left-panel', '.menu',
+                    '.navigation', '.nav-menu', '.tabs', '.tab-bar',
+                    '[class*="nav"]', '[class*="sidebar"]', '[class*="menu"]',
+                    '[class*="panel"]', '[class*="tab"]'
+                  ]
 
-              // Блокируем выделение текста
-              document.addEventListener('selectstart', blockInteraction)
+                  // Разблокируем навигацию
+                  navSelectors.forEach(selector => {
+                    try {
+                      const elements = doc.querySelectorAll(selector)
+                      elements.forEach(el => {
+                        el.style.pointerEvents = 'auto'
+                        // Разблокируем ссылки и кнопки внутри навигации
+                        const links = el.querySelectorAll('a, button, [role="button"], [role="tab"]')
+                        links.forEach(link => {
+                          link.style.pointerEvents = 'auto'
+                          link.style.cursor = 'pointer'
+                        })
+                      })
+                    } catch(e) {}
+                  })
 
-              // Блокируем горячие клавиши
-              document.addEventListener('keydown', function(e) {
-                if ((e.ctrlKey || e.metaKey) && ['s', 'p', 'c', 'u'].includes(e.key)) {
-                  e.preventDefault()
-                  return false
+                  // Разблокируем фильтры (но не кнопки действий)
+                  const filterSelectors = [
+                    '[class*="filter"]', '[class*="search"]', '[class*="sort"]',
+                    'input[type="search"]', 'input[type="text"]',
+                    'select', '[class*="dropdown"]'
+                  ]
+
+                  filterSelectors.forEach(selector => {
+                    try {
+                      const elements = doc.querySelectorAll(selector)
+                      elements.forEach(el => {
+                        // Проверяем что это не кнопка действия
+                        const isActionButton = 
+                          el.tagName === 'BUTTON' && 
+                          (el.textContent.match(/сохранить|загрузить|скачать|изменить|добавить|удалить|создать|экспорт|импорт|save|load|download|edit|add|delete|create|export|import/i) ||
+                           el.className.match(/save|load|download|edit|add|delete|create|export|import/i))
+
+                        if (!isActionButton) {
+                          el.style.pointerEvents = 'auto'
+                          el.style.cursor = 'pointer'
+                        }
+                      })
+                    } catch(e) {}
+                  })
+
+                  // Блокируем все кнопки действий явно
+                  const actionButtons = doc.querySelectorAll('button, input[type="button"], input[type="submit"], a[download]')
+                  actionButtons.forEach(btn => {
+                    const text = (btn.textContent || btn.value || '').toLowerCase()
+                    const isAction = text.match(/сохранить|загрузить|скачать|изменить|добавить|удалить|создать|экспорт|импорт|войти|регистрация|save|load|download|edit|add|delete|create|export|import|login|register/i)
+
+                    if (isAction || btn.tagName === 'BUTTON') {
+                      btn.style.pointerEvents = 'none'
+                      btn.style.opacity = '0.5'
+                      btn.style.cursor = 'not-allowed'
+                      btn.disabled = true
+
+                      // Блокируем клик
+                      btn.addEventListener('click', function(e) {
+                        e.preventDefault()
+                        e.stopPropagation()
+                        return false
+                      }, true)
+                    }
+                  })
+
+                  // Блокируем формы
+                  const forms = doc.querySelectorAll('form')
+                  forms.forEach(form => {
+                    form.addEventListener('submit', function(e) {
+                      e.preventDefault()
+                      return false
+                    }, true)
+                  })
+
+                  // Блокируем поля ввода (кроме поиска/фильтров)
+                  const inputs = doc.querySelectorAll('input, textarea, select')
+                  inputs.forEach(input => {
+                    const isSearch = input.type === 'search' || 
+                                     input.placeholder?.match(/поиск|search|фильтр|filter/i) ||
+                                     input.className?.match(/search|filter/i)
+
+                    if (!isSearch) {
+                      input.readOnly = true
+                      input.disabled = true
+                      input.style.pointerEvents = 'none'
+                      input.style.opacity = '0.5'
+                    }
+                  })
+
+                  // Блокируем контекстное меню
+                  doc.addEventListener('contextmenu', function(e) {
+                    e.preventDefault()
+                    return false
+                  })
+
+                } catch(e) {
+                  console.log('Demo protection error:', e)
                 }
-              })
-            })
+              }, 1000)
+            })()
           `
         }}
       />
