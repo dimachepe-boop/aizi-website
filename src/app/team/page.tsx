@@ -9,7 +9,7 @@ const TEAM = [
     bio: 'Предприниматель и разработчик. Создал Aizi Hub для автоматизации собственного бизнеса, теперь помогает другим компаниям внедрять ИИ.',
     skills: ['Стратегия', 'Разработка', 'B2B продажи'],
     socials: {
-      telegram: 'https://t.me/dimachepe',
+      telegram: 'https://t.me/AI_on_easy',
       email: 'dimachepe@gmail.com'
     }
   },
@@ -21,7 +21,7 @@ const TEAM = [
     bio: 'Команда инженеров и аналитиков, которые развивают платформу и помогают клиентам с внедрением. Каждый проект ведёт персональный менеджер.',
     skills: ['Python', 'Next.js', 'Интеграции', 'Поддержка'],
     socials: {
-      telegram: 'https://t.me/aizi_support',
+      telegram: 'https://t.me/AI_on_easy',
       email: 'hello@aizi.ru'
     }
   }
