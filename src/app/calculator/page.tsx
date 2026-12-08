@@ -22,7 +22,7 @@ export default function ROICalculator() {
       {/* Hero */}
       <section className="px-6 py-12">
         <div className="container mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-4 text-center">
+          <h1 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-3 text-center">
             Калькулятор ROI от ИИ
           </h1>
           <p className="text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
@@ -34,11 +34,11 @@ export default function ROICalculator() {
       {/* Калькулятор */}
       <section className="px-6 py-12">
         <div className="container mx-auto max-w-4xl">
-          <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-8 md:p-12">
+          <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4">
             <div className="grid md:grid-cols-2 gap-12">
               {/* Ввод данных */}
               <div className="space-y-8">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6 text-center">
+                <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-4 text-center">
                   Параметры вашего бизнеса
                 </h2>
 
@@ -121,13 +121,13 @@ export default function ROICalculator() {
 
               {/* Результаты */}
               <div className="bg-slate-50 dark:bg-slate-900 rounded-xl p-8">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6 text-center">
+                <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-4 text-center">
                   Ваш результат
                 </h2>
 
                 <div className="space-y-6">
                   {/* Экономия в месяц */}
-                  <div className="bg-white dark:bg-slate-800 rounded-lg p-4 border border-slate-200 dark:border-slate-700">
+                  <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4">
                     <div className="text-sm text-slate-500 dark:text-slate-400 mb-1">
                       Экономия в месяц
                     </div>
@@ -137,7 +137,7 @@ export default function ROICalculator() {
                   </div>
 
                   {/* Экономия в год */}
-                  <div className="bg-white dark:bg-slate-800 rounded-lg p-4 border border-slate-200 dark:border-slate-700">
+                  <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4">
                     <div className="text-sm text-slate-500 dark:text-slate-400 mb-1">
                       Экономия в год
                     </div>
@@ -147,7 +147,7 @@ export default function ROICalculator() {
                   </div>
 
                   {/* Окупаемость */}
-                  <div className="bg-white dark:bg-slate-800 rounded-lg p-4 border border-slate-200 dark:border-slate-700">
+                  <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4">
                     <div className="text-sm text-slate-500 dark:text-slate-400 mb-1">
                       Окупаемость внедрения
                     </div>
@@ -157,7 +157,7 @@ export default function ROICalculator() {
                   </div>
 
                   {/* Часы экономии */}
-                  <div className="bg-white dark:bg-slate-800 rounded-lg p-4 border border-slate-200 dark:border-slate-700">
+                  <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4">
                     <div className="text-sm text-slate-500 dark:text-slate-400 mb-1">
                       Освобождено часов в месяц
                     </div>
@@ -191,7 +191,7 @@ export default function ROICalculator() {
       {/* Как это работает */}
       <section className="px-6 py-12 bg-slate-50 dark:bg-slate-800/50">
         <div className="container mx-auto">
-          <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-12 text-center">
+          <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-4 text-center">
             Как мы считаем
           </h2>
 
