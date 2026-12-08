@@ -11,7 +11,8 @@ const NAV_ITEMS = [
   { href: '/', label: 'Главная' },
   { href: '/hub', label: 'Aizi Hub' },
   { href: '/lab', label: 'Aizi Lab' },
-  { href: '/#about', label: 'О нас' },
+  { href: '/blog', label: 'Блог' },
+  { href: '/calculator', label: 'Калькулятор ROI' },
 ]
 
 export default function Header() {
@@ -30,7 +31,6 @@ export default function Header() {
 
   const isActive = (href: string) => {
     if (href === '/') return pathname === '/'
-    if (href === '/#about') return false
     return pathname.startsWith(href)
   }
 
@@ -60,7 +60,7 @@ export default function Header() {
             </Link>
 
             {/* Навигация по центру */}
-            <nav className="hidden lg:flex items-center gap-8">
+            <nav className="hidden lg:flex items-center gap-6">
               {NAV_ITEMS.map((item) => (
                 <Link
                   key={item.href}
