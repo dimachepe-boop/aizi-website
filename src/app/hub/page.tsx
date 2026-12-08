@@ -81,7 +81,7 @@ export default function HubPage() {
       {/* Hero — компактный */}
       <section className="px-6 py-8">
         <div className="container mx-auto text-center">
-          <h1 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-2">
+          <h1 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-2 text-center">
             Aizi Hub
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
