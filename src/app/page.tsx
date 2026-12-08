@@ -7,7 +7,7 @@ export default function Home() {
       {/* Hero — компактный, по центру */}
       <section className="pt-32 pb-16 px-6">
         <div className="container mx-auto text-center">
-          <h1 className="text-2xl md:text-xl font-medium text-slate-900 text-sm dark:text-white mb-3 leading-tight">
+          <h1 className="text-2xl md:text-xl font-medium text-slate-900 text-sm dark:text-white mb-3 leading-tight text-center">
             ИИ-платформа с цифровыми ассистентами для бизнеса
           </h1>
           <p className="text-xs text-slate-600 dark:text-slate-300 mb-6 max-w-xl mx-auto">
@@ -244,7 +244,7 @@ export default function Home() {
       <section id="contact" className="py-8 px-6">
         <div className="container mx-auto max-w-lg">
           <div className="text-center mb-10">
-            <h2 className="text-xl font-medium text-slate-900 text-sm dark:text-white mb-3">
+            <h2 className="text-xl font-medium text-slate-900 text-sm dark:text-white mb-3 text-center">
               Свяжитесь с нами
             </h2>
             <p className="text-slate-600 dark:text-slate-400">
