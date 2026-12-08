@@ -33,9 +33,9 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold mb-4">Компания</h4>
             <ul className="space-y-2 text-sm text-slate-400">
-              <li><a href="#" className="hover:text-white">О нас</a></li>
-              <li><a href="#" className="hover:text-white">Блог</a></li>
-              <li><a href="#" className="hover:text-white">Карьера</a></li>
+              <li><a href="https://t.me/AI_on_easy" className="hover:text-white">О нас</a></li>
+              <li><a href="https://t.me/AI_on_easy" className="hover:text-white">Блог</a></li>
+              <li><a href="https://t.me/AI_on_easy" className="hover:text-white">Карьера</a></li>
             </ul>
           </div>
 
@@ -43,7 +43,7 @@ export default function Footer() {
             <h4 className="font-semibold mb-4">Контакты</h4>
             <ul className="space-y-2 text-sm text-slate-400">
               <li>hello@aizi.ru</li>
-              <li><a href="#" className="hover:text-white">Telegram</a></li>
+              <li><a href="https://t.me/AI_on_easy" className="hover:text-white">Telegram</a></li>
             </ul>
           </div>
         </div>
