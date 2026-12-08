@@ -215,7 +215,50 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Форма связи */}
+            {/* Калькулятор ROI и Блог */}
+      <section className="px-6 py-12">
+        <div className="container mx-auto">
+          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            {/* Калькулятор ROI */}
+            <Link 
+              href="/calculator"
+              className="group p-8 bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl text-white hover:shadow-xl transition-all"
+            >
+              <div className="text-4xl mb-4">🧮</div>
+              <h3 className="text-2xl font-bold mb-3">Рассчитать ROI от ИИ</h3>
+              <p className="text-blue-100 mb-6">
+                Узнайте, сколько ваш бизнес может сэкономить с помощью автоматизации процессов
+              </p>
+              <span className="inline-flex items-center gap-2 font-medium group-hover:gap-3 transition-all">
+                Открыть калькулятор
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </span>
+            </Link>
+
+            {/* Блог */}
+            <Link 
+              href="/blog"
+              className="group p-8 bg-gradient-to-br from-purple-600 to-purple-700 rounded-2xl text-white hover:shadow-xl transition-all"
+            >
+              <div className="text-4xl mb-4">📚</div>
+              <h3 className="text-2xl font-bold mb-3">Читать блог</h3>
+              <p className="text-purple-100 mb-6">
+                Практические статьи о внедрении ИИ, промпт-инжиниринге и автоматизации
+              </p>
+              <span className="inline-flex items-center gap-2 font-medium group-hover:gap-3 transition-all">
+                Перейти к статьям
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+{/* Форма связи */}
       <section id="contact" className="py-20 px-6">
         <div className="container mx-auto max-w-lg">
           <div className="text-center mb-10">
