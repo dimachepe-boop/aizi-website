@@ -22,7 +22,7 @@ export default function ROICalculator() {
       {/* Hero */}
       <section className="px-6 py-12">
         <div className="container mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-4 text-center">
             Калькулятор ROI от ИИ
           </h1>
           <p className="text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
@@ -38,7 +38,7 @@ export default function ROICalculator() {
             <div className="grid md:grid-cols-2 gap-12">
               {/* Ввод данных */}
               <div className="space-y-8">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">
+                <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6 text-center">
                   Параметры вашего бизнеса
                 </h2>
 
@@ -121,7 +121,7 @@ export default function ROICalculator() {
 
               {/* Результаты */}
               <div className="bg-slate-50 dark:bg-slate-900 rounded-xl p-8">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">
+                <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6 text-center">
                   Ваш результат
                 </h2>
 
