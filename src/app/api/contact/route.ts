@@ -64,7 +64,7 @@ export async function POST(req: Request) {
             </p>
           </div>
 
-          <p>С уважением,<br><strong>Команда Aizi</strong></p>
+          <p>С уважением,<br><strong>Aizi</strong></p>
 
           <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 20px 0;">
           <p style="color: #94a3b8; font-size: 12px;">
