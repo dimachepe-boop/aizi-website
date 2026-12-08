@@ -56,7 +56,7 @@ export default function FAQPage() {
       {/* Hero */}
       <section className="px-6 py-8">
         <div className="container mx-auto text-center">
-          <h1 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-2">
+          <h1 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-3 text-center">
             Частые вопросы
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
@@ -75,7 +75,7 @@ export default function FAQPage() {
               return (
                 <div
                   key={idx}
-                  className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden"
+                  className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4"
                 >
                   <button
                     onClick={() => toggleItem(idx)}
