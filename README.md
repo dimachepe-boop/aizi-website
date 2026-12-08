@@ -55,3 +55,7 @@ npm run dev
 
 - Email: hello@azi.ru
 - Telegram: @azi_support
+
+
+---
+Deploy trigger: 2026-12-08T15:35:47.538583
