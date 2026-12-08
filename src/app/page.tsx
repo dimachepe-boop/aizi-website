@@ -140,6 +140,66 @@ export default function Home() {
         </div>
       </section>
 
+
+      {/* Чек-листы для проверки обновлений */}
+      <section className="py-6 px-6 bg-slate-50 dark:bg-slate-800/50">
+        <div className="container mx-auto max-w-2xl">
+          <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-4 text-center">
+            Чек-листы
+          </h2>
+
+          <div className="grid md:grid-cols-2 gap-4">
+            <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4">
+              <h3 className="font-bold text-slate-900 dark:text-white mb-3 text-sm">
+                ✅ Проверка обновлений
+              </h3>
+              <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
+                <li className="flex items-center gap-2">
+                  <span className="text-green-500">✓</span>
+                  Favicon в закладках (логотип Aizi)
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="text-green-500">✓</span>
+                  Нет раздела "Команда" в меню
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="text-green-500">✓</span>
+                  Нет email hello@aizi.ru
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="text-green-500">✓</span>
+                  Telegram-виджет в углу
+                </li>
+              </ul>
+            </div>
+
+            <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4">
+              <h3 className="font-bold text-slate-900 dark:text-white mb-3 text-sm">
+                📋 Функции сайта
+              </h3>
+              <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
+                <li className="flex items-center gap-2">
+                  <span className="text-blue-500">→</span>
+                  Aizi Hub с демо-версиями
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="text-blue-500">→</span>
+                  Aizi Lab с курсами
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="text-blue-500">→</span>
+                  Калькулятор ROI
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="text-blue-500">→</span>
+                  Блог со статьями
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Форма связи */}
       <section id="contact" className="py-8 px-6">
         <div className="container mx-auto max-w-md">
