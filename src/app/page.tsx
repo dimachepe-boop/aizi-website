@@ -164,7 +164,7 @@ export default function Home() {
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="text-green-500">✓</span>
-                  Нет email hello@aizi.ru
+                  Нет email 
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="text-green-500">✓</span>
