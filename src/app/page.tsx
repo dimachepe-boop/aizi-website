@@ -7,10 +7,10 @@ export default function Home() {
       {/* Hero — компактный, по центру */}
       <section className="pt-32 pb-16 px-6">
         <div className="container mx-auto text-center">
-          <h1 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4 leading-tight">
+          <h1 className="text-2xl md:text-xl font-semibold text-slate-900 dark:text-white mb-3 leading-tight">
             ИИ-платформа с цифровыми ассистентами для бизнеса
           </h1>
-          <p className="text-lg text-slate-600 dark:text-slate-300 mb-8 max-w-2xl mx-auto">
+          <p className="text-base text-slate-600 dark:text-slate-300 mb-6 max-w-xl mx-auto">
             Aizi Hub — готовые B2B-решения для автоматизации процессов. 
             Aizi Lab — практическое обучение работе с искусственным интеллектом.
           </p>
@@ -34,33 +34,33 @@ export default function Home() {
       </section>
 
       {/* Статистика — как у mdaudit "35% рост производительности" */}
-      <section className="py-16 px-6 bg-slate-50 dark:bg-slate-800/50">
+      <section className="py-12 px-6 bg-slate-50 dark:bg-slate-800/50">
         <div className="container mx-auto">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             <div className="text-center">
-              <div className="text-4xl font-bold text-blue-600 dark:text-blue-400 mb-2">6</div>
-              <div className="text-sm text-slate-600 dark:text-slate-400">Модулей в Aizi Hub</div>
+              <div className="text-xl font-bold text-blue-600 dark:text-blue-400 mb-2">6</div>
+              <div className="text-xs text-slate-600 dark:text-slate-400">Модулей в Aizi Hub</div>
             </div>
             <div className="text-center">
-              <div className="text-4xl font-bold text-blue-600 dark:text-blue-400 mb-2">35%</div>
-              <div className="text-sm text-slate-600 dark:text-slate-400">Рост производительности</div>
+              <div className="text-xl font-bold text-blue-600 dark:text-blue-400 mb-2">35%</div>
+              <div className="text-xs text-slate-600 dark:text-slate-400">Рост производительности</div>
             </div>
             <div className="text-center">
-              <div className="text-4xl font-bold text-blue-600 dark:text-blue-400 mb-2">24/7</div>
-              <div className="text-sm text-slate-600 dark:text-slate-400">Поддержка клиентов</div>
+              <div className="text-xl font-bold text-blue-600 dark:text-blue-400 mb-2">24/7</div>
+              <div className="text-xs text-slate-600 dark:text-slate-400">Поддержка клиентов</div>
             </div>
             <div className="text-center">
-              <div className="text-4xl font-bold text-blue-600 dark:text-blue-400 mb-2">100%</div>
-              <div className="text-sm text-slate-600 dark:text-slate-400">Локальное развертывание</div>
+              <div className="text-xl font-bold text-blue-600 dark:text-blue-400 mb-2">100%</div>
+              <div className="text-xs text-slate-600 dark:text-slate-400">Локальное развертывание</div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Продукты — как "Продукты MD Audit" */}
-      <section className="py-20 px-6">
+      <section className="py-12 px-6">
         <div className="container mx-auto">
-          <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-4 text-center">
+          <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-4 text-center">
             Продукты Aizi
           </h2>
           <p className="text-slate-600 dark:text-slate-400 text-center mb-12 max-w-2xl mx-auto">
@@ -73,24 +73,24 @@ export default function Home() {
               <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center mb-6 text-xl">
                 🏢
               </div>
-              <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">
+              <h3 className="text-xl font-semibold text-slate-900 dark:text-white mb-4">
                 Aizi Hub
               </h3>
-              <p className="text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
+              <p className="text-xs text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
                 B2B-платформа для управления бизнесом. 6 модулей: Cost Control, 
                 Profit, Rent Control, HR Hunter, VM, Priority. Локальное развертывание, 
                 Excel-интеграция, мультитенантность.
               </p>
               <ul className="space-y-3 mb-6">
-                <li className="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-300">
+                <li className="flex items-center gap-3 text-xs text-slate-600 dark:text-slate-300">
                   <span className="w-1.5 h-1.5 bg-blue-600 rounded-full"></span>
                   Управление затратами и прибылью
                 </li>
-                <li className="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-300">
+                <li className="flex items-center gap-3 text-xs text-slate-600 dark:text-slate-300">
                   <span className="w-1.5 h-1.5 bg-blue-600 rounded-full"></span>
                   HR-рекрутинг и управление персоналом
                 </li>
-                <li className="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-300">
+                <li className="flex items-center gap-3 text-xs text-slate-600 dark:text-slate-300">
                   <span className="w-1.5 h-1.5 bg-blue-600 rounded-full"></span>
                   Визуальный мерчандайзинг
                 </li>
@@ -108,24 +108,24 @@ export default function Home() {
               <div className="w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-lg flex items-center justify-center mb-6 text-xl">
                 🎓
               </div>
-              <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">
+              <h3 className="text-xl font-semibold text-slate-900 dark:text-white mb-4">
                 Aizi Lab
               </h3>
-              <p className="text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
+              <p className="text-xs text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
                 Практические курсы по работе с ИИ. От основ промпт-инжиниринга 
                 до автоматизации сложных бизнес-процессов. Для менеджеров, 
                 аналитиков, маркетологов и предпринимателей.
               </p>
               <ul className="space-y-3 mb-6">
-                <li className="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-300">
+                <li className="flex items-center gap-3 text-xs text-slate-600 dark:text-slate-300">
                   <span className="w-1.5 h-1.5 bg-purple-600 rounded-full"></span>
                   Основы ИИ для профессионалов
                 </li>
-                <li className="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-300">
+                <li className="flex items-center gap-3 text-xs text-slate-600 dark:text-slate-300">
                   <span className="w-1.5 h-1.5 bg-purple-600 rounded-full"></span>
                   Промпт-инжиниринг и автоматизация
                 </li>
-                <li className="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-300">
+                <li className="flex items-center gap-3 text-xs text-slate-600 dark:text-slate-300">
                   <span className="w-1.5 h-1.5 bg-purple-600 rounded-full"></span>
                   Рабочие инструменты без воды
                 </li>
@@ -142,9 +142,9 @@ export default function Home() {
       </section>
 
       {/* ИИ-Консалтинг — как у mdaudit */}
-      <section className="py-20 px-6 bg-slate-50 dark:bg-slate-800/50">
+      <section className="py-12 px-6 bg-slate-50 dark:bg-slate-800/50">
         <div className="container mx-auto">
-          <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-4 text-center">
+          <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-4 text-center">
             Услуги ИИ-консалтинга
           </h2>
           <p className="text-slate-600 dark:text-slate-400 text-center mb-12 max-w-2xl mx-auto">
@@ -152,44 +152,44 @@ export default function Home() {
           </p>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-            <div className="p-6 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
-              <h3 className="font-bold text-slate-900 dark:text-white mb-3">Дорожная карта ИИ</h3>
-              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            <div className="p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
+              <h3 className="font-semibold text-slate-900 dark:text-white mb-3">Дорожная карта ИИ</h3>
+              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                 Оцениваем текущую зрелость, формируем приоритеты и составляем поэтапный план внедрения ИИ.
               </p>
             </div>
 
-            <div className="p-6 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
-              <h3 className="font-bold text-slate-900 dark:text-white mb-3">Разработка ИИ-агентов</h3>
-              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            <div className="p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
+              <h3 className="font-semibold text-slate-900 dark:text-white mb-3">Разработка ИИ-агентов</h3>
+              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                 Проектируем цифровых ассистентов под ваши процессы, подключаем к данным и запускаем пилот.
               </p>
             </div>
 
-            <div className="p-6 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
-              <h3 className="font-bold text-slate-900 dark:text-white mb-3">Быстрая разработка</h3>
-              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            <div className="p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
+              <h3 className="font-semibold text-slate-900 dark:text-white mb-3">Быстрая разработка</h3>
+              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                 Создаем веб-сервисы и мобильные приложения под задачи бизнеса без долгих циклов.
               </p>
             </div>
 
-            <div className="p-6 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
-              <h3 className="font-bold text-slate-900 dark:text-white mb-3">Self-hosted инфраструктура</h3>
-              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            <div className="p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
+              <h3 className="font-semibold text-slate-900 dark:text-white mb-3">Self-hosted инфраструктура</h3>
+              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                 Разворачиваем LLM и ИИ-агентов в вашем контуре: от архитектуры до поддержки.
               </p>
             </div>
 
-            <div className="p-6 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
-              <h3 className="font-bold text-slate-900 dark:text-white mb-3">Доступ к ИИ-сервисам</h3>
-              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            <div className="p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
+              <h3 className="font-semibold text-slate-900 dark:text-white mb-3">Доступ к ИИ-сервисам</h3>
+              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                 Организуем работу с OpenAI, Anthropic и другими провайдерами с комплаенсом.
               </p>
             </div>
 
-            <div className="p-6 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
-              <h3 className="font-bold text-slate-900 dark:text-white mb-3">Бесплатные промпты</h3>
-              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            <div className="p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
+              <h3 className="font-semibold text-slate-900 dark:text-white mb-3">Бесплатные промпты</h3>
+              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                 Подборка готовых промптов для ассистентов — поможет быстрее стартовать с ИИ.
               </p>
             </div>
@@ -207,7 +207,7 @@ export default function Home() {
               className="group p-8 bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl text-white hover:shadow-xl transition-all"
             >
               <div className="text-4xl mb-4">🧮</div>
-              <h3 className="text-2xl font-bold mb-3">Рассчитать ROI от ИИ</h3>
+              <h3 className="text-xl font-bold mb-3">Рассчитать ROI от ИИ</h3>
               <p className="text-blue-100 mb-6">
                 Узнайте, сколько ваш бизнес может сэкономить с помощью автоматизации процессов
               </p>
@@ -225,7 +225,7 @@ export default function Home() {
               className="group p-8 bg-gradient-to-br from-purple-600 to-purple-700 rounded-2xl text-white hover:shadow-xl transition-all"
             >
               <div className="text-4xl mb-4">📚</div>
-              <h3 className="text-2xl font-bold mb-3">Читать блог</h3>
+              <h3 className="text-xl font-bold mb-3">Читать блог</h3>
               <p className="text-purple-100 mb-6">
                 Практические статьи о внедрении ИИ, промпт-инжиниринге и автоматизации
               </p>
@@ -241,10 +241,10 @@ export default function Home() {
       </section>
 
 {/* Форма связи */}
-      <section id="contact" className="py-20 px-6">
+      <section id="contact" className="py-12 px-6">
         <div className="container mx-auto max-w-lg">
           <div className="text-center mb-10">
-            <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-4">
+            <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-4">
               Свяжитесь с нами
             </h2>
             <p className="text-slate-600 dark:text-slate-400">
