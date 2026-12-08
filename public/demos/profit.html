@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+
+<html lang="ru"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>AIzi Profit v4.3 · AIzi Lab</title><style>
+:root{--bg:#f4f6fa;--ink:#17243a;--muted:#68758a;--card:#fff;--stroke:#dfe5ee;--blue:#3458df;--green:#13876f;--red:#c7464f;--amber:#b9781a;--soft:#edf2ff}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.45 Inter,Arial,sans-serif;color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer}header{background:#101d34;color:#fff;padding:19px 28px}header .inner{max-width:1440px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:20px}h1{font-size:22px;margin:0;letter-spacing:-.4px}h2{font-size:17px;margin:0 0 14px}h3{font-size:14px;margin:0 0 9px}.tag{display:inline-block;font-size:11px;color:#a9c4ff;letter-spacing:1.5px;font-weight:700}.sub{color:#aebbd0;font-size:12px;margin-top:4px}.wrap{max-width:1440px;padding:22px 24px 50px;margin:auto}.toolbar,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.toolbar{margin-bottom:18px;justify-content:space-between}.pill{background:#e8eefc;color:#344c89;border-radius:40px;padding:7px 11px;font-size:12px}.btn{padding:10px 14px;background:#fff;color:var(--ink);border:1px solid #cfd8e8;border-radius:9px;font-weight:650}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #92abff}select,input[type=number]{border:1px solid #cbd5e1;padding:9px 10px;border-radius:9px;background:#fff;min-width:120px;color:var(--ink)}input[type=range]{width:100%;accent-color:var(--blue)}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--stroke);border-radius:15px;padding:18px;box-shadow:0 3px 12px #17243a05;min-width:0}.metric{grid-column:span 3}.metric small{color:var(--muted);font-size:12px}.metric strong{display:block;font-size:25px;letter-spacing:-.8px;margin:7px 0}.metric .delta{font-size:12px}.positive{color:var(--green)}.negative{color:var(--red)}.neutral{color:var(--muted)}.span8{grid-column:span 8}.span4{grid-column:span 4}.span6{grid-column:span 6}.span12{grid-column:span 12}.section-note{color:var(--muted);font-size:12px;margin:4px 0 14px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.problem{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--stroke)}.problem:last-child{border:0}.number{width:30px;height:30px;border-radius:9px;background:#fce9e9;color:#b73543;font-weight:750;display:grid;place-items:center;flex-shrink:0}.problem-main{flex:1}.problem-main strong{font-size:13px}.problem .loss{font-weight:750;color:var(--red);white-space:nowrap}.problem p{margin:4px 0 0;color:var(--muted);font-size:12px}.bars{display:flex;gap:7px;align-items:end;height:170px;padding:15px 0 0;border-bottom:1px solid #dbe1e9}.bar-col{flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;height:100%;gap:5px}.bar{width:min(32px,75%);background:#b9c9ef;border-radius:5px 5px 0 0;min-height:3px;position:relative}.bar.actual{background:#4260db}.bar-label{font-size:10px;color:var(--muted)}.legend{font-size:11px;color:var(--muted)}.controls{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.control{border:1px solid var(--stroke);border-radius:11px;padding:12px}.control-label{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}.control-label b{font-size:15px}.control small{color:var(--muted)}.result{background:#f0f6fc;border-radius:12px;padding:16px}.result strong{font-size:27px;display:block;margin:5px 0}.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.result-grid>div{border-right:1px solid #d2dfee}.result-grid>div:last-child{border:0}.result-grid small{color:var(--muted)}.action{padding:13px;border:1px solid var(--stroke);border-radius:11px;margin:9px 0;display:flex;align-items:flex-start;gap:10px}.action input{accent-color:var(--blue);margin-top:4px}.action span{font-size:12px;color:var(--muted)}.action strong{display:block;font-size:13px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:760px}td,th{padding:11px 9px;text-align:right;border-bottom:1px solid #e8edf4;font-variant-numeric:tabular-nums}th{color:#68758a;font-weight:700;font-size:11px;white-space:nowrap}td:first-child,th:first-child{text-align:left}tr.active{background:#f0f4ff}tr.store{cursor:pointer}tr.store:hover{background:#f6f8ff}.foot{color:var(--muted);font-size:12px;line-height:1.65}.status{font-size:11px;padding:4px 8px;border-radius:8px;background:#ffefee;color:#a93942}.status.good{background:#e2f6ed;color:#0d795a}.nav{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}.tab{border:1px solid #d8dfec;background:#fff;border-radius:9px;padding:10px 13px;font-weight:650;color:#54617a}.tab.active{background:#182b50;color:#fff;border-color:#182b50}.hidden{display:none!important}.empty{color:var(--muted);padding:12px}.hint{font-size:11px;color:var(--muted)}.plan-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--stroke)}.plan-row:last-child{border:0}.plan-row input{accent-color:var(--blue);margin-top:5px}.plan-row b{font-size:13px}.plan-row span{color:var(--muted);font-size:12px}.callout{padding:13px;border-left:3px solid #4260db;background:#f0f4fc;border-radius:6px;font-size:12px}.kbd{font-size:11px;color:#8e9cb3}.file{display:none}button:disabled{opacity:.45;cursor:not-allowed}@media(max-width:1050px){.metric{grid-column:span 6}.span8,.span4,.span6{grid-column:span 12}}@media(max-width:680px){header{padding:16px}.wrap{padding:16px 12px}.metric{grid-column:span 6;padding:13px}.metric strong{font-size:20px}.controls,.result-grid{grid-template-columns:1fr}.result-grid>div{border:0;border-bottom:1px solid #d2dfee;padding-bottom:6px}h1{font-size:18px}}
+.nav{gap:5px!important;flex-wrap:wrap!important}.tab{font-size:11px!important;padding:6px 9px!important;min-height:0!important}.period-filter{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:650}.period-filter select{min-width:0;padding:6px 7px;font-size:12px}#reportTable th,#reportTable td{padding:9px;border-bottom:1px solid #e0e6ee;text-align:right;white-space:nowrap}#reportTable th:first-child,#reportTable td:first-child{text-align:left}#reportTable th{background:#f0f4fa;color:#334466}#reportSummary .pill{border-radius:9px;padding:12px;font-size:13px} .report-period-controls{position:relative;z-index:2;display:flex;gap:16px;margin:12px 0 16px;align-items:center;flex-wrap:wrap}.report-period-controls label{display:flex;align-items:center;gap:8px;font-weight:650}.report-period-controls select{position:relative;z-index:3;pointer-events:auto!important;opacity:1!important;cursor:pointer;min-width:170px;background:#fff;appearance:auto}#salesPlanEditor .row{gap:10px}#salesPlanEditor input[type=number]{width:190px}
+/* v2.4 — сравнение плана и факта */
+#chart.bars{height:215px;padding-top:23px;gap:7px;overflow:visible}
+#chart .bar-col{gap:4px;min-width:0}
+#chart .bar-pair{display:flex;align-items:flex-end;justify-content:center;gap:4px;height:145px;width:100%}
+#chart .bar{width:clamp(7px,34%,22px);min-height:3px;border-radius:4px 4px 0 0}
+#chart .bar.bar-actual{background:#047857}
+#chart .bar.bar-plan{background:#f59e0b}
+#chart .bar-label{font-size:10px;font-weight:700;white-space:nowrap}
+#chart .bar-gap{font-size:10px;font-weight:800;white-space:nowrap;line-height:1.15}
+#chart .bar-gap.positive{color:#047857}
+#chart .bar-gap.negative{color:#c2410c}
+#chart .bar-gap.neutral{color:#64748b}
+.revenue-legend{gap:15px;font-size:12px;font-weight:750}
+.revenue-legend span{display:inline-flex;align-items:center;gap:5px}
+.legend-key{display:inline-block;width:13px;height:13px;border-radius:3px}
+.key-actual{background:#047857}.key-plan{background:#f59e0b}.key-lastyear{background:#5669cf}#chart .bar.bar-lastyear{background:#5669cf}#chart .bar-gap-yoy{font-size:10px;font-weight:750;line-height:1.2;white-space:nowrap}#chart .bar-gap-yoy.positive{color:#047857}#chart .bar-gap-yoy.negative{color:#c7464f}#chart .bar-gap-yoy.neutral{color:#64748b}
+.chart-explain{margin-top:7px;font-size:10px;color:#64748b}
+@media(max-width:480px){#chart.bars{gap:3px}#chart .bar-pair{gap:2px}#chart .bar-label,#chart .bar-gap{font-size:9px}}
+#network .report-period-controls{display:flex!important;position:relative!important;z-index:100;isolation:isolate;gap:18px;align-items:center;flex-wrap:wrap;margin:16px 0}#network .report-period-controls label{display:flex;gap:8px;align-items:center;cursor:pointer}#network select#reportYear,#network select#reportMonth{pointer-events:auto!important;user-select:auto!important;cursor:pointer!important;position:relative!important;z-index:101!important;min-width:155px;min-height:40px;color:#10243e;background-color:#fff;opacity:1!important;appearance:auto!important}
+/* v3.1 — компактное меню действий с проектом */
+.rph-file-menu{position:relative;z-index:250;flex-shrink:0}
+.rph-file-trigger{display:inline-flex;gap:8px;align-items:center;justify-content:center;white-space:nowrap;font-weight:700}
+.rph-dots{font-size:23px;line-height:12px;letter-spacing:1px;transform:translateY(-2px)}
+.rph-file-dropdown{position:absolute;right:0;top:calc(100% + 8px);width:min(290px,calc(100vw - 32px));padding:9px;background:#fff;border:1px solid #cdd7e7;border-radius:13px;box-shadow:0 15px 45px #122b5540;display:flex;flex-direction:column;gap:4px;z-index:1000}
+.rph-file-dropdown[hidden]{display:none!important}
+.rph-file-dropdown .btn{display:block;width:100%;text-align:left;background:transparent;border:0;box-shadow:none;color:#17243a;padding:10px 12px;border-radius:8px;white-space:normal}
+.rph-file-dropdown .btn:hover,.rph-file-dropdown .btn:focus-visible{background:#eef3ff;color:#2444bd}
+.rph-menu-caption{font-size:10px;color:#68758a;letter-spacing:.1em;font-weight:800;padding:7px 12px 4px}
+.rph-menu-separator{height:1px;background:#e4e9f2;margin:5px 8px}
+.rph-file-dropdown .rph-danger{color:#b43b45}
+.rph-file-dropdown .rph-danger:hover{background:#fff0f1;color:#a52f38}
+@media(max-width:660px){.rph-file-dropdown{right:0;left:auto}}
+
+/* v3.3 — индикатор автосохранения вынесен из потока, без сдвига страницы */
+header .inner{position:relative}
+#saveIndicator{position:absolute;right:0;top:calc(100% + 2px);z-index:400;pointer-events:none;display:inline-block;box-sizing:border-box;min-width:215px;max-width:min(380px,85vw);height:26px;line-height:20px;padding:3px 10px!important;border:1px solid #cdd9ea;border-radius:10px;background:#e8eefc;box-shadow:0 4px 14px #17243a1a;font-size:11px;font-weight:650;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .2s ease}
+@media(max-width:600px){#saveIndicator{right:0;top:calc(100% + 3px);min-width:0;max-width:77vw;font-size:10px}}
+
+/* AIzi Cost Control layout alignment: hide explanatory chips, keep JS hooks available. */
+#scopeNote,#dataSourceBadge,.aizi-period-hint{display:none!important}
+.aizi-nav-svg{width:19px;height:19px;flex:0 0 19px;color:inherit;opacity:.88}
+.aizi-side-nav .tab{display:flex!important;align-items:center!important;gap:11px!important}
+.aizi-side-nav .tab.active .aizi-nav-svg{opacity:1}
+</style><style>
+#network .report-button-filters{display:grid!important;grid-template-columns:1fr;gap:14px!important;position:relative!important;z-index:1!important}
+#network .report-choice{display:grid;gap:8px}
+#network .report-choice-items{display:flex;flex-wrap:wrap;gap:6px}
+#network .report-choice-items button{appearance:none;pointer-events:auto;position:relative;border:1px solid #cbd5e1;border-radius:8px;padding:7px 12px;background:#f3f6fc;color:#17243a;font-size:12px;font-weight:650;cursor:pointer;min-height:35px}
+#network .report-choice-items button.selected{background:#2444bd!important;color:#fff!important;border-color:#2444bd!important}
+#network .report-choice-items button:hover{border-color:#2444bd;box-shadow:0 0 0 1px #2444bd}
+#network #reportYear[hidden],#network #reportMonth[hidden]{display:none!important}
+</style><style>
+/* AIzi Profit v4.0 — Cost Control-inspired left-navigation layout */
+:root{--bg:#eef2f8;--blue:#4166e8;--stroke:#dce5f1}
+body{background:#eef2f8}
+.aizi-app-layout{display:flex;min-height:100vh;align-items:stretch}
+.aizi-sidebar{position:sticky;top:0;height:100vh;width:248px;min-width:248px;flex:0 0 248px;display:flex;flex-direction:column;background:#111c31;color:#e6edfa;border-right:1px solid #263a56;z-index:200;overflow-y:auto}
+.aizi-side-brand{display:flex;align-items:center;gap:12px;padding:26px 18px 24px;border-bottom:1px solid #283950}
+.aizi-brand-mark{display:grid;place-items:center;width:50px;height:50px;flex-shrink:0;border-radius:13px;background:#eaf0ff;color:#182c51;font-size:20px;font-weight:900;letter-spacing:-2px}
+.aizi-brand-mark span{font-weight:500;color:#4667c8}
+.aizi-brand-title{font-size:20px;line-height:1.2;font-weight:790;letter-spacing:-.65px;white-space:nowrap}
+.aizi-brand-caption{margin-top:6px;font-size:8px;letter-spacing:1.1px;color:#8399bd;font-weight:800}
+.aizi-nav-section{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#8195b4;padding:30px 19px 12px}
+.aizi-side-nav.nav{display:flex!important;flex-direction:column;flex-wrap:nowrap!important;gap:6px!important;margin:0!important;padding:0 10px;align-items:stretch}
+.aizi-side-nav .tab{display:flex;align-items:center;gap:12px;text-align:left;white-space:nowrap;width:100%;background:transparent!important;border:1px solid transparent!important;color:#b4c3dc!important;padding:12px 12px!important;font-size:13px!important;font-weight:650;border-radius:10px!important;transition:background .15s,color .15s;min-height:46px!important}
+.aizi-side-nav .tab:hover{background:#20324d!important;color:#fff!important}
+.aizi-side-nav .tab.active{background:#3357aa!important;border-color:#476bc0!important;color:#fff!important;box-shadow:inset 3px 0 0 #a3c1ff}
+.aizi-nav-icon{font-size:19px;width:22px;text-align:center;display:inline-block;flex-shrink:0;line-height:1}
+.aizi-nav-text{flex:1}
+.aizi-side-footer{margin-top:auto;padding:25px 18px 23px}
+.aizi-side-chip{font-size:11px;color:#b7cbe7;display:flex;align-items:center;gap:8px;border:1px solid #334760;border-radius:11px;padding:11px 10px}
+.aizi-live-dot{width:7px;height:7px;border-radius:100%;background:#4ed2a5}
+.aizi-side-note{font-size:11px;color:#768daa;margin:13px 0 0 4px}
+.aizi-workspace{flex:1;min-width:0;max-width:100%}
+.aizi-workspace header{background:#fff;color:#17243a;padding:17px 26px;border-bottom:1px solid #dce5f1;box-shadow:0 1px 4px #17243a05}
+.aizi-workspace header .inner{max-width:none;min-height:55px}
+.aizi-workspace header .tag{color:#5375c5;font-size:9px}
+.aizi-workspace header .sub{color:#72829c}
+.aizi-workspace header h1{font-size:23px;color:#1d2d49}
+.aizi-version{font-size:12px;font-weight:500;color:#94a0b1;margin-left:7px}
+.aizi-workspace .wrap{max-width:none;margin:0 auto;padding:20px 25px 55px}
+.aizi-workspace .toolbar{background:#fff;border:1px solid #dee6f1;border-radius:13px;padding:12px 15px;margin-bottom:19px;gap:9px}
+.aizi-workspace .card{box-shadow:0 5px 19px #101e3808}
+.aizi-workspace #saveIndicator{top:calc(100% + 4px);right:0;z-index:650}
+.aizi-workspace .rph-file-menu{z-index:450}
+@media(max-width:1100px){.aizi-sidebar{width:215px;min-width:215px;flex-basis:215px}.aizi-brand-title{font-size:18px}.aizi-side-nav .tab{font-size:12px!important;padding:11px 10px!important}.aizi-workspace .wrap{padding:18px 15px 40px}}
+@media(max-width:720px){.aizi-app-layout{display:block}.aizi-sidebar{height:auto;width:100%;min-width:0;position:relative;min-height:0;overflow:visible;padding-bottom:9px}.aizi-side-brand{padding:12px 15px;border-bottom:0}.aizi-brand-mark{width:38px;height:38px;font-size:16px}.aizi-brand-title{font-size:17px}.aizi-nav-section,.aizi-side-footer{display:none}.aizi-side-nav.nav{flex-direction:row;overflow-x:auto;white-space:nowrap;gap:5px!important;padding:3px 10px 5px}.aizi-side-nav .tab{width:auto;min-height:38px!important;padding:9px 11px!important;flex-shrink:0}.aizi-nav-icon{font-size:15px;width:16px}.aizi-workspace header{padding:11px 14px}.aizi-workspace header h1{font-size:18px}.aizi-workspace header .sub{display:none}.aizi-workspace .wrap{padding:12px 10px 35px}.aizi-workspace .toolbar{padding:10px}.aizi-workspace header .inner{gap:8px;flex-wrap:wrap}.aizi-workspace header .pill{font-size:10px}}
+</style><style>
+/* AIzi Cost Control design system, adapted to Profit's existing controls */
+:root{color-scheme:dark;--bg:#0b1220;--ink:#ecf3fa;--muted:#9badc2;--card:#121f31;--stroke:#304157;--blue:#71dcce;--green:#8de0a7;--red:#ff8891;--amber:#f5be6b;--soft:#192a40;--pane:#121f31;--pane2:#192a40;--line:#304157;--text:#ecf3fa;--accent:#71dcce;--warn:#f5be6b;--bad:#ff8891;--good:#8de0a7}
+html,body{background:#0b1220!important;color:#ecf3fa!important;font:14px/1.45 Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important}
+.aizi-app-layout{background:#0b1220!important}
+.aizi-sidebar{width:235px!important;min-width:235px!important;flex-basis:235px!important;background:#101b2b!important;border-right:1px solid #304157!important;padding:20px 12px!important}
+.aizi-side-brand{display:block!important;padding:0!important;border:none!important;margin:0 10px 24px!important}
+.aizi-cc-brand{font-size:25px;line-height:1.2;font-weight:850;letter-spacing:-.6px;color:#ecf3fa}
+.aizi-cc-brand em{color:#71dcce;font-style:normal}
+.aizi-cc-sub{color:#9badc2;font-size:11px;margin-top:1px}
+.aizi-side-nav.nav{padding:0!important;gap:5px!important}
+.aizi-side-nav .tab{padding:12px!important;min-height:0!important;border:0!important;border-radius:10px!important;background:transparent!important;font-weight:500!important;font-size:14px!important;color:#ecf3fa!important}
+.aizi-side-nav .tab.active{background:#203447!important;color:#71dcce!important;box-shadow:none!important}
+.aizi-side-nav .tab:hover{background:#203447!important;color:#71dcce!important}
+.aizi-side-footer{margin-top:auto;padding:18px 10px!important}
+.aizi-cc-footer{font-size:11px;line-height:1.55;color:#9badc2}
+.aizi-workspace{background:#0b1220!important}
+.aizi-workspace header{background:#0b1220!important;box-shadow:none!important;border:0!important;padding:22px 22px 0!important;color:#ecf3fa!important}
+.aizi-workspace header .inner{margin:0!important;max-width:1800px!important;min-height:auto!important}
+.aizi-workspace header h1{font-size:25px!important;font-weight:750!important;color:#ecf3fa!important;letter-spacing:0!important}
+.aizi-workspace header .sub{font-size:14px!important;color:#9badc2!important}
+.aizi-workspace .wrap{padding:16px 22px 45px!important;max-width:1800px!important}
+.aizi-workspace .toolbar{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;gap:9px!important;margin-bottom:18px!important}
+.aizi-workspace .card{background:#121f31!important;border:1px solid #304157!important;border-radius:13px!important;padding:17px!important;box-shadow:none!important;color:#ecf3fa!important}
+.aizi-workspace .card h2,.aizi-workspace h2{font-size:17px!important;color:#ecf3fa!important}
+.aizi-workspace h3{color:#ecf3fa!important}
+.aizi-workspace .metric strong{color:#ecf3fa;font-weight:750}
+.analysis-mode-box{margin-top:18px;padding:16px;background:#192a40;border:1px solid #304157;border-radius:14px}
+.analysis-mode-box b{display:block;color:#ecf3fa;font-size:15px;margin-bottom:4px}
+.analysis-mode-subtitle{color:#9badc2;font-size:12px;line-height:1.45;margin-bottom:12px}
+.analysis-mode-options{display:grid;gap:10px}
+.analysis-mode-option{display:flex;gap:12px;align-items:flex-start;padding:12px 13px;border:1px solid #304157;border-radius:12px;background:#101b2b;cursor:pointer;transition:border-color .15s ease,background .15s ease,box-shadow .15s ease}
+.analysis-mode-option:hover{border-color:#4e6b89;background:#142338}
+.analysis-mode-option input{margin-top:3px;accent-color:#71dcce;flex:0 0 auto}
+.analysis-mode-option>span{display:block}
+.analysis-mode-option strong{display:block;color:#ecf3fa;font-size:14px;font-weight:700}
+.analysis-mode-option span span{display:block;color:#9badc2;font-size:12px;line-height:1.45;margin-top:3px}
+.analysis-mode-option.selected{border-color:#71dcce;background:#173146;box-shadow:0 0 0 1px #71dcce inset}
+.analysis-mode-option.selected strong{color:#71dcce}
+#modeExplanation{margin:12px 0 0;color:#cfe1f1!important;font-size:12px;line-height:1.55}
+
+.aizi-workspace .metric small,.aizi-workspace .foot,.aizi-workspace .section-note,.aizi-workspace .hint,.aizi-workspace .empty{color:#9badc2!important}
+.aizi-workspace button,.aizi-workspace .btn{background:#192a40!important;color:#ecf3fa!important;border:1px solid #304157!important;border-radius:9px!important;padding:9px 12px!important;font-size:14px}
+.aizi-workspace button:hover{border-color:#71dcce!important}
+.aizi-workspace .btn.primary,.aizi-workspace button.primary{background:#147d7b!important;border-color:#269a94!important;color:white!important}
+.aizi-workspace input,.aizi-workspace select,.aizi-workspace textarea{background:#101b2b!important;color:#ecf3fa!important;border:1px solid #304157!important;border-radius:8px!important;padding:9px!important}
+.aizi-workspace input:focus-visible,.aizi-workspace select:focus-visible,.aizi-workspace button:focus-visible{outline:2px solid #71dcce!important;outline-offset:1px}
+.aizi-workspace input[type=range]{accent-color:#71dcce!important}
+.aizi-workspace .pill{background:#23394d!important;color:#9badc2!important;border-radius:20px!important;padding:3px 9px!important;font-size:11px!important}
+.aizi-workspace .grid{gap:13px!important}
+.aizi-workspace .positive,.aizi-workspace .good{color:#8de0a7!important}
+.aizi-workspace .negative,.aizi-workspace .bad{color:#ff8891!important}
+.aizi-workspace .neutral{color:#9badc2!important}
+.aizi-workspace .bar{background:#3b6672!important}
+.aizi-workspace .bar.actual{background:#3b9a9b!important}
+.aizi-workspace .bars{border-color:#304157!important}
+.aizi-workspace .bar-label,.aizi-workspace .legend{color:#9badc2!important}
+.aizi-workspace .problem,.aizi-workspace .plan-row{border-color:#304157!important}
+.aizi-workspace .problem .number{background:#302934!important;color:#ff8891!important}
+.aizi-workspace .problem .loss{color:#ff8891!important}
+.aizi-workspace .control,.aizi-workspace .action{border:1px solid #304157!important;background:#121f31!important}
+.aizi-workspace .result{background:#1a3040!important;color:#ecf3fa!important}
+.aizi-workspace .result-grid>div{border-color:#304157!important}
+.aizi-workspace .callout{background:#1a3040!important;border-left:3px solid #71dcce!important}
+.aizi-workspace table{font-size:12px}
+.aizi-workspace td,.aizi-workspace th{border-bottom:1px solid #29384b!important;padding:9px!important}
+.aizi-workspace th{color:#9badc2!important;background:#121f31!important}
+.aizi-workspace tr.active,.aizi-workspace tr.store:hover{background:#1d3045!important}
+.aizi-workspace .status{background:#342a36!important;color:#ff8891!important}
+.aizi-workspace .status.good{background:#1e3f3a!important;color:#8de0a7!important}
+.aizi-workspace .rph-file-dropdown{background:#1b2e43!important;border:1px solid #304157!important;box-shadow:0 12px 35px #0008!important}
+.aizi-workspace .rph-file-dropdown button{background:transparent!important;border:0!important;text-align:left}
+.aizi-workspace .rph-file-dropdown button:hover{background:#203447!important}
+.aizi-workspace .rph-file-menu .rph-menu-caption{color:#9badc2!important}
+#network .report-choice-items button{background:#192a40!important;color:#ecf3fa!important;border-color:#304157!important}
+#network .report-choice-items button.selected{background:#147d7b!important;border-color:#269a94!important;color:white!important}
+#network .report-choice-items button:hover{border-color:#71dcce!important;box-shadow:none!important}
+#rphPinBackdrop{background:#000a!important}
+#rphPinDialog{background:#142238!important;border:1px solid #304157!important;color:#ecf3fa!important}
+#rphPinDialog p{color:#9badc2!important}
+#rphPinInput{background:#101b2b!important;color:#ecf3fa!important;border:1px solid #304157!important}
+#rphPinError{color:#ff8891!important}
+#saveIndicator{color:#71dcce!important;background:#23394d!important}
+.aizi-workspace [style*="background:#f"],.aizi-workspace [style*="background: #f"]{background:#1a3040!important}
+@media(max-width:800px){.aizi-sidebar{position:relative!important;top:auto!important;height:auto!important;width:100%!important;min-width:0!important;padding:13px!important}.aizi-side-brand{margin:0 0 12px!important}.aizi-side-nav.nav{display:flex!important;flex-direction:row!important;overflow-x:auto}.aizi-side-nav .tab{width:auto!important;white-space:nowrap!important;flex-shrink:0!important;padding:9px!important;font-size:12px!important}.aizi-side-footer{display:none!important}.aizi-workspace header{padding:14px!important}.aizi-workspace .wrap{padding:12px!important}}
+
+/* Profit v4.2: same header and file actions composition as Cost Control */
+.aizi-workspace header .inner{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:15px!important;flex-wrap:wrap!important}
+.aizi-cc-header-actions{display:flex;gap:14px;align-items:center;margin-left:auto;min-height:44px;position:relative}
+.aizi-cc-save-indicator{display:inline-flex!important;position:static!important;align-items:center!important;justify-content:flex-end!important;min-width:168px!important;max-width:260px!important;height:auto!important;min-height:30px!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;text-align:right!important;font-size:12px!important;color:#71dcce!important;white-space:nowrap!important;pointer-events:none!important;line-height:1.4!important}
+.aizi-cc-header-actions .rph-file-menu{position:relative;z-index:1200}
+.aizi-cc-header-actions .rph-file-trigger{background:#192a40!important;color:#ecf3fa!important;border:1px solid #304157!important;border-radius:10px!important;padding:10px 15px!important;min-height:44px;font-size:14px!important}
+.aizi-cc-header-actions .rph-file-trigger:hover{border-color:#71dcce!important}
+.aizi-cc-header-actions .rph-file-dropdown{background:#1b2e43!important;border-color:#304157!important;color:#ecf3fa!important;top:calc(100% + 8px)!important}
+.aizi-cc-header-actions .rph-file-dropdown .btn{color:#ecf3fa!important}
+.aizi-cc-header-actions .rph-file-dropdown .btn:hover{background:#263e54!important;color:#71dcce!important}
+.aizi-cc-header-actions .rph-menu-caption{color:#9badc2!important}
+.aizi-workspace .toolbar{margin-top:0!important}
+.aizi-demo-label{font-size:11px!important}
+@media(max-width:680px){.aizi-cc-header-actions{width:100%;justify-content:space-between}.aizi-cc-save-indicator{min-width:0!important;max-width:180px!important;text-align:left!important;justify-content:flex-start!important}.aizi-cc-header-actions .rph-file-dropdown{right:0!important}}
+</style><style id="aizi-unified-project-style">
+/* AIzi Unified Project UI 1.4 - same three actions across modules */
+.aizi-unify-menu .aizi-menu-label{font-size:10px;letter-spacing:.12em;color:#9badc2;font-weight:800;padding:8px 12px 6px}
+.aizi-unify-menu .aizi-main-action{width:100%;display:flex!important;align-items:center;gap:12px;text-align:left!important;background:transparent!important;color:#ecf3fa!important;border:0!important;border-radius:9px!important;padding:12px!important;min-height:54px!important;cursor:pointer;font-size:14px!important}
+.aizi-unify-menu .aizi-main-action:hover{background:#263e54!important;color:#71dcce!important}
+.aizi-unify-menu .aizi-main-action .u-icon{display:inline-flex;align-items:center;justify-content:center;width:28px;flex:0 0 28px;font-size:19px;color:#71dcce}
+.aizi-unify-menu .aizi-main-action .u-title{display:block;font-size:13px;font-weight:750;color:inherit}
+.aizi-unify-menu .aizi-main-action .u-caption{display:block;font-size:11px;font-weight:400;color:#9badc2;margin-top:2px}
+.aizi-unify-menu .aizi-unify-divider{height:1px;background:#304157;margin:7px 9px}
+.aizi-unify-menu .aizi-expand{display:flex!important;align-items:center;justify-content:space-between;width:100%;border:0!important;background:transparent!important;color:#aabbd0!important;padding:11px 12px!important;text-align:left!important;border-radius:9px!important;cursor:pointer;font-size:13px!important}
+.aizi-unify-menu .aizi-expand:hover{background:#263e54!important;color:#ecf3fa!important}
+.aizi-unify-menu .aizi-advanced[hidden]{display:none!important}
+.aizi-unify-menu .aizi-advanced{border-top:1px solid #304157;padding-top:7px}
+.aizi-unify-menu .aizi-advanced > button{display:block;width:100%;text-align:left!important;padding:10px 12px!important;font-size:12px!important;color:#b7c8d9!important;background:transparent!important;border:0!important;border-radius:7px!important}
+.aizi-unify-menu .aizi-advanced > button:hover{background:#263e54!important;color:#71dcce!important}
+.aizi-unify-menu .aizi-advanced .rph-danger,.aizi-unify-menu .aizi-advanced .project-menu-danger{color:#ff8891!important}
+</style><script src="aizi_excel.js"></script></head><body><div class="aizi-app-layout"><aside aria-label="Навигация AIzi Profit" class="aizi-sidebar"><div class="aizi-side-brand"><div class="aizi-cc-brand">AI<em>zi</em> Lab</div><div class="aizi-cc-sub">PROFIT · v4.3</div></div><nav class="nav aizi-side-nav"><button class="tab active" data-tab="overview"><svg class="aizi-nav-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12"/></svg><span class="aizi-nav-text">Обзор сети</span></button><button class="tab" data-tab="model"><svg class="aizi-nav-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M7 16V8M12 16V4M17 16v-5"/><path d="m5 9 2-2 2 2M10 6l2-2 2 2"/></svg><span class="aizi-nav-text">Симулятор решений</span></button><button class="tab" data-tab="finance"><svg class="aizi-nav-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg><span class="aizi-nav-text">Финансовая модель</span></button><button class="tab" data-tab="plan"><svg class="aizi-nav-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M9 10l1.5 1.5L13 9M9 16h6"/></svg><span class="aizi-nav-text">План действий</span></button><button class="tab" data-tab="network"><svg class="aizi-nav-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14"/><path d="M3 19h18M8 8h8M8 12h8M8 16h3"/></svg><span class="aizi-nav-text">Отчёты</span></button><button class="tab" data-tab="tools"><svg class="aizi-nav-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4l-3.2 3.2-3-3z"/></svg><span class="aizi-nav-text">Инструменты</span></button><button class="tab" data-tab="method"><svg class="aizi-nav-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22"/><path d="M8 7h8M8 11h7"/></svg><span class="aizi-nav-text">Методика</span></button><button class="tab" data-tab="guide"><svg class="aizi-nav-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.7 1.5c-.8 1-2.2 1.4-2.2 3M12 17h.01"/></svg><span class="aizi-nav-text">Инструкция</span></button></nav><div class="aizi-side-footer"><div class="aizi-cc-footer">12 магазинов · демонстрационная сеть<br/>Локальное хранение данных</div></div></aside><div class="aizi-workspace"><header><div class="inner"><div><h1 id="aiziPageTitle">Обзор сети</h1><div class="sub">Управление продажами и прибылью розничной сети</div></div><div class="aizi-cc-header-actions"><span class="aizi-cc-save-indicator" aria-live="polite" id="saveIndicator" role="status">● Данные загружены</span><div class="rph-file-menu" id="rphFileMenu"><button aria-controls="rphFileDropdown" aria-expanded="false" aria-haspopup="true" class="btn rph-file-trigger" id="rphFileTrigger" type="button"><span aria-hidden="true" class="rph-dots">⋯</span> Проект <span aria-hidden="true">▾</span></button><div aria-label="Действия с проектом" class="rph-file-dropdown" hidden="" id="rphFileDropdown" role="group"><div class="rph-menu-caption">ДАННЫЕ И ПРОЕКТ</div><button class="btn" id="saveProject">Сохранить проект</button><button class="btn" id="loadProject">Загрузить проект</button><input accept=".json,application/json" class="file" id="projectFile" type="file"/><button class="btn" id="downloadTemplate">Скачать шаблон CSV</button><button class="btn" id="uploadBtn">Загрузить CSV / Excel</button><input accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="file" id="csvFile" type="file"/><div class="rph-menu-separator"></div><button class="btn rph-danger" id="restore">Вернуть демоданные</button></div></div></div></div></header><main class="wrap"><div class="toolbar"><div class="row"><label for="storeSel"><b>Магазин:</b></label><select id="storeSel"></select><span class="pill" id="scopeNote">Отдельный магазин</span><span class="pill aizi-demo-label" id="dataSourceBadge">ДЕМО · 12 магазинов · синтетические данные</span><span class="pill aizi-period-hint">Период только для «Основной»</span><label class="period-filter">Год <select id="periodYear"></select></label><label class="period-filter">Месяц <select id="periodMonth"></select></label><label class="period-filter">Неделя <select id="periodWeek"></select></label></div><div class="row"></div><div class="page" id="overview"><section class="grid"><div class="card metric"><small>Выручка, факт</small><strong id="mRevenue"></strong><div class="delta" id="mRevGap"></div></div><div class="card metric"><small>Опер. прибыль (при наличии финансов)</small><strong id="mProfit"></strong><div class="delta" id="mMargin"></div></div><div class="card metric"><small>Потенциал KPI</small><strong id="mPotential"></strong><div class="delta neutral" id="potentialUnit">Потенциал выручки</div></div><div class="card metric"><small>Точка безубыточности (финансы)</small><strong id="mBreakEven"></strong><div class="delta" id="mSafety"></div></div><div class="card span8"><div class="panel-head"><h2>Где магазин недополучает результат</h2><span class="pill">Оценка по отдельным KPI</span></div><div id="problems"></div><div class="section-note">Эффекты отдельных факторов нельзя автоматически складывать: они пересекаются. Их расчетная база — фактические остальные KPI.</div></div><div class="card span4"><h2>Профиль магазина</h2><div id="profile"></div><h3 id="salesChartHeading" style="margin-top:21px">Динамика выручки</h3><div aria-label="График выручки: факт, план и прошлый год" class="bars" id="chart" role="img"></div><div class="row revenue-legend" style="margin-top:12px"><span><i class="legend-key key-actual"></i> Факт</span><span><i class="legend-key key-plan"></i> План</span><span><i class="legend-key key-lastyear"></i> Прошлый год</span></div><div class="chart-explain">Под каждым периодом — отклонение к плану и к прошлому году. Точные суммы — при наведении.</div></div><div class="card span12"><div class="callout" id="diagnosis"></div></div><div class="card span12" id="salesPlanEditor"><h2>План продаж · ввод и загрузка</h2><p class="section-note">План задаётся для магазина и периода из верхних фильтров «Основной». Можно ввести вручную или загрузить файл. В режиме «Все магазины» сумма распределяется между магазинами пропорционально их действующим планам.</p><div class="row" style="margin:12px 0"><label>План продаж, ₽ <input id="planEntry" min="0" step="1000" type="number"/></label><button class="btn primary" id="planApply">Сохранить план</button><button class="btn" id="planTemplate">Шаблон CSV</button><button class="btn" id="planUploadBtn">Загрузить планы CSV / Excel</button><input accept=".csv,.xlsx" class="file" id="planFile" type="file"/><span class="pill" id="planNotice">План</span></div></div></section></div><div class="page hidden" id="model"><section class="grid"><div class="card span8"><div class="panel-head"><h2>Управленческий симулятор</h2><button class="btn" id="resetSliders">Сбросить сценарий</button></div><p class="section-note">Введи целевые цифры вручную. Эффект пересчитывается автоматически; план действий формируется по изменённым здесь показателям; для каждого KPI есть 10 вариантов шагов, а глубина плана зависит от масштаба цели.</p><div class="controls" id="controls"></div><div class="callout" style="margin-top:15px">Важно: сценарий не является прогнозом. Он показывает экономику гипотезы при постоянстве остальных параметров. Вклад в прибыль учитывает дополнительную переменную нагрузку и разовый бюджет внедрения.</div></div><div class="card span4"><h2>Эффект сценария / месяц</h2><div class="result"><small>Δ Выручка — главный результат для директора</small><strong id="impact"></strong><div id="impactPercent"></div></div><div class="result-grid" style="margin:17px 0"><div><small>Δ Операционная прибыль</small><b id="simRevenue"></b></div><div><small>Δ Валовая прибыль</small><b id="simGross"></b></div><div><small>Δ Расходы</small><b id="simCosts"></b></div></div><div class="foot" id="scenarioDetails"></div><div class="analysis-mode-box"><b>Режим анализа</b><div class="analysis-mode-subtitle">Выберите формат сценария: быстрый базовый или детальный с опорой на дополнительные данные.</div><div class="analysis-mode-options"><label class="analysis-mode-option selected"><input checked="" name="analysisMode" type="radio" value="standard"/><span><strong>Базовый сценарий</strong><span>Быстрый вариант: действия из библиотеки без подтверждения файлами.</span></span></label><label class="analysis-mode-option"><input name="analysisMode" type="radio" value="deep"/><span><strong>Углублённый сценарий</strong><span>Детальный вариант: проверка причин по загруженным отчётам и фактам.</span></span></label></div><p class="foot" id="modeExplanation">Быстрые мероприятия без подтверждения причин. Повторения отслеживаются по магазину и KPI.</p></div><div id="deepInputs" style="display:none;margin-top:14px"><h3>Документы для выбранных KPI</h3><div id="deepRequirements"></div><label class="btn" style="display:inline-block;margin-top:12px;cursor:pointer">Загрузить отчёты CSV<input accept=".csv,text/csv" id="deepFiles" multiple="" style="display:none" type="file"/></label><div class="foot" id="deepFileStatus" style="margin-top:10px"></div><div class="foot" id="deepFindings" style="margin-top:10px"></div></div><button class="btn primary" id="addScenario" style="width:100%;margin-top:14px">Создать план по сценарию</button></div><div class="card span12"><h2>Сравнение сценариев</h2><div class="tablewrap"><table><thead><tr><th>Показатель</th><th>Сейчас</th><th>После изменений</th><th>Разница</th></tr></thead><tbody id="comparison"></tbody></table></div></div></section></div><div class="page hidden" id="finance"><section class="grid"><div class="card span12"><div class="panel-head"><h2>Финансовая модель магазина</h2><span class="pill" id="finStoreName"></span></div><p class="section-note">Отдельный ввод для каждого магазина. Сохраняется в браузере только на этом устройстве. В демонстрационном проекте финансовые данные уже заполнены для каждого магазина. При импорте фактических показателей демоданные не подмешиваются; финансовую модель импортированных магазинов необходимо заполнить отдельно.</p><div class="controls" id="finFields"></div><p class="section-note" id="finInputsNote"></p><div class="row"><button class="btn primary" id="finSave">Сохранить финансы магазина</button><button class="btn" id="finDemo">Подставить демонстрационный пример</button><button class="btn" id="finClear">Очистить финансы этого магазина</button></div></div><div class="card span12"><h2>Экономика магазина за месяц</h2><div class="grid"><div class="card metric"><small>Выручка</small><strong id="finRevenue"></strong></div><div class="card metric"><small>Опер. прибыль*</small><strong id="finProfit"></strong></div><div class="card metric"><small>Рентабельность*</small><strong id="finReturn"></strong></div><div class="card metric"><small>Точка безубыточности*</small><strong id="finBE"></strong></div></div><p>Запас финансовой прочности: <b id="finSafety"></b></p><div class="callout" id="finFormula"></div><p class="foot">*Упрощённая модель управленческой прибыли: выручка × (валовая маржа − переменные расходы) − фиксированные расходы. Точка безубыточности действительна, если структура затрат и проценты не меняются. Налоги и неучтённые статьи исключены.</p></div></section></div><div class="page hidden" id="plan"><section class="grid"><div class="card span8"><div class="panel-head"><h2>План действий директора</h2><button class="btn" id="exportPlan">Выгрузить план CSV</button></div><p class="section-note">Задачи формируются из целей симулятора: стандартные — из библиотеки, глубокие — по проверяемым данным. Отмечай выполнение; история стандартных рекомендаций сохраняется локально в этом браузере.</p><div id="actions"></div></div><div class="card span4"><h2>Управленческий цикл</h2><div class="callout">1. Найти отклонение → 2. Сформулировать гипотезу → 3. Назначить владельца и срок → 4. Замерить факт после действия → 5. Зафиксировать подтверждённый эффект.</div><div id="planStat" style="margin-top:15px"></div><h3 style="margin-top:23px">Результат пока не подтверждён</h3><p class="foot">Расчётный потенциал не равен сэкономленным деньгам. Чтобы подтвердить эффект, сравни KPI и прибыль до/после, по возможности скорректировав трафик, акции и сезонность.</p></div></section></div><div class="page hidden" id="network"><section class="grid"><div class="card span12"><h2>Отчёты по продажам и финансовым показателям</h2><div class="report-period-controls report-button-filters">
+<div class="report-choice"><b>Год отчёта</b><div aria-label="Выбор года" class="report-choice-items" id="reportYearButtons" role="group"></div></div>
+<div class="report-choice"><b>Месяц отчёта</b><div aria-label="Выбор месяца" class="report-choice-items" id="reportMonthButtons" role="group"></div></div>
+<span aria-live="polite" class="pill" id="reportSelectionStatus"></span>
+<select aria-hidden="true" hidden="" id="reportYear"></select><select aria-hidden="true" hidden="" id="reportMonth"></select>
+</div><p class="foot">Расходы учитываются по календарным месяцам; недельные данные только по продажам. Все начальные цифры демонстрационные.</p><div class="row" id="reportSummary" style="margin:12px 0"></div><div class="tablewrap"><table id="reportTable" style="width:100%"></table></div></div><div class="card span12"><div class="panel-head"><h2>Рейтинг сети: где начать работу</h2><button class="btn" id="exportNetwork">Выгрузить рейтинг CSV</button></div><p class="section-note">Сортировка по расчётной недополученной валовой прибыли относительно единого набора бенчмарков. Кликни магазин, чтобы открыть диагностику.</p><div class="tablewrap"><table><thead><tr><th>Магазин</th><th>Выручка</th><th>План</th><th>Выполнение</th><th>CR</th><th>UPT</th><th>ASP</th><th>Опер. прибыль</th><th>Потенциал*</th></tr></thead><tbody id="storesTable"></tbody></table></div></div></section></div><div class="page hidden" id="tools"><section class="grid">
+<div class="card span6"><h2>01 · План — факт — прогноз</h2><p class="section-note">Укажи прошедшие и календарные дни месяца. Прогноз по текущему среднедневному темпу; сезонность и недельные колебания здесь не учитываются.</p><div class="controls"><div class="control"><label for="elapsed">Прошло дней</label><input id="elapsed" max="31" min="1" type="number" value="20"/></div><div class="control"><label for="monthDays">Дней в месяце</label><input id="monthDays" max="31" min="28" type="number" value="30"/></div></div><div class="callout" id="forecastResult" style="margin-top:12px"></div></div>
+<div class="card span6"><h2>02 · Обратный калькулятор KPI</h2><p class="section-note">Введи желаемую дополнительную месячную выручку. Получишь три <b>альтернативных</b> и один комбинированный математический путь — они не складываются.</p><label for="targetGain">Дополнительная выручка, ₽</label><input id="targetGain" min="0" step="100000" style="width:100%" type="number" value="1000000"/><div id="reverseResult" style="margin-top:12px"></div><div class="row" id="reverseButtons" style="margin-top:10px;gap:7px"><button class="btn primary" data-reverse="A">Применить A · CR</button><button class="btn" data-reverse="B">Применить B · UPT</button><button class="btn" data-reverse="C">Применить C · ASP</button><button class="btn" data-reverse="D">Применить D · комплексно</button></div></div>
+<div class="card span6"><h2>03 · Контроль эффективности мероприятий</h2><p class="section-note">Фиксируй фактические результаты после действий. Система сравнивает наблюдаемые изменения, но не считает их автоматически причинным эффектом.</p><label for="reviewTask">Мероприятие</label><select id="reviewTask" style="width:100%;margin-bottom:10px"></select><div class="controls"><div class="control"><label for="reviewKpi">KPI</label><select id="reviewKpi"><option value="cr">CR, %</option><option value="upt">UPT</option><option value="asp">ASP, ₽</option><option value="traffic">Трафик</option></select></div><div class="control"><label for="reviewAfter">Факт после мероприятия</label><input id="reviewAfter" min="0" step="any" style="width:100%" type="number"/></div></div><button class="btn primary" id="recordReview" style="margin-top:12px">Зафиксировать результат</button><div id="reviews" style="margin-top:10px"></div></div>
+<div class="card span6"><h2>04 · Сравнение магазинов</h2><p class="section-note">Сравнение с магазинами <b>похожего трафика</b> (±30%); это лишь предварительная группа, а не полноценное сопоставление по формату, площади и ассортименту.</p><div id="peerResult"></div></div>
+<div class="card span12"><div class="panel-head"><h2>05 · Отчёт руководителю за один клик</h2><button class="btn primary" id="printReport">Открыть отчёт для печати / PDF</button></div><p class="section-note">Резюме по выбранному магазину: выполнение плана, текущие KPI, финансовый результат при наличии модели, цели симулятора, задачи и зафиксированные итоги.</p><div id="managerReport"></div></div>
+</section></div><div class="page hidden" id="method"><section class="grid"><div class="card span6"><h2>Формулы и ограничения</h2><p class="foot"><b>Выручка</b> = трафик × CR × UPT × ASP.<br/><b>Валовая прибыль</b> = выручка × валовая маржа.<br/><b>Операционная прибыль (упрощ.)</b> = валовая прибыль − ФОТ − аренда − прочие операционные расходы − переменные расходы (% выручки).<br/><b>Точка безубыточности</b> = (ФОТ + аренда + прочие расходы) / (маржа − переменные расходы в %).<br/><b>Потенциал KPI</b> = max(0, выручка при бенчмарках − факт) × (маржа − переменные расходы в %).<br/><b>Сценарий</b>: Δ прибыль = Δ выручка × (маржа − переменный %) − дополнительные ежемесячные затраты − разовый бюджет внедрения / выбранный период окупаемости (в модели: 1 месяц).</p><p class="foot">Бенчмарки заданы для демо вручную: CR ≥ 11%, UPT ≥ 1,7, ASP ≥ 2 600 ₽. Не являются нормативом отрасли; реальная версия должна сравнивать сопоставимые магазины с поправкой на формат, трафик и ассортимент. Для сети нельзя интерпретировать сумму возможностей как план роста без проверки реализуемости и ограничений спроса.</p></div><div class="card span6"><h2>Как загрузить реальные данные</h2><p class="foot">Кнопка «Шаблон CSV» скачает файл с необходимыми столбцами. Заполни строки и загрузи CSV в UTF-8 (разделитель <b>;</b> или <b>,</b>). Данные не отправляются на сервер: приложение работает внутри браузера. При импорте по формуле проверяется согласованность выручки с трафиком, CR, UPT и ASP; значения выручки вычисляются по KPI.</p><p class="foot"><b>Поля:</b> store, traffic, cr, upt, asp, plan, margin, payroll, rent, other, variable, trend1…trend6 (историческая выручка). Суммы в рублях; CR, margin, variable — в процентах, например 10.5. Файл должен содержать строку заголовков.</p><p class="foot">Для промышленной версии добавим почасовую детализацию, товарные группы, сопоставимые магазины, причино-следственный анализ, роли и доступы, API/POS-интеграции, историю решений и проверку реализованных эффектов. Сейчас это управленческий прототип, а не полноценная прогнозная или причинная модель.</p><button class="btn primary" id="template2">Скачать шаблон данных</button></div></section></div><div class="page hidden" id="guide"><section class="grid"><div class="card span12"><h2>Инструкция по работе с AIzi Profit</h2><p class="callout">Начните с выбора магазина в верхней панели. Все цифры в начальном проекте демонстрационные. Прежде чем принимать решения, загрузите собственные данные и проверьте их корректность. Для новичка рекомендуемый порядок: Диагностика → Симулятор → План действий → Инструменты.</p></div>
+<div class="card span6"><h2>01 · Основной</h2><p>Показывает выполнение плана, CR, UPT, ASP, расчетные разрывы с демонстрационными ориентирами и потенциальный прирост. Красная зона — гипотеза, а не доказательство причины. При отсутствии финансовой модели показывается только потенциальная выручка.</p></div>
+<div class="card span6"><h2>02 · Симулятор решений</h2><p>Вводите целевые значения вручную. Выручка считается как трафик × CR/100 × UPT × ASP. Выберите <b>стандартный</b> режим (варианты из библиотеки) либо <b>глубокий</b> (потребуются отчёты, например почасовые трафик/чеки, смены или товарные продажи). Сформируйте план на основе <b>изменённых вами KPI</b>. Прогноз не означает гарантию результата.</p></div>
+<div class="card span6"><h2>03 · Финансовая модель</h2><p>По каждому магазину вводятся валовая маржа, ФОТ, аренда, эксплуатация, прочие и переменные расходы. На их основе появляются операционная прибыль, рентабельность, точка безубыточности и влияние сценария на прибыль. Если финансовых данных нет — эти цифры не подставляются автоматически. Не используйте приложение для разграничения доступа к конфиденциальным данным.</p></div>
+<div class="card span6"><h2>04 · План действий</h2><p>Здесь находятся мероприятия, созданные из симулятора, ответственные и сроки. Отмечайте выполнение. Чтобы проверить пользу мероприятия, перейдите в «Инструменты» → «Контроль эффективности» и внесите результат после выполнения. Сама галочка не подтверждает экономию.</p></div>
+<div class="card span6"><h2>01 · Все магазины</h2><p>В верхнем фильтре выберите «Все магазины» для общей выручки, плана, KPI сети и пяти магазинов с наибольшим отставанием. CR, UPT и ASP пересчитываются по суммарным числителям и знаменателям. Симулятор, финансовая модель и планы действий остаются помагазинными. Для них сначала выберите конкретный магазин.</p></div><div class="card span6"><h2>03 · Финансы и источники</h2><p>Все 12 демонстрационных магазинов имеют вымышленные продажи и финансовые данные. После импорта фактических продаж из CSV / XLSX демонстрационная финансовая модель не наследуется; заполните реальные расходы самостоятельно. На верхней панели видно, используются демоданные или импортированные значения.</p></div><div class="card span6"><h2>05 · Отчёты</h2><p>Рейтинг магазинов по показателям и расчётному потенциалу. Выберите строку магазина, чтобы перейти к его диагностике. Для справедливого сравнения следует учитывать формат, площадь, сезон и ассортимент.</p></div>
+<div class="card span6"><h2>06 · Инструменты — прогноз и калькулятор</h2><p><b>План — факт — прогноз:</b> введите прошедшие и календарные дни. Оценка закрытия месяца основана на текущем темпе; историческую сезонность она пока не моделирует. <b>Обратный калькулятор:</b> задайте желаемый прирост выручки; система предложит отдельные варианты роста CR, UPT или ASP. Выбранный вариант передаёт все соответствующие KPI в симулятор.</p></div>
+<div class="card span6"><h2>06 · Инструменты — контроль и сравнение</h2><p><b>Контроль мероприятий:</b> выберите задачу, KPI и внесите факт после изменения. Система запомнит сравнение до/после; причинную связь необходимо подтверждать с учётом трафика, акций и сезонности. <b>Сравнение магазинов:</b> пока используются магазины с близким месячным трафиком; при появлении дополнительных параметров сравнение можно уточнить.</p></div>
+<div class="card span6"><h2>06 · Инструменты — отчёт</h2><p>Кнопка отчёта открывает отдельную страницу для печати или сохранения в PDF средствами браузера. В неё попадают показатели выбранного магазина, цели, задачи и статус проверки эффектов. Проверьте цифры и формулировки до отправки руководителю.</p></div>
+<div class="card span6"><h2>07 · Методика</h2><p>Формулы, демо-ориентиры и ограничения интерпретации. Прочитайте перед использованием расчётного потенциала и точки безубыточности. Эффекты отдельных KPI нельзя просто складывать.</p></div>
+<div class="card span6"><h2>07 · Отчёты и план продаж</h2><p>Сверху выберите год, месяц или конкретную неделю. «Все недели» показывает месяц, «Все месяцы» — год. На вкладке «Отчёты» внесите план выбранного магазина (или распределите план сети) либо загрузите CSV/XLSX с колонками <code>store,year,month,week,plan</code>. Значение week=0 означает план месяца; 1–5 — план недели. Значение month=0 означает план года. Для разных периодов планы сохраняются отдельно. Данные месячных/недельных продаж до реального импорта — синтетическая демонстрация; не путайте их с реальными результатами. При выборе недели финансовая модель не рассчитывает недельный P&amp;L из месячного без дополнительных данных.</p></div><div class="card span6"><h2>09 · Хранение и импорт</h2><p><b>Загрузить CSV / Excel:</b> поддерживаемые файлы обрабатываются локально. <b>Сохранить проект:</b> создаёт резервную копию JSON. <b>Загрузить проект:</b> возвращает сохранённое состояние. Автосохранение в браузере может исчезнуть после очистки данных браузера или смены устройства; сохраняйте резервную копию. Не отправляйте конфиденциальные исходники в онлайн-сервисы без согласования с компанией.</p></div>
+</section></div></main></div></div><script>
+'use strict';const $=id=>document.getElementById(id), fmt=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0}).format(n),rub=n=>fmt(Math.round(n))+' ₽',pct=n=>n.toFixed(1).replace('.',',')+'%',round=n=>Math.round(n);const bench={cr:11,upt:1.7,asp:2600};let seed=[['Москва Ривьера',32000,9.3,1.58,2450,13500000,55,2350000,1850000,820000,2.8],['Москва Европолис',29000,11.7,1.75,2690,15000000,57,2440000,2010000,830000,2.7],['Москва Атриум',38000,10.2,1.6,2900,17800000,54,2600000,2850000,1070000,3.2],['Москва Метрополис',42000,11.1,1.82,2780,21000000,56,3400000,3100000,1250000,3.1],['Санкт-Петербург Галерея',35000,8.9,1.66,2560,14900000,55,2250000,2400000,950000,3],['Казань Мега',27000,10.4,1.62,2430,12500000,54,2050000,1450000,720000,2.8],['Екатеринбург Гринвич',25000,9.7,1.68,2530,11400000,56,1870000,1500000,740000,2.6],['Краснодар Галерея',24000,11.3,1.72,2490,11700000,53,1980000,1350000,710000,3],['Новосибирск Аура',26000,8.8,1.55,2330,11500000,52,1950000,1390000,760000,3.2],['Нижний Новгород Фантастика',21000,10.6,1.7,2650,10900000,57,1640000,1260000,610000,2.6],['Самара Космопорт',21500,9.1,1.51,2290,9900000,54,1590000,1190000,610000,2.9],['Ростов Горизонт',23000,10.9,1.64,2520,11300000,55,1690000,1300000,690000,2.8]];
+let stores=seed.map((a,i)=>({store:a[0],traffic:a[1],cr:a[2],upt:a[3],asp:a[4],plan:a[5],margin:a[6],payroll:a[7],rent:a[8],other:a[9],variable:a[10],trend:Array.from({length:6},(_,j)=>round(a[1]*a[2]/100*a[3]*a[4]*(j===5?1:.83+j*.037+Math.sin(i+j)*.014)))}));let current=0,settings={},extraPlan={},done={};try{done=JSON.parse(localStorage.getItem('rph-done')||'{}')}catch{};let FIN_PERIOD='2026-09';
+let financeDB={};try{financeDB=JSON.parse(localStorage.getItem('rph-finance-v14')||'{}')}catch{}
+const financeKeys=['margin','payroll','rent','utilities','other','variable'];
+function financeKey(s){return FIN_PERIOD+'|'+s.store}
+function fin(s){const o=financeDB[financeKey(s)];return o&&financeKeys.every(k=>Number.isFinite(o[k])&&o[k]>=0)&&o.margin<=100&&o.variable<o.margin?o:null}
+function saveFin(){try{localStorage.setItem('rph-finance-v14',JSON.stringify(financeDB))}catch(e){alert('Не удалось сохранить финансовые данные в браузере. Экспортируйте резервную копию.') }}
+function fixedCost(f){return f.payroll+f.rent+f.utilities+f.other}
+function financeProfit(s,r=revenue(s)){const f=fin(s);return f?r*(f.margin-f.variable)/100-fixedCost(f):null}
+function financeBreakEven(s){const f=fin(s);return f&&f.margin>f.variable?fixedCost(f)/((f.margin-f.variable)/100):null}
+function renderFinance(){const s=stores[current],f=fin(s);$('finStoreName').textContent=s.store+' · сентябрь 2026';$('finFields').innerHTML=financeKeys.map(k=>{const names={margin:'Валовая маржа, %',payroll:'ФОТ с начислениями, ₽',rent:'Аренда, ₽',utilities:'Коммунальные и эксплуатация, ₽',other:'Прочие постоянные расходы, ₽',variable:'Переменные расходы, % выручки'};return `<label class="control"><small>${names[k]}</small><input style="width:100%" type="number" min="0" ${['margin','variable'].includes(k)?'max="100" step="0.1"':'step="1000"'} data-fin="${k}" value="${f?f[k]:''}" placeholder="Нет данных"></label>`}).join('');$('finInputsNote').textContent=f?'Финансовая модель заполнена. Изменения сохраняются после нажатия «Сохранить».':'Финансовые данные не внесены. Прибыль и безубыточность не рассчитываются.';const r=revenue(s),pr=financeProfit(s),be=financeBreakEven(s);$('finRevenue').textContent=rub(r);$('finProfit').textContent=pr===null?'Нет данных':rub(pr);$('finReturn').textContent=pr===null?'—':pct(r?pr/r*100:0);$('finBE').textContent=be===null?'Нет данных':rub(be);$('finSafety').textContent=be===null?'—':pct((r-be)/Math.max(r,1)*100);$('finFormula').textContent=f?`Формула: ${rub(r)} × (${pct(f.margin)} − ${pct(f.variable)}) − ${rub(fixedCost(f))} = ${rub(pr)}. Точка безубыточности: ${rub(fixedCost(f))} / ${pct(f.margin-f.variable)} = ${rub(be)}.`:'Заполните финансовые параметры, чтобы увидеть формулы и результаты.'}
+$('finSave').onclick=()=>{const o={};let error='';$('finFields').querySelectorAll('input').forEach(el=>{const v=el.value.trim().replace(',','.');if(v===''||!Number.isFinite(Number(v))||Number(v)<0)error='Заполните все поля неотрицательными числами.';else o[el.dataset.fin]=Number(v)});if(error||o.margin>100||o.variable>=o.margin||o.variable>100){alert(error||'Проверьте маржу и переменные расходы: маржа должна быть больше переменных расходов, обе доли не выше 100%.');return}financeDB[financeKey(stores[current])]=o;saveFin();delete settings[current];render()};
+$('finClear').onclick=()=>{if(!confirm('Очистить финансовые параметры только этого магазина?'))return;delete financeDB[financeKey(stores[current])];saveFin();delete settings[current];render()};
+$('finDemo').onclick=()=>{const s=stores[current];const o={margin:s.margin,payroll:s.payroll,rent:s.rent,utilities:Math.round(s.other*.3),other:Math.round(s.other*.7),variable:s.variable};financeDB[financeKey(s)]=o;saveFin();delete settings[current];render()};
+function revenue(s){return s.traffic*s.cr/100*s.upt*s.asp}function profit(s,rev=revenue(s)){return financeProfit(s,rev)}function potential(s){let base=revenue(s);let target=s.traffic*Math.max(s.cr,bench.cr)/100*Math.max(s.upt,bench.upt)*Math.max(s.asp,bench.asp);return Math.max(0,(target-base)*(fin(s)?(fin(s).margin-fin(s).variable)/100:1))}function loss(s,k){let val={cr:Math.max(s.cr,bench.cr),upt:Math.max(s.upt,bench.upt),asp:Math.max(s.asp,bench.asp)};let r=s.traffic*(k==='cr'?val.cr:s.cr)/100*(k==='upt'?val.upt:s.upt)*(k==='asp'?val.asp:s.asp);return Math.max(0,(r-revenue(s))*(fin(s)?(fin(s).margin-fin(s).variable)/100:1))}function nameFor(k){return {cr:'Конверсия',upt:'Товаров в чеке',asp:'Средняя цена товара'}[k]}function reasons(k){return {cr:'Проверить покрытие продавцами по часам, очереди, работу с посетителями и наличие размеров.',upt:'Проанализировать комплекты, допродажи, выкладку и наличие сопутствующих товаров.',asp:'Оценить структуру продаж, долю скидок, представленность дорогих категорий.'}[k]}function id(s){return s.store.replace(/[^a-zа-яё0-9]/gi,'_')}
+function options(){let old=$('storeSel').value;$('storeSel').innerHTML=stores.map((s,i)=>`<option value="${i}">${escapeHtml(s.store)}</option>`).join('');$('storeSel').value=String(Math.min(current,stores.length-1))}function escapeHtml(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function render(){const s=stores[current];if(!s)return;const r=revenue(s),p=profit(s),v=potential(s),be=financeBreakEven(s);$('mRevenue').textContent=rub(r);$('mRevGap').textContent='К плану: '+pct((r/s.plan-1)*100);$('mRevGap').className='delta '+(r>=s.plan?'positive':'negative');$('mProfit').textContent=p===null?'Нет данных':rub(p);$('mProfit').className=p===null?'neutral':p>=0?'positive':'negative';$('mMargin').textContent=p===null?'Заполните финансовую модель':'Рентабельность: '+pct(p/r*100);$('mPotential').textContent=rub(v);$('mBreakEven').textContent=be===null?'Нет данных':rub(be);$('mSafety').textContent=be===null?'Заполните финансовую модель':'Запас прочности: '+pct((r-be)/r*100);$('potentialUnit').textContent=fin(s)?'Потенциальный вклад после переменных расходов':'Потенциальный прирост выручки (финансы не загружены)';let problems=['cr','upt','asp'].map(k=>({k,loss:loss(s,k)})).filter(x=>x.loss>1).sort((a,b)=>b.loss-a.loss);$('problems').innerHTML=problems.length?problems.map((x,i)=>`<div class="problem"><div class="number">${i+1}</div><div class="problem-main"><strong>${nameFor(x.k)}: ${x.k==='cr'?pct(s.cr):x.k==='upt'?s.upt.toFixed(2):rub(s.asp)} → ориентир ${x.k==='cr'?pct(bench.cr):x.k==='upt'?bench.upt.toFixed(2):rub(bench.asp)}</strong><p>${reasons(x.k)}</p></div><div class="loss">${rub(x.loss)}</div></div>`).join(''):'<div class="empty">По заданным KPI магазин достиг бенчмарков. Проверим затраты и другие драйверы.</div>';$('profile').innerHTML=[['Трафик',fmt(s.traffic)],['CR',pct(s.cr)],['UPT',s.upt.toFixed(2)],['ASP',rub(s.asp)],['Средний чек',rub(s.upt*s.asp)]].map(([k,v])=>`<div class="panel-head" style="padding:5px 0;border-bottom:1px solid #edf0f5"><span class="legend">${k}</span><b>${v}</b></div>`).join('');let max=Math.max(s.plan,...s.trend)*1.05;$('chart').innerHTML=s.trend.map((x,i)=>`<div class="bar-col"><div title="${rub(x)}" class="bar ${i===5?'actual':''}" style="height:${Math.max(4,x/max*146)}px"></div><span class="bar-label">${['апр','май','июн','июл','авг','сен'][i]}</span></div>`).join('');let top=problems[0];$('diagnosis').innerHTML=top?`<b>Приоритет для директора:</b> ${nameFor(top.k).toLowerCase()} — максимальный отдельный разрыв (${rub(top.loss)} ${fin(s)?'расчётного вклада':'потенциальной выручки'} в месяц). <b>Первое действие:</b> ${reasons(top.k)} <b>Управленческое условие:</b> подтвердить гипотезу на почасовых/категорийных данных.`:'<b>Приоритет:</b> проверить управляемость затрат, качество плана и эффективность по отделам.';renderControls();renderModel();renderActions();renderTable();renderFinance()}
+const fields=[{k:'cr',t:'Конверсия',unit:'%',step:.1},{k:'upt',t:'Товаров в чеке',unit:'',step:.01},{k:'asp',t:'Средняя цена товара',unit:' ₽',step:10},{k:'traffic',t:'Трафик',unit:' чел.',step:100},{k:'margin',t:'Валовая маржа',unit:'%',step:.1},{k:'expense',t:'Снижение фикс. затрат',unit:' ₽',step:10000},{k:'additional',t:'Доп. расходы каждый месяц',unit:' ₽',step:10000},{k:'investment',t:'Разовый бюджет проекта',unit:' ₽',step:10000}];function baseSettings(){let s=stores[current],f=fin(s);return {cr:s.cr,upt:s.upt,asp:s.asp,traffic:s.traffic,margin:f?f.margin:0,expense:0,additional:0,investment:0}}function renderControls(){let s=stores[current],a=settings[current]||(settings[current]=baseSettings());$('controls').innerHTML=fields.map(f=>`<div class="control"><label class="control-label" for="field_${f.k}"><div><b>${f.t}</b><br><small>${f.k in s?'Сейчас: '+fmt(s[f.k])+f.unit:'Плановое изменение затрат'}</small></div></label><div class="row"><input style="width:100%;min-width:0;font-size:17px;font-weight:700" id="field_${f.k}" aria-label="${f.t}" type="number" inputmode="decimal" data-key="${f.k}" min="${['expense','additional','investment'].includes(f.k)?0:f.k==='upt'?1:f.k==='traffic'||f.k==='asp'?1:0}" ${['cr','margin'].includes(f.k)?'max="100"':''} step="${f.step}" value="${a[f.k]}" ${f.k==='margin'&&!fin(s)?'disabled title="Заполните финансовую модель"':''}><span class="hint">${f.unit}</span></div></div>`).join('');$('controls').querySelectorAll('input').forEach(el=>{el.addEventListener('input',()=>{let n=Number(el.value);if(el.value.trim()===''||!Number.isFinite(n)||n<+el.min||(el.max&&n>+el.max))return;a[el.dataset.key]=n;renderModel();updateDeep()});el.addEventListener('change',()=>{let n=Number(el.value);if(el.value.trim()===''||!Number.isFinite(n)||n<+el.min||(el.max&&n>+el.max)){el.value=a[el.dataset.key];return}a[el.dataset.key]=n;renderModel();updateDeep()})})}
+function calculations(){let s=stores[current],a=settings[current]||baseSettings(),f=fin(s),r=revenue(s),r2=a.traffic*a.cr/100*a.upt*a.asp,old=financeProfit(s);let newp=f?r2*(a.margin-f.variable)/100-fixedCost(f)+a.expense-a.additional-a.investment:null;return {s,a,r,r2,old,newp,delta:f?newp-old:null,gross:f?r2*a.margin/100-r*f.margin/100:null,costs:f?a.expense-a.additional-a.investment-(r2-r)*f.variable/100:null}}
+function renderModel(){let c=calculations(),has=c.delta!==null,delta=has?c.delta:0;let revDelta=c.r2-c.r;$('impact').textContent=(revDelta>=0?'+':'')+rub(revDelta);$('impact').className=revDelta>=0?'positive':'negative';$('impactPercent').textContent='К текущей выручке: '+(c.r>0?(revDelta>=0?'+':'')+pct(revDelta/c.r*100):'—');$('simRevenue').textContent=has?(delta>=0?'+':'')+rub(delta):'Нет данных';$('simGross').textContent=has?(c.gross>=0?'+':'')+rub(c.gross):'—';$('simCosts').textContent=has?(c.costs>=0?'+':'')+rub(c.costs):'—';$('scenarioDetails').textContent=has?`Новая выручка: ${rub(c.r2)}. Прогнозная прибыль: ${rub(c.newp)}. Разовый бюджет ${rub(c.a.investment)} отнесён на первый месяц. Эффект последующих месяцев: ${rub(delta+c.a.investment)}. Это сценарий, не гарантия.`:`Новая выручка: ${rub(c.r2)}. Прирост выручки: ${rub(c.r2-c.r)}. В отсутствие финансовой модели не рассчитываем прибыль.`;let comp=[['Трафик',c.s.traffic,c.a.traffic,'num'],['Конверсия',c.s.cr,c.a.cr,'pct'],['UPT',c.s.upt,c.a.upt,'dec'],['ASP',c.s.asp,c.a.asp,'rub'],['Выручка',c.r,c.r2,'rub']];if(has)comp.push(['Опер. прибыль',c.old,c.newp,'rub']);const f=(n,type)=>type==='pct'?pct(n):type==='dec'?n.toFixed(2):type==='rub'?rub(n):fmt(n);$('comparison').innerHTML=comp.map(([k,v1,v2,type])=>`<tr><td>${k}</td><td>${f(v1,type)}</td><td>${f(v2,type)}</td><td class="${v2-v1>=0?'positive':'negative'}">${v2-v1>0?'+':''}${f(v2-v1,type)}</td></tr>`).join('')}
+
+const ACTION_LIBRARY={"cr":[["Входная зона и витрины","Проверить чистоту стекла, актуальность образов, обзор входа и соответствие витрин сезона","Администратор"],["Свет и атмосфера","Обойти торговый зал: светильники, температура, запахи, музыка, чистота, примерочные","Администратор"],["Контакт с покупателем","Проверить приветствие и первый контакт; дать команде конкретный стандарт без навязчивости","Директор магазина"],["Покрытие пиковых часов","Сопоставить трафик по часам с выходами продавцов; перенести смены на пики без увеличения ФОТ","Директор магазина"],["Очереди и кассовая зона","Замерить время ожидания на кассе и в примерочную; устранить узкое место","Администратор"],["Наличие размеров","Проверить доступность ходовых размеров в зале и скорость пополнения с подсобки","Руководитель отдела"],["Активная работа в примерочных","Организовать доступность консультанта у примерочных и оперативную подачу размеров","Руководитель отдела"],["Качество торгового зала","Проверить навигацию, проходы, состояние примерочных и удобство поиска товара","Директор магазина"],["Разбор отказов","Собирать основные причины отказов и устранять лидирующую причину еженедельно","Руководитель отдела"],["Практика продаж","Провести наблюдение и обратную связь по консультациям: выявление потребности, подбор, закрытие покупки","Директор магазина"]],"upt":[["Комплект в каждой зоне","Собрать 5 готовых сочетаний вещей рядом с ключевыми артикулами","Визуальный мерчандайзер"],["Допродажа сопутствующих","Подготовить релевантные аксессуары и второй товар для основных категорий","Руководитель отдела"],["Алгоритм второго товара","Отработать с командой ненавязчивое предложение второго изделия","Директор магазина"],["Контроль наличия комплектов","Проверить наличие размеров и цветов для комплектных покупок","Руководитель отдела"],["Комплекты в примерочной","Предлагать дополнения к выбранному образу во время примерки","Старший продавец"],["Кассовая допродажа","Настроить уместное предложение аксессуаров в кассовой зоне","Администратор"],["Анализ чеков","Разделить продажи по 1, 2 и 3+ единицам и выделить наиболее удачные практики","Аналитик"],["Обучение стилизации","Провести мини-тренинг по формированию образов из актуальной коллекции","Руководитель отдела"],["Витрины комплектов","Оформить кросс-категорийные истории и оценить изменение UPT","Визуальный мерчандайзер"],["Ежедневная практика","Поставить контроль UPT по сменам и разбирать сильные и слабые консультации","Директор магазина"]],"asp":[["Структура ценовых сегментов","Проверить долю базового, среднего и верхнего ценового сегмента","Аналитик"],["Представленность premium","Проверить заметность более дорогих релевантных товаров, не скрывая доступные варианты","Визуальный мерчандайзер"],["Работа со скидками","Проверить глубину скидок и корректность применения акций","Коммерческий руководитель"],["Наличие дорогих хитов","Проверить запасы и размеры в высокоценных бестселлерах","Руководитель отдела"],["Управление миксом","Сравнить выручку и маржу по категориям, скорректировать торговую площадь","Коммерческий руководитель"],["Аргументация ценности","Обучить продавцов объяснять качество, посадку и особенности продукта","Директор магазина"],["Проверка промомеханик","Оценить влияние действующих акций на среднюю цену и маржу","Аналитик"],["Подбор альтернатив","Предлагать клиенту подходящие альтернативы нескольких ценовых уровней","Руководитель отдела"],["Выкладка новой коллекции","Усилить представленность полноценных новых капсул","Визуальный мерчандайзер"],["Контроль ASP по отделам","Разобрать ASP по категориям и сменам, выявить провалившийся микс","Аналитик"]],"traffic":[["Проверка входа","Проверить видимость входа, вывеску и актуальность коммуникаций","Администратор"],["Окна максимального потока","Сопоставить трафик ТЦ и магазина по часам и скорректировать витрины","Директор магазина"],["Локальное партнёрство","Протестировать сотрудничество с соседними арендаторами без скидочной гонки","Маркетолог"],["Событие в магазине","Провести небольшую презентацию коллекции для целевых покупателей","Маркетолог"],["Работа с постоянными клиентами","Подготовить разрешённые персональные приглашения и измерить отклик","CRM-менеджер"],["Актуальность карточек","Проверить адрес, часы работы и информацию о магазине в картах и справочниках","Маркетолог"],["Витринный тест","Сравнить две концепции оформления по входящему трафику","Визуальный мерчандайзер"],["Совместная активность с ТЦ","Запросить у торгового центра доступные маркетинговые размещения","Директор магазина"],["Анализ географии","Изучить основные зоны притяжения клиентов и локальный спрос","Аналитик"],["Экономика привлечения","Протестировать канал привлечения с лимитом бюджета и порогом окупаемости","Маркетолог"]],"margin":[["Проверка скидок","Проанализировать использование скидок и исключить ошибки в настройках","Коммерческий руководитель"],["Маржа по категориям","Сопоставить валовую маржу и товарооборот по категориям","Аналитик"],["Коррекция промо","Проверить акции с низкой инкрементальной прибылью","Коммерческий руководитель"],["Снижение потерь","Проверить списания, брак, возвраты и причины расхождений","Директор магазина"],["Доля новой коллекции","Изучить вклад новой коллекции в продажи и маржинальность","Руководитель отдела"],["Контроль ценников","Сверить цены на полке, кассе и в системе","Администратор"],["Управление markdown","Согласовать разумную уценку по возрасту и оборачиваемости товара","Коммерческий руководитель"],["Маржинальный товарный микс","Усилить доступность востребованных категорий с хорошей маржой","Коммерческий руководитель"],["Себестоимость логистики","Проверить распределение транспортных расходов и их влияние на маржу","Финансовый контролёр"],["Еженедельный мост маржи","Разложить изменение маржи на цену, скидки, ассортимент и потери","Аналитик"]],"expense":[["Анализ ФОТ по часам","Сопоставить штатные часы с часами продаж и трафика","Директор магазина"],["Ревизия подрядчиков","Проверить объём и стоимость сервисных услуг","Операционный менеджер"],["Проверка коммунальных услуг","Сопоставить потребление и режим работы оборудования","Технический менеджер"],["Проверка подписок и сервисов","Исключить неиспользуемые регулярные платежи","Финансовый контролёр"],["Согласование графика","Перенести часы работы персонала из провалов в пики","Директор магазина"],["Нормирование расходников","Установить контроль расхода упаковки и хозяйственных средств","Администратор"],["Аудит сверхурочных","Разобрать причины сверхурочных и исключить системную переработку","Директор магазина"],["Договорная экономия","Проверить индексацию, арендные скидки и условия пересмотра","Финансовый контролёр"],["Профилактика оборудования","Снизить повторные ремонты через плановую диагностику","Технический менеджер"],["Контроль бюджета","Разобрать отклонения затрат по статьям и согласовать лимиты","Директор магазина"]],"additional":[["Смета регулярных затрат","Подтвердить статью расходов и владельца бюджета","Финансовый контролёр"],["Пилот на одной смене","Проверить целесообразность дополнительных затрат в ограниченном пилоте","Директор магазина"],["Бюджетное согласование","Проверить лимит и процедуру согласования","Директор магазина"],["Проверка ставки часа","Оценить стоимость добавленной рабочей смены","Финансовый контролёр"],["Контроль окупаемости","Задать минимальный прирост прибыли для покрытия расходов","Аналитик"],["Альтернативы без затрат","Проверить перераспределение ресурсов вместо найма","Директор магазина"],["Переговоры с подрядчиком","Получить альтернативные предложения и проверить цену","Операционный менеджер"],["Поэтапное внедрение","Разделить затраты на этапы по результатам пилота","Директор магазина"],["Проверка двойного учёта","Убедиться, что статья не включена в существующий бюджет","Финансовый контролёр"],["Контроль через 30 дней","Сопоставить реальный эффект с ежемесячной нагрузкой","Аналитик"]],"investment":[["Описание инвестиции","Составить перечень работ и необходимого оборудования","Директор магазина"],["Три предложения","Сравнить сметы поставщиков и стоимость владения","Операционный менеджер"],["Расчёт окупаемости","Сопоставить единовременный платёж и ежемесячный вклад","Финансовый контролёр"],["Пилотный этап","Проверить результат на ограниченном объёме прежде чем масштабировать","Директор магазина"],["Критерии готовности","Определить результат и срок сдачи проекта","Директор магазина"],["План рисков","Оценить риск остановки работы магазина и непредвиденные расходы","Операционный менеджер"],["Проверка альтернатив","Оценить аренду оборудования и операционное решение без CAPEX","Финансовый контролёр"],["План-график","Разбить внедрение на контрольные этапы","Директор магазина"],["Подтверждение результата","Назначить измерение KPI до и после проекта","Аналитик"],["Проверка повторных затрат","Убедиться, что единовременный платёж не повторяется ежемесячно","Финансовый контролёр"]]};
+// Данные глубокого анализа остаются только в памяти текущей вкладки.
+let deepData={};
+const REQ={cr:[['hourly','Почасовой трафик и чеки','date,hour,traffic,checks'],['staff','График сотрудников по часам','date,hour,staff']],upt:[['receipts','Состав чеков','date,receipt_id,employee,sku,qty,price']],asp:[['receipts','Состав чеков и цены','date,receipt_id,employee,sku,qty,price']],traffic:[['hourly','Почасовой трафик','date,hour,traffic,checks']],margin:[['items','Товарные продажи и себестоимость','date,sku,qty,revenue,cost']],expense:[['expenses','Фактические расходы по статьям','date,category,amount']],additional:[['expenses','Обоснование новых расходов','date,category,amount']],investment:[['expenses','Бюджет мероприятий','date,category,amount']]};
+const deepMode=()=>document.querySelector('input[name="analysisMode"]:checked')?.value==='deep';
+function updateAnalysisModeVisuals(){document.querySelectorAll('.analysis-mode-option').forEach(label=>{let input=label.querySelector('input[name="analysisMode"]');label.classList.toggle('selected',!!input?.checked)})}
+function changedKpis(){let c=calculations();return fields.filter(f=>Math.abs(c.a[f.k]-(f.k==='margin'?(fin(c.s)?.margin??0):(f.k in c.s?c.s[f.k]:0)))>1e-6).map(f=>f.k)}
+function updateDeep(){let deep=deepMode();updateAnalysisModeVisuals();$('deepInputs').style.display=deep?'block':'none';$('modeExplanation').textContent=deep?'Сначала загрузите требуемые данные. Не подтверждённые данными причины не будут выдаваться за факты.':'Быстрые мероприятия без доказанной причины; подбор учитывает историю магазина.';if(!deep)return;let keys=changedKpis(),uniq=new Map();keys.forEach(k=>(REQ[k]||[]).forEach(x=>uniq.set(x[0],x)));$('deepRequirements').innerHTML=keys.length?[...uniq.values()].map(x=>`<div class="problem"><div class="problem-main"><b>${escapeHtml(x[1])}</b><p>CSV / XLSX: ${escapeHtml(x[2])}</p><small>${deepData[x[0]]?'✓ Файл загружен, '+deepData[x[0]].length+' строк':'Не загружен'}</small></div></div>`).join(''):'<p class="foot">Для начала измените целевой KPI в симуляторе.</p>';$('deepFileStatus').textContent='Файлы распознаются по колонкам. Персональные данные лучше обезличить.'}
+function parseDeepCSV(txt){let rows=parseCSV(txt.replace(/^\ufeff/,''));if(rows.length<2)throw Error('Нет строк данных');let keys=rows.shift().map(x=>x.trim().toLowerCase());return rows.map(r=>Object.fromEntries(keys.map((k,i)=>[k,(r[i]||'').trim()])))}
+function deepInsights(k){let out=[],h=deepData.hourly,staff=deepData.staff,receipts=deepData.receipts,items=deepData.items,ex=deepData.expenses;const num=x=>Number(String(x||'').replace(',','.'));const sum=(data,key)=>data.reduce((a,r)=>a+num(r[key]),0);if(k==='cr'&&h){let a=h.filter(r=>num(r.traffic)>0&&num(r.checks)>=0);if(a.length){let traffic=sum(a,'traffic'),checks=sum(a,'checks');out.push({title:'Проверка конверсии по часам',desc:`По загруженным строкам: трафик ${fmt(traffic)}, чеки ${fmt(checks)}, конверсия ${pct(traffic?checks/traffic*100:0)}. Сравнить с целевой и выбрать часы с низкой CR.`,evidence:true});if(staff){let ss=new Map(staff.map(r=>[r.date+'|'+r.hour,num(r.staff)]));let uncovered=a.filter(r=>num(r.traffic)>=Math.max(1,traffic/a.length)&&(!ss.has(r.date+'|'+r.hour)||ss.get(r.date+'|'+r.hour)<=1));if(uncovered.length)out.push({title:'Проверить покрытие сменами в часы высокого трафика',desc:`Найдено ${uncovered.length} интервалов с трафиком не ниже среднего, в которых численность не указана или не превышает 1 сотрудника. Проверить фактическое покрытие и рабочие зоны.`,evidence:true});else out.push({title:'Проверка смен не выявила простого сигнала нехватки',desc:'Для проверки обслуживания потребуются роли продавцов, перерывы и нагрузка в примерочных.',evidence:true});}}if(!h)out.push({title:'Не хватает почасового трафика и чеков',desc:'Загрузить date,hour,traffic,checks. Без этого нельзя локализовать слабые часы конверсии.',evidence:false});if(!staff)out.push({title:'Не хватает графика покрытия',desc:'Загрузить date,hour,staff. Невозможно проверить недостаток персонала на пиках.',evidence:false});}
+if((k==='upt'||k==='asp')&&receipts){let valid=receipts.filter(r=>r.receipt_id&&Number.isFinite(num(r.qty)));let basket=new Map();valid.forEach(r=>basket.set(r.receipt_id,(basket.get(r.receipt_id)||0)+num(r.qty)));let one=[...basket.values()].filter(x=>x<=1).length;let qty=sum(valid,'qty'),revenue=valid.reduce((v,r)=>v+num(r.qty)*num(r.price),0);if(basket.size)out.push({title:'Анализ товарной структуры чеков',desc:`Чеков: ${fmt(basket.size)}, однотоварных: ${pct(one/basket.size*100)}, UPT ${ (qty/basket.size).toFixed(2)}, ASP ${rub(qty?revenue/qty:0)}. Сравнить с целью и сегментами сотрудников.`,evidence:true});}if((k==='upt'||k==='asp')&&!receipts)out.push({title:'Нужен состав чеков',desc:'Загрузить date,receipt_id,employee,sku,qty,price; агрегированный средний чек не покажет причины.',evidence:false});
+if(k==='traffic'&&h){let t=sum(h,'traffic');out.push({title:'Детализация трафика',desc:`Загружено ${h.length} интервалов, ${fmt(t)} посетителей. Проверить провалы по дням недели и часам относительно сопоставимой базы.`,evidence:true})}if(k==='margin'&&items){let rv=sum(items,'revenue'),cost=sum(items,'cost');out.push({title:'Фактическая валовая маржа по отчёту',desc:`Выручка ${rub(rv)}, себестоимость ${rub(cost)}, валовая маржа ${rv?pct((rv-cost)/rv*100):'не определяется'}. Требуется сравнение по SKU и категориям.`,evidence:true})}if(['expense','additional','investment'].includes(k)&&ex)out.push({title:'Анализ статей расходов',desc:`Загружено ${ex.length} записей на сумму ${rub(sum(ex,'amount'))}. Нужны плановые значения и период сравнения для оценки экономии.`,evidence:true});if(!out.length)out.push({title:'Нет данных для проверки выбранной гипотезы',desc:'Загрузите документы, указанные в списке, и повторно сформируйте анализ.',evidence:false});return out}
+let actionRotation={};try{actionRotation=JSON.parse(localStorage.getItem('rph-action-rotation')||'{}')}catch{};
+function goalBand(k,before,after){let diff=after-before,relative=Math.abs(diff)/Math.max(Math.abs(before),1);if(k==='cr'){return Math.abs(diff)<=.3?'small':Math.abs(diff)<=1.2?'medium':'large'}if(k==='upt')return Math.abs(diff)<=.06?'small':Math.abs(diff)<=.18?'medium':'large';if(k==='margin')return Math.abs(diff)<=.5?'small':Math.abs(diff)<=2?'medium':'large';if(k==='asp'||k==='traffic')return relative<=.03?'small':relative<=.1?'medium':'large';return Math.abs(diff)<=30000?'small':Math.abs(diff)<=150000?'medium':'large'}
+function scenarioTasks(k,before,after,storeKey,prefix){let entries=ACTION_LIBRARY[k]||[],band=goalBand(k,before,after);let rotationKey=storeKey+'|'+k+'|'+band;let offset=actionRotation[rotationKey]||0;let quantity=band==='small'?1:band==='medium'?3:8;let tasks=[];for(let j=0;j<quantity;j++){let x=entries[(offset+j)%entries.length];tasks.push({id:prefix+'_'+k+'_'+j,title:x[0],desc:x[1],owner:x[2],deadline:band==='small'?'3 дня':band==='medium'?'7 дней':'14 дней',value:0})}actionRotation[rotationKey]=(offset+quantity)%entries.length;try{localStorage.setItem('rph-action-rotation',JSON.stringify(actionRotation))}catch{};return {tasks,band}}
+
+function getActions(){let s=stores[current];if(extraPlan[id(s)]?.length)return extraPlan[id(s)];let ranked=['cr','upt','asp'].map(k=>({k,pot:loss(s,k)})).filter(x=>x.pot>0).sort((a,b)=>b.pot-a.pot);let general=ranked.map((x,i)=>({id:id(s)+'_'+x.k,title:`${nameFor(x.k)} — проверить и запустить улучшение`,desc:reasons(x.k),owner:i===0?'Директор магазина':'Руководитель отдела',deadline:i===0?'3 дня':'7 дней',value:x.pot}));if(revenue(s)<s.plan)general.push({id:id(s)+'_forecast',title:'Проверить прогноз и ежедневное выполнение плана',desc:'Разложить GAP на трафик, CR, UPT и ASP; согласовать действия на неделю.',owner:'Директор магазина',deadline:'2 дня',value:0});return [...general,...(extraPlan[id(s)]||[])]}function renderActions(){let arr=getActions(),complete=arr.filter(x=>done[x.id]).length;$('planStat').innerHTML=`<b>${complete} из ${arr.length}</b> задач отмечено выполненными`;$('actions').innerHTML=arr.map(x=>`<label class="plan-row"><input type="checkbox" data-action="${escapeHtml(x.id)}" ${done[x.id]?'checked':''}><div><b>${escapeHtml(x.title)}</b><div><span>${escapeHtml(x.desc)}</span></div><div style="margin-top:5px"><span>Ответственный: ${escapeHtml(x.owner)} · Срок: ${escapeHtml(x.deadline)}${x.value?' · Расчётный вклад: '+rub(x.value):''}</span></div></div></label>`).join('')||'<div class="empty">Задач пока нет</div>';$('actions').querySelectorAll('input').forEach(x=>x.onchange=()=>{done[x.dataset.action]=x.checked;try{localStorage.setItem('rph-done',JSON.stringify(done))}catch{}renderActions()})}
+function renderTable(){let ordered=stores.map((s,i)=>({s,i})).sort((a,b)=>potential(b.s)-potential(a.s));$('storesTable').innerHTML=ordered.map(({s,i})=>{let r=revenue(s),p=profit(s);return `<tr class="store ${i===current?'active':''}" data-store="${i}"><td><b>${escapeHtml(s.store)}</b></td><td>${rub(r)}</td><td>${rub(s.plan)}</td><td class="${r>=s.plan?'positive':'negative'}">${pct(r/s.plan*100)}</td><td>${pct(s.cr)}</td><td>${s.upt.toFixed(2)}</td><td>${rub(s.asp)}</td><td class="${p===null?'neutral':p>=0?'positive':'negative'}">${p===null?'—':rub(p)}</td><td><b>${rub(potential(s))}</b></td></tr>`}).join('');$('storesTable').querySelectorAll('tr.store').forEach(el=>el.onclick=()=>{current=+el.dataset.store;$('storeSel').value=current;render();tab('overview')})}
+function tab(t){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!==t));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===t))}document.querySelectorAll('.tab').forEach(x=>x.onclick=()=>tab(x.dataset.tab));$('storeSel').onchange=e=>{current=+e.target.value;deepData={};render();updateDeep()};$('resetSliders').onclick=()=>{settings[current]=baseSettings();renderControls();renderModel();updateDeep()};$('addScenario').onclick=()=>{let c=calculations(),key=id(c.s),a=c.a,s=c.s;let changes=fields.filter(f=>{let baseline=f.k==='margin'?(fin(s)?.margin??0):(f.k in s?s[f.k]:0);return Math.abs(a[f.k]-baseline)>0.000001});if(!changes.length){alert('Сначала измени хотя бы один показатель в симуляторе.');return}let prefix=key+'_scenario_'+Date.now();let plan=[{id:prefix+'_summary',title:'Проверить экономику и реализуемость сценария',desc:`Сценарий симулятора: новая выручка ${rub(c.r2)} (изменение ${rub(c.r2-c.r)}), ${c.newp===null?'финансовый эффект недоступен без заполнения финансовой модели':'операционная прибыль '+rub(c.newp)+', эффект первого месяца '+rub(c.delta)+', последующих месяцев '+rub(c.delta+a.investment)+' / мес.'} Эффекты отдельных KPI не суммировать. Утвердить цели и контрольные даты.`,owner:'Директор магазина',deadline:'2 дня',value:0}];changes.forEach((f,i)=>{if(deepMode()){let findings=deepInsights(f.k);findings.forEach((x,j)=>plan.push({id:prefix+'_deep_'+f.k+'_'+j,title:(x.evidence?'Проверено: ':'Требуются данные: ')+x.title,desc:x.desc,owner:'Директор магазина / аналитик',deadline:x.evidence?'7 дней':'2 дня',value:0}));return}let initial=f.k==='margin'?(fin(s)?.margin??0):(f.k in s?s[f.k]:0),fmtval=v=>f.k==='asp'||['expense','additional','investment'].includes(f.k)?rub(v):f.k==='cr'||f.k==='margin'?pct(v):f.k==='upt'?v.toFixed(2):fmt(v);let {tasks,band}=scenarioTasks(f.k,initial,a[f.k],key,prefix);plan.push({id:prefix+'_target_'+f.k,title:`${f.t}: ${fmtval(initial)} → ${fmtval(a[f.k])}`,desc:`Масштаб: ${{small:'точечное улучшение',medium:'системная корректировка',large:'комплексная программа'}[band]}. ${tasks.length} конкретных шагов из библиотеки 10 сценариев. Проверить достижимость цели на фактических данных.`,owner:'Директор магазина',deadline:'2 дня',value:0});plan.push(...tasks)});plan.push({id:prefix+'_verify',title:'Проверить фактический экономический эффект',desc:`Сравнить факт с исходным периодом, отделить влияние трафика, сезонности и скидок. ${c.delta===null?'Ориентир по выручке: '+rub(c.r2-c.r)+'; финансовая модель не заполнена.':'Ориентир сценария: '+rub(c.delta)+' в первом месяце, далее '+rub(c.delta+a.investment)+'/мес.'} Не считать потенциал подтверждённой экономией.`,owner:'Директор магазина',deadline:'30 дней',value:0});extraPlan[key]=plan;renderActions();tab('plan')};function csv(rows){return '\ufeff'+rows.map(r=>r.map(v=>String(v).includes(';')||String(v).includes('"')?'"'+String(v).replace(/"/g,'""')+'"':v).join(';')).join('\r\n')}function download(name,content){let blob=new Blob([content],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}const header=['store','traffic','cr','upt','asp','plan','trend1','trend2','trend3','trend4','trend5','trend6'];function sourceRows(){return stores.map(s=>[s.store,s.traffic,s.cr,s.upt,s.asp,s.plan,...s.trend])}function template(){download('aizi_profit_template.csv',csv([header,...sourceRows()]))}$('downloadTemplate').onclick=template;$('template2').onclick=template;$('exportNetwork').onclick=()=>download('aizi_profit_network.csv',csv([['Магазин','Выручка','План','Операционная прибыль','Разрыв KPI'],...stores.map(s=>[s.store,round(revenue(s)),s.plan,profit(s)===null?'':round(profit(s)),round(potential(s))])]));$('exportPlan').onclick=()=>download('aizi_profit_actions.csv',csv([['Магазин','Задача','Ответственный','Срок','Потенциал, ₽','Выполнено'],...getActions().map(a=>[stores[current].store,a.title,a.owner,a.deadline,round(a.value),done[a.id]?'Да':'Нет'])]));$('uploadBtn').onclick=()=>$('csvFile').click();function parseCSV(text){let delim=(text.split(/\r?\n/)[0].match(/;/g)||[]).length>(text.split(/\r?\n/)[0].match(/,/g)||[]).length?';':',';let rows=[],row=[],v='',quoted=false;for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'){if(quoted&&text[i+1]==='"'){v+='"';i++}else quoted=!quoted}else if(c===delim&&!quoted){row.push(v);v=''}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&text[i+1]==='\n')i++;row.push(v);if(row.some(x=>x.trim()))rows.push(row);row=[];v=''}else v+=c}if(v||row.length){row.push(v);rows.push(row)}return rows}function importCsv(text){let rows=parseCSV(text.replace(/^\ufeff/,'')),columns=rows.shift()?.map(s=>s.trim().toLowerCase());if(!columns||header.some(x=>!columns.includes(x)))throw Error('В файле отсутствуют обязательные столбцы шаблона.');if(rows.length<1||rows.length>250)throw Error('Допускается от 1 до 250 магазинов.');let n=rows.map((row,i)=>{let obj={};columns.forEach((c,j)=>obj[c]=row[j]??'');let s={store:obj.store.trim()};if(!s.store)throw Error('Пустое название в строке '+(i+2));for(let k of header.slice(1,6)){let value=String(obj[k]).trim().replace(',','.');if(!value||!Number.isFinite(+value))throw Error('Некорректное число '+k+' в строке '+(i+2));s[k]=+value}if(s.traffic<=0||s.cr<=0||s.cr>100||s.upt<1||s.asp<=0||s.plan<=0)throw Error('Проверь диапазоны показателей в строке '+(i+2));s.trend=header.slice(6).map(k=>{let x=String(obj[k]).trim().replace(',','.');if(!Number.isFinite(+x)||+x<0)throw Error('Некорректный исторический показатель в строке '+(i+2));return +x});s.dataSource='imported';return s});stores=n;current=0;settings={};extraPlan={};options();render();tab('overview')}$('csvFile').onchange=async e=>{let file=e.target.files?.[0];if(!file)return;try{importCsv(await file.text());alert('Загружено магазинов: '+stores.length+'\nВсе расчёты пересчитаны локально.')}catch(err){alert('Импорт отменён: '+err.message)}e.target.value=''};$('restore').onclick=()=>{stores=seed.map((a,i)=>({store:a[0],traffic:a[1],cr:a[2],upt:a[3],asp:a[4],plan:a[5],margin:a[6],payroll:a[7],rent:a[8],other:a[9],variable:a[10],trend:Array.from({length:6},(_,j)=>round(a[1]*a[2]/100*a[3]*a[4]*(j===5?1:.83+j*.037+Math.sin(i+j)*.014)))}));settings={};extraPlan={};current=0;options();render();tab('overview')};document.querySelectorAll('input[name="analysisMode"]').forEach(el=>el.addEventListener('change',updateDeep));
+options();render();updateDeep();
+
+// v1.6 - offline XLSX reader and durable project backup
+const RPH_STATE_KEY='rph-v15-state';
+const RPH_MAX_FILE=20*1024*1024;
+let rphSaveTimer=null;
+function rphStatus(message,bad=false){const el=$('saveIndicator');if(el){el.textContent=message;el.style.background=bad?'#fff0ee':'#e8eefc';el.style.color=bad?'#a93942':'#344c89'}}
+function rphState(){return {schema:'RetailProfitHunterProject',version:15,createdAt:new Date().toISOString(),stores, current, settings,extraPlan,done,financeDB,actionRotation,deepData,analysisMode:document.querySelector('input[name="analysisMode"]:checked')?.value||'standard',activeTab:document.querySelector('.tab.active')?.dataset.tab||'overview'}}
+function rphSaveNow(){try{localStorage.setItem(RPH_STATE_KEY,JSON.stringify(rphState()));rphStatus('✓ Все изменения сохранены · '+new Date().toLocaleTimeString('ru-RU'));return true}catch(err){rphStatus('⚠ Автосохранение недоступно — сохраните проект',true);return false}}
+function rphScheduleSave(){rphStatus('Сохранение…');clearTimeout(rphSaveTimer);rphSaveTimer=setTimeout(rphSaveNow,350)}
+function rphApply(data){if(!data||data.schema!=='RetailProfitHunterProject'||data.version!==15||!Array.isArray(data.stores)||data.stores.length<1||data.stores.length>250)throw Error('Неподдерживаемый файл проекта или число магазинов.');
+  for(const s of data.stores){if(typeof s.store!=='string'||!s.store.trim()||!['traffic','cr','upt','asp','plan'].every(k=>Number.isFinite(s[k]))||!Array.isArray(s.trend)||s.trend.length!==6)throw Error('Неверные показатели магазина в проекте.');}
+  stores=data.stores;current=Math.max(0,Math.min(stores.length-1,Number(data.current)||0));settings=data.settings&&typeof data.settings==='object'?data.settings:{};extraPlan=data.extraPlan&&typeof data.extraPlan==='object'?data.extraPlan:{};done=data.done&&typeof data.done==='object'?data.done:{};financeDB=data.financeDB&&typeof data.financeDB==='object'?data.financeDB:{};actionRotation=data.actionRotation&&typeof data.actionRotation==='object'?data.actionRotation:{};deepData=data.deepData&&typeof data.deepData==='object'?data.deepData:{};
+  try{localStorage.setItem('rph-finance-v14',JSON.stringify(financeDB));localStorage.setItem('rph-done',JSON.stringify(done));localStorage.setItem('rph-action-rotation',JSON.stringify(actionRotation))}catch{}
+  const radio=document.querySelector('input[name="analysisMode"][value="'+(data.analysisMode==='deep'?'deep':'standard')+'"]');if(radio)radio.checked=true;
+  options();render();updateDeep();tab(['overview','model','finance','plan','network','method'].includes(data.activeTab)?data.activeTab:'overview');rphScheduleSave();}
+function rphExport(){clearTimeout(rphSaveTimer);rphSaveNow();const payload=JSON.stringify(rphState(),null,2);const blob=new Blob([payload],{type:'application/json;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Retail_Profit_Hunter_project_'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+$('saveProject').onclick=rphExport;$('loadProject').onclick=()=>$('projectFile').click();
+$('projectFile').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{if(f.size>RPH_MAX_FILE)throw Error('Проект более 20 МБ; для больших объёмов потребуется серверная или файловая база.');const obj=JSON.parse(await f.text());rphApply(obj);alert('Проект восстановлен: '+stores.length+' магазинов.')}catch(err){alert('Не удалось загрузить проект: '+err.message)}e.target.value=''});
+// These handlers listen after original application handlers and capture all relevant changes.
+document.addEventListener('input', e=>{if(e.target.matches('#controls input,#finFields input'))rphScheduleSave()});
+document.addEventListener('change',e=>{if(e.target.matches('#controls input,#finFields input,#storeSel,input[name="analysisMode"],#actions input'))rphScheduleSave()});
+document.addEventListener('click',e=>{if(e.target.closest('#addScenario,#resetSliders,#finSave,#finDemo,#finClear,#restore,#storeSel,#storesTable,#saveProject'))rphScheduleSave()});
+window.addEventListener('pagehide',()=>{clearTimeout(rphSaveTimer);rphSaveNow()});
+// Uncompressed ZIP and DEFLATE XLSX entries are processed entirely inside the browser.
+async function rphXlsxRows(file){if(file.size>RPH_MAX_FILE)throw Error('Excel-файл больше 20 МБ.');const bytes=new Uint8Array(await file.arrayBuffer());const view=new DataView(bytes.buffer);let end=-1;for(let i=bytes.length-22;i>=Math.max(0,bytes.length-65557);i--){if(view.getUint32(i,true)===0x06054b50){end=i;break}}if(end<0)throw Error('Некорректный Excel ZIP.');const n=view.getUint16(end+10,true),offset=view.getUint32(end+16,true);const entries={};let pos=offset;for(let i=0;i<n;i++){if(view.getUint32(pos,true)!==0x02014b50)throw Error('Ошибка структуры ZIP');const method=view.getUint16(pos+10,true),compressed=view.getUint32(pos+20,true),nl=view.getUint16(pos+28,true),el=view.getUint16(pos+30,true),cl=view.getUint16(pos+32,true),loc=view.getUint32(pos+42,true),name=new TextDecoder().decode(bytes.slice(pos+46,pos+46+nl));entries[name]={method,compressed,loc};pos+=46+nl+el+cl}
+  async function read(name){const e=entries[name];if(!e)return null;const l=e.loc;if(view.getUint32(l,true)!==0x04034b50)throw Error('Ошибка ZIP записи');const start=l+30+view.getUint16(l+26,true)+view.getUint16(l+28,true);const body=bytes.slice(start,start+e.compressed);if(e.method===0)return new TextDecoder().decode(body);if(e.method!==8)throw Error('Неподдерживаемое сжатие XLSX');if(typeof DecompressionStream==='undefined')throw Error('Браузер не поддерживает распаковку XLSX без интернета. Попробуйте Chrome / Safari новой версии или сохраните CSV.');const stream=new Blob([body]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return await new Response(stream).text()}
+  const xml=x=>new DOMParser().parseFromString(x,'application/xml');const sharedXml=await read('xl/sharedStrings.xml');const shared=sharedXml?Array.from(xml(sharedXml).getElementsByTagName('si')).map(si=>Array.from(si.getElementsByTagName('t')).map(t=>t.textContent).join('')):[];
+  const wbxml=await read('xl/workbook.xml');if(!wbxml)throw Error('Книга Excel не найдена.');const wb=xml(wbxml);const first=wb.getElementsByTagName('sheet')[0];if(!first)throw Error('Не найден лист Excel');const relId=first.getAttribute('r:id')||first.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');const relationships=await read('xl/_rels/workbook.xml.rels');let target='worksheets/sheet1.xml';if(relationships&&relId){for(const rel of xml(relationships).getElementsByTagName('Relationship'))if(rel.getAttribute('Id')===relId){target=rel.getAttribute('Target');break}}
+  const sheetPath=target.startsWith('/')?target.replace(/^\/+/, ''):'xl/'+target.replace(/^\.\.\//,'');const sheetText=await read(sheetPath);if(!sheetText)throw Error('Первый лист Excel не найден.');const sd=xml(sheetText);if(sd.getElementsByTagName('parsererror').length)throw Error('Ошибка XML листа');let output=[];for(const row of sd.getElementsByTagName('sheetData')[0]?.getElementsByTagName('row')||[]){const columns=[];for(const c of row.getElementsByTagName('c')){const ref=c.getAttribute('r')||'';const letters=/^[A-Z]+/.exec(ref)?.[0];let idx=0;if(letters){for(const ch of letters)idx=idx*26+ch.charCodeAt(0)-64;idx--}else idx=columns.length;const typ=c.getAttribute('t');let v='';if(typ==='inlineStr'){v=Array.from(c.getElementsByTagName('t')).map(x=>x.textContent).join('')}else{v=c.getElementsByTagName('v')[0]?.textContent??'';if(typ==='s')v=shared[Number(v)]??''}columns[idx]=v}if(columns.some(x=>x!==undefined&&String(x).trim()))output.push(Array.from({length:columns.length},(_,i)=>String(columns[i]??'')))}return output}
+async function rphReadRows(file){const ext=file.name.toLowerCase();if(ext.endsWith('.xlsx'))return await rphXlsxRows(file);if(ext.endsWith('.csv'))return parseCSV((await file.text()).replace(/^\ufeff/,''));throw Error('Поддерживаются CSV и Excel .xlsx')}
+function rphRowsCsv(rows){return csv(rows).replace(/^\ufeff/,'')}
+$('csvFile').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{const rows=await rphReadRows(file);if(!rows.length)throw Error('Нет данных');importCsv(rphRowsCsv(rows));rphScheduleSave();alert('Загружено магазинов: '+stores.length+'; сохранение включено.')}catch(err){alert('Импорт отменён: '+err.message)}e.target.value=''};
+$('deepFiles').onchange=async e=>{let messages=[];for(const f of e.target.files){try{const rows=await rphReadRows(f);const data=parseDeepCSV(rphRowsCsv(rows));const cols=Object.keys(data[0]||{}),type=Object.keys(REQ).flatMap(k=>REQ[k]).find(x=>x[2].split(',').every(y=>cols.includes(y)))?.[0];if(!type)throw Error('Тип отчёта не распознан. Проверьте заголовки.');deepData[type]=data;messages.push(f.name+': '+type+' · '+data.length+' строк')}catch(err){messages.push(f.name+': '+err.message)}}updateDeep();$('deepFileStatus').textContent=messages.join(' | ');$('deepFindings').innerHTML=changedKpis().flatMap(k=>deepInsights(k).map(x=>'<p><b>'+escapeHtml(x.title)+'</b>: '+escapeHtml(x.desc)+'</p>')).join('');rphScheduleSave();e.target.value=''};
+try{const previous=localStorage.getItem(RPH_STATE_KEY);if(previous){rphApply(JSON.parse(previous));rphStatus('✓ Предыдущая сессия восстановлена')}else rphSaveNow()}catch(err){rphStatus('⚠ Автовосстановление недоступно; сохраните проект',true)}
+
+
+
+// v1.6: optional management tools; all computation stays in this file.
+let rphExtras={reviews:{},dayInputs:{},gainInputs:{}};
+try{const v=JSON.parse(localStorage.getItem('rph-v16-extras')||'null');if(v&&typeof v==='object')rphExtras={...rphExtras,...v}}catch(e){}
+function persistExtras(){try{localStorage.setItem('rph-v16-extras',JSON.stringify(rphExtras))}catch(e){};if(typeof rphScheduleSave==='function')rphScheduleSave()}
+function currentStoreKey(){return stores[current]?.store||''}
+function numbers(){return {s:stores[current],r:revenue(stores[current]),a:settings[current]||baseSettings()}}
+function toolsRepaint(){const {s,r,a}=numbers();if(!s)return;const key=currentStoreKey(),d=rphExtras.dayInputs[key]||{elapsed:20,total:30};$('elapsed').value=d.elapsed;$('monthDays').value=d.total;const elapsed=Math.max(1,Math.min(d.elapsed,d.total)),remaining=d.total-elapsed;const forecast=r/elapsed*d.total,required=(s.plan-r)/Math.max(1,remaining);$('forecastResult').innerHTML=`<b>Прогноз по текущему темпу:</b> ${rub(forecast)} (${pct(forecast/s.plan*100)} плана).<br><b>Отклонение от плана:</b> ${rub(forecast-s.plan)}.<br>${remaining>0?`Для выполнения плана за оставшиеся ${remaining} дн. потребуется <b>${rub(Math.max(0,required))} в день</b> (текущий темп ${rub(r/elapsed)}/день).`:'Месяц завершён. Пересчёт требуемого темпа недоступен.'}`;
+const gain=rphExtras.gainInputs[key]??1000000;$('targetGain').value=gain;const target=r+gain,cr=s.traffic&&s.upt&&s.asp?target/(s.traffic*s.upt*s.asp)*100:0,upt=s.traffic&&s.cr&&s.asp?target/(s.traffic*s.cr/100*s.asp):0,asp=s.traffic&&s.cr&&s.upt?target/(s.traffic*s.cr/100*s.upt):0;
+const ratio=target/r, factor=ratio>=0?Math.cbrt(ratio):NaN;
+const combined={cr:s.cr*factor,upt:s.upt*factor,asp:s.asp*factor};
+const variants=[{id:'A',name:'только CR',text:`${pct(s.cr)} → ${pct(cr)}`,valid:cr>=0&&cr<=100&&Number.isFinite(cr)},
+{id:'B',name:'только UPT',text:`${s.upt.toFixed(2)} → ${upt.toFixed(3)}`,valid:upt>=1&&Number.isFinite(upt)},
+{id:'C',name:'только ASP',text:`${rub(s.asp)} → ${rub(asp)}`,valid:asp>0&&Number.isFinite(asp)},
+{id:'D',name:'CR + UPT + ASP',text:`CR ${pct(combined.cr)}, UPT ${combined.upt.toFixed(3)}, ASP ${rub(combined.asp)}`,valid:combined.cr>=0&&combined.cr<=100&&combined.upt>=1&&Number.isFinite(combined.asp)}];
+$('reverseResult').innerHTML=`<div class="callout"><b>База:</b> ${rub(r)} · <b>Цель:</b> ${rub(target)} · <b>Δ выручки:</b> +${rub(gain)}<br><br>${variants.map(v=>`<div style="margin:7px 0"><b>Вариант ${v.id} · ${v.name}:</b> ${v.text}${v.valid?'':' <span style="color:#b63535">— недостижим в допустимых диапазонах</span>'}</div>`).join('')}<br><small>A–C — альтернативные варианты. D — комбинированный сценарий равного относительного изменения трёх KPI. Все варианты математические, не являются обещанием достижения показателей. Дополнительная выручка ≠ дополнительная прибыль: из прироста выручки вычитаются себестоимость и переменные затраты, а также дополнительные затраты сценария.</small></div>`;
+document.querySelectorAll('[data-reverse]').forEach(b=>{const v=variants.find(v=>v.id===b.dataset.reverse);b.disabled=!v?.valid});
+let actions=getActions();$('reviewTask').innerHTML=actions.map(x=>`<option value="${escapeHtml(x.id)}">${escapeHtml(x.title.slice(0,75))}</option>`).join('')||'<option value="none">Нет задач — создайте их в симуляторе</option>';const k=$('reviewKpi').value||'cr',base=s[k];if(!$('reviewAfter').value)$('reviewAfter').value=base;renderReviews();renderPeers();renderManager()}
+function renderReviews(){const list=rphExtras.reviews[currentStoreKey()]||[];$('reviews').innerHTML=list.length?list.slice(-8).reverse().map(x=>`<div class="action" style="display:block"><b>${escapeHtml(x.title)}</b><div class="foot">${escapeHtml(x.k.toUpperCase())}: ${fmt(x.before)} → ${fmt(x.after)}; изменение ${fmt(x.after-x.before)}. ${escapeHtml(x.date)}. Наблюдаемый факт, не доказанный эффект.</div></div>`).join(''):'<p class="foot">Проверок после мероприятий ещё нет.</p>'}
+function renderPeers(){let s=stores[current];let peers=stores.filter(x=>x!==s&&Math.abs(x.traffic-s.traffic)/Math.max(1,s.traffic)<=.3);if(!peers.length){$('peerResult').innerHTML='<p class="foot">Нет магазинов с трафиком в пределах ±30%. Для корректного сравнения требуется расширить выборку.</p>';return}let avg=k=>peers.reduce((a,x)=>a+x[k],0)/peers.length;let vals=[['CR, %',s.cr,avg('cr')],['UPT',s.upt,avg('upt')],['ASP, ₽',s.asp,avg('asp')]];$('peerResult').innerHTML=`<div class="foot">Сопоставимых по трафику магазинов: <b>${peers.length}</b> (демоданные)</div><table style="min-width:0"><thead><tr><th>KPI</th><th>Магазин</th><th>Группа</th></tr></thead><tbody>${vals.map(x=>`<tr><td>${x[0]}</td><td>${fmt(x[1])}</td><td>${fmt(x[2])}</td></tr>`).join('')}</tbody></table><p class="foot">Это сравнение — сигнал для проверки, а не доказательство причин разницы.</p>`}
+function managerMarkup(){const {s,r,a}=numbers(),p=financeProfit(s),list=getActions(),reviews=(rphExtras.reviews[currentStoreKey()]||[]);return `<h2>${escapeHtml(s.store)} · управленческий отчёт</h2><p>Выручка: <b>${rub(r)}</b> · план: <b>${rub(s.plan)}</b> · выполнение: <b>${pct(r/s.plan*100)}</b></p><p>Трафик: ${fmt(s.traffic)} · CR: ${pct(s.cr)} · UPT: ${s.upt.toFixed(2)} · ASP: ${rub(s.asp)}.</p><p>Операционная прибыль: <b>${p===null?'финансовая модель не заполнена':rub(p)}</b>.</p><p>Цели симулятора: CR ${pct(a.cr)}, UPT ${a.upt.toFixed(2)}, ASP ${rub(a.asp)}, трафик ${fmt(a.traffic)}. Расчётная новая выручка: ${rub(calculations().r2)}.</p><h3>План действий (${list.length})</h3><ol>${list.slice(0,15).map(x=>`<li>${escapeHtml(x.title)} — ${done[x.id]?'выполнено':'в работе'}</li>`).join('')}</ol><p>Проверок после мероприятий: <b>${reviews.length}</b>. Наблюдаемое изменение не доказывает причинный эффект.</p><p style="font-size:11px">${new Date().toLocaleString('ru-RU')}. Аналитическая оценка; проверьте исходные данные до управленческих решений.</p>`}
+function renderManager(){$('managerReport').innerHTML='<div class="foot">'+managerMarkup()+'</div>'}
+$('elapsed').addEventListener('input',()=>{const total=Number($('monthDays').value),elapsed=Number($('elapsed').value);if(elapsed>=1&&elapsed<=total){rphExtras.dayInputs[currentStoreKey()]={elapsed,total};persistExtras();toolsRepaint()}});
+$('monthDays').addEventListener('change',()=>{const total=Number($('monthDays').value),elapsed=Number($('elapsed').value);if(total>=28&&total<=31){rphExtras.dayInputs[currentStoreKey()]={elapsed:Math.max(1,Math.min(elapsed,total)),total};persistExtras();toolsRepaint()}});
+$('targetGain').addEventListener('change',()=>{let n=Number($('targetGain').value);if(n>=0&&Number.isFinite(n)){rphExtras.gainInputs[currentStoreKey()]=n;persistExtras();toolsRepaint()}});
+$('reverseButtons').addEventListener('click',event=>{const btn=event.target.closest('[data-reverse]');if(!btn||btn.disabled)return;
+const kind=btn.dataset.reverse,s=stores[current],gain=rphExtras.gainInputs[currentStoreKey()]??1000000,target=revenue(s)+gain;
+const scenario=baseSettings();
+if(kind==='A')scenario.cr=target/(s.traffic*s.upt*s.asp)*100;
+else if(kind==='B')scenario.upt=target/(s.traffic*s.cr/100*s.asp);
+else if(kind==='C')scenario.asp=target/(s.traffic*s.cr/100*s.upt);
+else if(kind==='D'){const factor=Math.cbrt(target/revenue(s));scenario.cr=s.cr*factor;scenario.upt=s.upt*factor;scenario.asp=s.asp*factor}
+else return;
+if(!Number.isFinite(scenario.cr)||scenario.cr>100||scenario.cr<0||!Number.isFinite(scenario.upt)||scenario.upt<1||!Number.isFinite(scenario.asp)||scenario.asp<=0){alert('Цель недостижима с выбранным вариантом.');return}
+// Reset all prior simulation changes, including finance overrides and project costs.
+settings[current]=scenario;
+renderControls();renderModel();updateDeep();tab('model');persistExtras();
+const actual=calculations();if(Math.abs((actual.r2-actual.r)-gain)>Math.max(1,Math.abs(gain)*0.000001))console.warn('Reverse calculator precision mismatch');
+});
+$('reviewKpi').onchange=()=>{$('reviewAfter').value=stores[current][$('reviewKpi').value]};
+$('recordReview').onclick=()=>{let task=getActions().find(x=>x.id===$('reviewTask').value),k=$('reviewKpi').value,after=Number($('reviewAfter').value);if(!task||$('reviewAfter').value===''||!Number.isFinite(after)||after<0||(k==='cr'&&after>100)){alert('Проверьте задачу и значение KPI.');return}const key=currentStoreKey();(rphExtras.reviews[key]||(rphExtras.reviews[key]=[])).push({title:task.title,k,before:stores[current][k],after,date:new Date().toLocaleDateString('ru-RU')});persistExtras();renderReviews();renderManager()};
+$('printReport').onclick=()=>{let w=window.open('','_blank');if(!w){alert('Разрешите всплывающие окна, чтобы открыть отчёт.');return}w.document.write('<!DOCTYPE html><html lang="ru"><meta charset="utf-8"><title>AIzi Profit · Отчёт</title><style>body{font:15px/1.5 Arial;margin:40px;color:#17243a}li{margin:7px 0}h2{border-bottom:2px solid #17243a;padding-bottom:12px}.nav{gap:5px!important;flex-wrap:wrap!important}.tab{font-size:11px!important;padding:6px 9px!important;min-height:0!important}.period-filter{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:650}.period-filter select{min-width:0;padding:6px 7px;font-size:12px}#reportTable th,#reportTable td{padding:9px;border-bottom:1px solid #e0e6ee;text-align:right;white-space:nowrap}#reportTable th:first-child,#reportTable td:first-child{text-align:left}#reportTable th{background:#f0f4fa;color:#334466}#reportSummary .pill{border-radius:9px;padding:12px;font-size:13px} </style>'+managerMarkup()+'<p>Для PDF используйте «Печать» → «Сохранить как PDF».</p></html>');w.document.close()};
+// Repaint on store switches and tab visits while retaining existing navigation behavior.
+const oldTab=tab;tab=function(t){oldTab(t);if(t==='tools')toolsRepaint()};
+$('storeSel').addEventListener('change',()=>{if(!document.getElementById('tools').classList.contains('hidden'))toolsRepaint()});
+const oldSaveState=rphState;rphState=function(){return {...oldSaveState(),enhancements:rphExtras}};
+const oldApplyState=rphApply;rphApply=function(data){oldApplyState(data);rphExtras=data.enhancements&&typeof data.enhancements==='object'?{reviews:{},dayInputs:{},gainInputs:{},...data.enhancements}: {reviews:{},dayInputs:{},gainInputs:{}};persistExtras()};
+
+// v1.9 — demo financial models and a genuine network-wide overview.
+let rphAllView=false;
+function rphDemoFinancial(s){
+  // The seed values are synthetic. Reproducible per store, without random numbers.
+  return {margin:s.margin,payroll:s.payroll,rent:s.rent,
+    utilities:Math.round(s.other*.3),other:Math.round(s.other*.7),variable:s.variable};
+}
+function rphIsSeedStore(s){
+  const a=seed.find(a=>a[0]===s.store);
+  return !!a && Math.abs(s.traffic-a[1])<.001 && Math.abs(s.cr-a[2])<.001 && Math.abs(s.upt-a[3])<.001 && Math.abs(s.asp-a[4])<.001;
+}
+function rphSetDemoFinances(onlyMissing=true){
+  let count=0;
+  stores.forEach(s=>{
+    if(!rphIsSeedStore(s)||s.dataSource==='imported')return;
+    s.dataSource='demo';
+    const key=financeKey(s);
+    if(!onlyMissing||!financeDB[key]){financeDB[key]=rphDemoFinancial(s);count++}
+  });
+  if(count)saveFin();
+}
+function rphPaintProvenance(){
+ const demo=stores.filter(x=>x.dataSource==='demo'||(!x.dataSource&&rphIsSeedStore(x))).length;
+ const count=stores.length;
+ $('dataSourceBadge').textContent=demo===count?`ДЕМО · ${count} магазинов · все цифры вымышленные`:demo===0?`ИМПОРТ · ${count} магазинов · проверьте источники`:`СМЕШАННЫЕ ИСТОЧНИКИ · ${demo} демо / ${count-demo} импорт`;
+ $('scopeNote').textContent=rphAllView?'Сводка сети · отдельные действия по магазинам':'Отдельный магазин';
+}
+const rphOriginalOptions=options;
+options=function(){rphOriginalOptions();const sel=$('storeSel');sel.insertAdjacentHTML('afterbegin','<option value="all">Все магазины</option>');if(rphAllView)sel.value='all';rphPaintProvenance()};
+const rphOriginalRender=render;
+render=function(){rphOriginalRender();if(rphAllView)rphNetworkOverview();rphPaintProvenance()};
+function rphNetworkOverview(){
+ const valid=stores.filter(s=>Number.isFinite(revenue(s)));
+ if(!valid.length)return;
+ const sum=f=>valid.reduce((acc,s)=>acc+f(s),0);
+ const traffic=sum(s=>s.traffic),checks=sum(s=>s.traffic*s.cr/100),items=sum(s=>s.traffic*s.cr/100*s.upt);
+ const rev=sum(revenue),plan=sum(s=>s.plan),have=valid.filter(s=>fin(s)),haveAll=have.length===valid.length;
+ const grossProfit=haveAll?sum(s=>financeProfit(s)):null;
+ const pot=sum(s=>potential(s)); // opportunities overlap: do not sum single-driver effects
+ const cr=traffic?checks/traffic*100:0,upt=checks?items/checks:0,asp=items?rev/items:0;
+ $('planEntry').value=String(Math.round(plan));
+ $('mRevenue').textContent=rub(rev);
+ $('mRevGap').textContent=`К плану сети: ${pct(plan?(rev/plan-1)*100:0)} · ${valid.length} магазинов`;
+ $('mRevGap').className='delta '+(rev>=plan?'positive':'negative');
+ $('mProfit').textContent=haveAll?rub(grossProfit):'Нет данных';
+ $('mProfit').className=haveAll?(grossProfit>=0?'positive':'negative'):'neutral';
+ $('mMargin').textContent=haveAll?'Сетевая рентабельность: '+pct(rev?grossProfit/rev*100:0):`Финансы заполнены: ${have.length}/${valid.length} магазинов`;
+ $('mPotential').textContent=rub(pot);
+ $('potentialUnit').textContent=haveAll?'Сумма потенциалов по магазинам после переменных расходов; эффекты KPI не складывать':'Сумма потенциалов, разные единицы при неполных финансах — использовать с осторожностью';
+ $('mBreakEven').textContent='По магазинам';
+ $('mSafety').textContent='См. финансовые модели отдельных точек';
+ $('profile').innerHTML=[['Магазинов',fmt(valid.length)],['Трафик сети',fmt(traffic)],['Конверсия (по сумме чеков)',pct(cr)],['UPT (по сумме товаров)',upt.toFixed(2)],['ASP (по сумме выручки)',rub(asp)],['Сумма чеков (расчётная)',fmt(checks)]].map(([k,v])=>`<div class="panel-head" style="padding:5px 0;border-bottom:1px solid #edf0f5"><span class="legend">${k}</span><b>${v}</b></div>`).join('');
+ const trends=Array.from({length:6},(_,i)=>sum(s=>(s.trend||[])[i]||0)),mx=Math.max(plan,...trends,1)*1.05;
+ $('chart').innerHTML=trends.map((x,i)=>`<div class="bar-col"><div title="${rub(x)}" class="bar ${i===5?'actual':''}" style="height:${Math.max(4,x/mx*146)}px"></div><span class="bar-label">${['апр','май','июн','июл','авг','сен'][i]}</span></div>`).join('');
+ const bottom=[...valid].sort((a,b)=>revenue(a)/a.plan-revenue(b)/b.plan).slice(0,5);
+ $('problems').innerHTML=bottom.map((s,i)=>`<div class="problem"><div class="number">${i+1}</div><div class="problem-main"><strong>${escapeHtml(s.store)}</strong><p>Выполнение плана: ${pct(revenue(s)/s.plan*100)}; отклонение: ${rub(revenue(s)-s.plan)}</p></div><div class="loss">${rub(revenue(s))}</div></div>`).join('');
+ $('diagnosis').innerHTML=`<b>Сводная диагностика по ${valid.length} магазинам.</b> Продажи: ${rub(rev)} при плане ${rub(plan)} (отклонение ${rub(rev-plan)}). Средневзвешенные KPI рассчитаны из суммарных чеков, товаров и трафика. Ниже — пять магазинов с наименьшим выполнением плана. <b>Важно:</b> финансовые показатели и потенциал сети не являются официальной консолидированной отчётностью; для действий перейдите к конкретному магазину.`;
+}
+// Prevent the old select handler from treating "all" as index 0.
+$('storeSel').addEventListener('change',ev=>{
+ if(ev.target.value==='all'){
+   ev.stopImmediatePropagation();rphAllView=true;render();tab('overview');rphScheduleSave();
+ }else{rphAllView=false;}
+},true);
+// Aggregate view applies exclusively to the first tab. Other tabs are store-level.
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+ if(rphAllView && !['overview','network','method','guide'].includes(btn.dataset.tab)){
+  rphAllView=false;$('storeSel').value=String(current);render();
+ }
+},true));
+const rphPreviousApply=rphApply;
+rphApply=function(data){rphAllView=false;rphPreviousApply(data);rphSetDemoFinances(true);options();render();};
+const rphPreviousImport=importCsv;
+importCsv=function(text){rphAllView=false;rphPreviousImport(text);stores.forEach(s=>{s.dataSource='imported';delete financeDB[financeKey(s)]});saveFin();options();render();};
+const rphPreviousRestore=$('restore').onclick;
+$('restore').onclick=function(){if(!confirm('Заменить текущий проект демоданными 12 магазинов? Сначала сохраните резервную копию, если данные важны.'))return;rphAllView=false;rphPreviousRestore();rphSetDemoFinances(false);options();render();rphScheduleSave()};
+const rphPreviousState=rphState;
+rphState=function(){const x=rphPreviousState();x.allStoresSelected=rphAllView;return x};
+// Reconstitute demo finance on first launch and on old sample projects, without replacing real values.
+rphSetDemoFinances(true);options();render();rphScheduleSave();
+
+
+// v2.0: period-aware demonstration and editable sales plans.
+const RPH_MONTHS=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+let rphBaseStores=JSON.parse(JSON.stringify(stores));
+let rphPeriod={year:2026,month:9,week:0};
+let rphPeriodData={}; // snapshot of manually imported actuals per store/period
+let rphPlans={}; // explicit plan overrides per store/period
+function rphPeriodId(y,m,w){return `${y}-${String(m).padStart(2,'0')}-${w}`}
+function rphKey(s,y=rphPeriod.year,m=rphPeriod.month,w=rphPeriod.week){return `${s.store}|${rphPeriodId(y,m,w)}`}
+function rphMonthScale(y,m){return Math.max(.48,1+(y-2026)*.046+(.05*Math.sin(m*1.7))+(m-9)*.007)}
+function rphWeekWeight(w){return w>0&&w<=52?1/52:0}
+function rphISOWeekStart(y,w){const d=new Date(Date.UTC(y,0,4)),day=d.getUTCDay()||7;d.setUTCDate(d.getUTCDate()-day+1+(w-1)*7);return d}
+function rphWeekDateLabel(y,w){const d=rphISOWeekStart(y,w),e=new Date(d);e.setUTCDate(d.getUTCDate()+6);const f=x=>String(x.getUTCDate()).padStart(2,'0')+'.'+String(x.getUTCMonth()+1).padStart(2,'0');return `${f(d)}–${f(e)}`}
+function rphMonthlyDaysForWeek(y,w){const d=rphISOWeekStart(y,w),out={};for(let i=0;i<7;i++){const t=new Date(d);t.setUTCDate(d.getUTCDate()+i);const month=t.getUTCMonth()+1;out[month]=(out[month]||0)+1}return out}
+function rphWeekDemoFactor(y,w){const parts=rphMonthlyDaysForWeek(y,w);return Object.entries(parts).reduce((acc,[m,days])=>acc+rphMonthScale(y,+m)*days/new Date(Date.UTC(y,+m,0)).getUTCDate(),0)}
+function rphDemoPeriod(s,y,m,w){
+ const factor=w?rphWeekDemoFactor(y,w):(m===0?12.1*rphMonthScale(y,9):rphMonthScale(y,m));
+ return {...s,traffic:Math.round(s.traffic*factor),cr:+Math.max(1,Math.min(60,s.cr+(m===0?0:(m-9)*.045)+(w?Math.sin(w*.65)*.06:0))).toFixed(3),upt:s.upt,asp:s.asp,plan:Math.round(s.plan*factor),trend:s.trend,periodSource:'demo'};
+}
+function rphPeriodRecord(s,y=rphPeriod.year,m=rphPeriod.month,w=rphPeriod.week){
+ let r=rphDemoPeriod(s,y,m,w);
+ const key=rphKey(s,y,m,w);
+ if(rphPeriodData[key])r={...r,...rphPeriodData[key],store:s.store};
+ if(Object.prototype.hasOwnProperty.call(rphPlans,key))r.plan=rphPlans[key];
+ else if(w){
+   const months=rphMonthlyDaysForWeek(y,w);
+   const monthlyEntries=Object.entries(months);
+   if(monthlyEntries.every(([mo])=>Object.prototype.hasOwnProperty.call(rphPlans,rphKey(s,y,+mo,0)))){
+     r.plan=Math.round(monthlyEntries.reduce((a,[mo,days])=>a+rphPlans[rphKey(s,y,+mo,0)]*days/new Date(Date.UTC(y,+mo,0)).getUTCDate(),0));
+   }else if(Object.prototype.hasOwnProperty.call(rphPlans,rphKey(s,y,0,0)))r.plan=Math.round(rphPlans[rphKey(s,y,0,0)]/52);
+ }else if(m===0){
+   const monthly=Array.from({length:12},(_,i)=>rphPlans[rphKey(s,y,i+1,0)]);
+   if(monthly.every(Number.isFinite))r.plan=monthly.reduce((a,b)=>a+b,0);
+ }
+ return r;
+}
+function rphSyncPeriod(){
+ FIN_PERIOD=`${rphPeriod.year}-${String(rphPeriod.month||9).padStart(2,'0')}`;
+ stores.forEach((s,i)=>{
+  const next=rphPeriodRecord(rphBaseStores.find(x=>x.store===s.store)||s);
+  ['traffic','cr','upt','asp','plan','trend','dataSource'].forEach(k=>{if(next[k]!==undefined)s[k]=next[k]});
+ });
+ const isWeekly=rphPeriod.week>0, isAnnual=rphPeriod.month===0&&!isWeekly;
+ $('planNotice').textContent=(isWeekly?'План недели':isAnnual?'План года':'План месяца')+' · '+(rphAllView?'вся сеть':'магазин');
+ rphSyncSelectors();
+ const sc=stores[current];$('planEntry').value=rphAllView?String(stores.reduce((a,s)=>a+s.plan,0)):String(sc.plan);
+ // Finance is a monthly P&L: not valid as an annual/weekly aggregate.
+ document.querySelectorAll('#finance .section-note').forEach(el=>{});
+ render();rphRenderReports();
+ if(rphPeriod.month===0||rphPeriod.week>0){$('mProfit').textContent='Только месяц';$('mMargin').textContent='P&L недель/года не рассчитывается';$('mBreakEven').textContent='Только месяц';$('mSafety').textContent='Выберите месяц для финансовых расчётов';}
+}
+function rphSyncSelectors(){
+ $('periodYear').value=rphPeriod.year;$('periodMonth').value=rphPeriod.month;$('periodWeek').value=rphPeriod.week;
+ $('periodWeek').disabled=false;
+}
+function rphPeriodLabel(){return rphPeriod.week?`Неделя ${rphPeriod.week} / ${rphPeriod.year} (${rphWeekDateLabel(rphPeriod.year,rphPeriod.week)})`:rphPeriod.month===0?`Год ${rphPeriod.year}`:`${RPH_MONTHS[rphPeriod.month-1]} ${rphPeriod.year}`}
+function rphRenderReports(){
+ const list=rphAllView?stores:[stores[current]];
+ const sum=fn=>list.reduce((a,s)=>a+fn(s),0);
+ const rev=sum(revenue),plan=sum(s=>s.plan),delta=rev-plan;
+ $('reportSummary').innerHTML=`<span class="pill">${escapeHtml(rphPeriodLabel())}</span><span class="pill">Факт: <b>${rub(rev)}</b></span><span class="pill">План: <b>${rub(plan)}</b></span><span class="pill">Δ: <b class="${delta>=0?'positive':'negative'}">${rub(delta)}</b></span><span class="pill">Исполнение: <b>${plan?pct(rev/plan*100):'—'}</b></span>`;
+ const rows=(rphAllView?stores:[stores[current]]).map(s=>`<tr><td>${escapeHtml(s.store)}</td><td>${rub(revenue(s))}</td><td>${rub(s.plan)}</td><td class="${revenue(s)>=s.plan?'positive':'negative'}">${rub(revenue(s)-s.plan)}</td><td>${s.plan?pct(revenue(s)/s.plan*100):'—'}</td><td>${pct(s.cr)}</td><td>${s.upt.toFixed(2)}</td><td>${rub(s.asp)}</td></tr>`).join('');
+ $('reportTable').innerHTML=`<thead><tr><th>Магазин</th><th>Факт</th><th>План</th><th>Отклонение</th><th>% плана</th><th>CR</th><th>UPT</th><th>ASP</th></tr></thead><tbody>${rows}</tbody>`;
+ $('planEntry').value=rphAllView?String(plan):String(stores[current].plan);
+}
+$('periodYear').innerHTML=[2024,2025,2026,2027,2028].map(y=>`<option value="${y}">${y}</option>`).join('');
+$('periodMonth').innerHTML='<option value="0">Весь год</option>'+RPH_MONTHS.map((x,i)=>`<option value="${i+1}">${x}</option>`).join('');
+function rphRefreshWeeks(){$('periodWeek').innerHTML='<option value="0">Все недели</option>'+Array.from({length:52},(_,i)=>i+1).map(w=>`<option value="${w}">Неделя ${w} · ${rphWeekDateLabel(rphPeriod.year,w)}</option>`).join('');$('periodWeek').value=rphPeriod.week}
+rphRefreshWeeks();
+$('periodYear').onchange=e=>{rphPeriod.year=+e.target.value;rphRefreshWeeks();rphSyncPeriod();rphScheduleSave()};
+$('periodMonth').onchange=e=>{rphPeriod.month=+e.target.value;rphPeriod.week=0;rphSyncPeriod();rphScheduleSave()};
+$('periodWeek').onchange=e=>{rphPeriod.week=+e.target.value;if(rphPeriod.week)rphPeriod.month=0;rphSyncPeriod();rphScheduleSave()};
+$('planApply').onclick=()=>{
+ const v=Number($('planEntry').value);
+ if(!Number.isFinite(v)||v<=0){alert('Введите положительное значение плана.');return}
+ if(rphAllView){
+   const total=stores.reduce((a,s)=>a+s.plan,0);let assigned=0;
+   stores.forEach((s,i)=>{const amount=i===stores.length-1?v-assigned:Math.round(v*(total?s.plan/total:1/stores.length));rphPlans[rphKey(s)]=amount;assigned+=amount});
+ }else rphPlans[rphKey(stores[current])]=v;
+ rphSyncPeriod();rphScheduleSave();
+};
+function rphDownloadText(name,text,typ='text/csv;charset=utf-8'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',text],{type:typ}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('planTemplate').onclick=()=>rphDownloadText('retail_sales_plan_template.csv','store,year,month,week,plan\n'+stores.map(s=>`"${s.store.replace(/"/g,'""')}",${rphPeriod.year},${rphPeriod.month},${rphPeriod.week},${Math.round(s.plan)}`).join('\n'));
+$('planUploadBtn').onclick=()=>$('planFile').click();
+$('planFile').onchange=async e=>{
+ const f=e.target.files?.[0];if(!f)return;
+ try{
+ const rows=await rphReadRows(f);if(rows.length<2)throw Error('Файл пуст.');
+ const cols=rows[0].map(x=>String(x).trim().toLowerCase());const required=['store','year','month','week','plan'];
+ if(required.some(c=>!cols.includes(c)))throw Error('Нужны колонки: store,year,month,week,plan.');
+ let count=0;const updates={};
+ for(const row of rows.slice(1)){
+  const obj={};cols.forEach((c,i)=>obj[c]=row[i]);const store=stores.find(s=>s.store===String(obj.store).trim());if(!store)throw Error('Неизвестный магазин: '+obj.store);
+  const y=Number(obj.year),m=Number(obj.month),w=Number(obj.week),v=Number(String(obj.plan).replace(',','.'));
+  if(!Number.isInteger(y)||y<2020||y>2100||!Number.isInteger(m)||m<0||m>12||!Number.isInteger(w)||w<0||w>52||(w!==0&&m!==0)||!Number.isFinite(v)||v<=0)throw Error('Неверные период или план для '+store.store);
+  updates[rphKey(store,y,m,w)]=v;count++;
+ }
+ Object.assign(rphPlans,updates);rphSyncPeriod();rphScheduleSave();alert('Загружено планов: '+count);
+ }catch(ex){alert('План не загружен: '+ex.message)}e.target.value='';
+};
+const rphOldPeriodState=rphState;
+rphState=function(){const s=rphOldPeriodState();s.period=rphPeriod;s.periodData=rphPeriodData;s.salesPlans=rphPlans;return s};
+const rphOldPeriodApply=rphApply;
+rphApply=function(data){rphOldPeriodApply(data);rphBaseStores=JSON.parse(JSON.stringify(stores));rphPeriod=(data.period&&Number.isInteger(data.period.year))?data.period:{year:2026,month:9,week:0};rphPeriodData=data.periodData||{};rphPlans=data.salesPlans||{};if(rphPeriod.week>0)rphPeriod.month=0;rphRefreshWeeks();rphSyncPeriod()};
+const rphOldPeriodImport=importCsv;
+importCsv=function(text){rphOldPeriodImport(text);rphBaseStores=JSON.parse(JSON.stringify(stores));stores.forEach(s=>{rphPeriodData[rphKey(s)]={traffic:s.traffic,cr:s.cr,upt:s.upt,asp:s.asp};rphPlans[rphKey(s)]=s.plan});rphSyncPeriod();rphScheduleSave()};
+// Restore previous saved period data without changing the project schema.
+try{const data=JSON.parse(localStorage.getItem(RPH_STATE_KEY)||'null');if(data?.period){rphPeriod=data.period;rphPeriodData=data.periodData||{};rphPlans=data.salesPlans||{};if(rphPeriod.week>0)rphPeriod.month=0;rphRefreshWeeks()}}catch(e){}
+// Make new period and reports reactive to store selection and aggregate filters.
+$('storeSel').addEventListener('change',()=>setTimeout(()=>{rphRenderReports();$('planNotice').textContent=(rphPeriod.week?'Недельный':rphPeriod.month?'Месячный':'Годовой')+' план · '+(rphAllView?'сеть':'магазин')},0));
+const rphOldFinalRender=render;
+render=function(){rphOldFinalRender();rphRenderReports()};
+// Historical reports initialize after the report period is declared.
+
+
+// v2.6: historical filters are read-only and must never overwrite store base KPI.
+// Reconnect the filter handlers to the final chart renderer, without legacy rphSyncPeriod mutation.
+function rphRefreshHistoricalViews(){
+ rphSyncSelectors();rphRenderHistoricalMain();rphRenderHistoricalReports();
+ rphScheduleSave();
+}
+$('periodYear').onchange=e=>{rphPeriod.year=Number(e.target.value);rphRefreshWeeks();rphRefreshHistoricalViews()};
+$('periodMonth').onchange=e=>{rphPeriod.month=Number(e.target.value);rphPeriod.week=0;rphRefreshHistoricalViews()};
+$('periodWeek').onchange=e=>{rphPeriod.week=Number(e.target.value);if(rphPeriod.week)rphPeriod.month=0;rphRefreshHistoricalViews()};
+// Run after the original store-select handlers have updated `current` / `rphAllView`.
+$('storeSel').addEventListener('change',()=>queueMicrotask(rphRefreshHistoricalViews));
+// Rebuild any demo baseline that was accidentally mutated by v2.1/v2.2 on load.
+// Keep actual imported records unchanged.
+const rphCleanSeed=seed.map((a,i)=>({store:a[0],traffic:a[1],cr:a[2],upt:a[3],asp:a[4],plan:a[5],margin:a[6],payroll:a[7],rent:a[8],other:a[9],variable:a[10]}));
+rphBaseStores=stores.map(s=>s.dataSource==='imported'?{...s}:(rphCleanSeed.find(b=>b.store===s.store)||{...s}));
+// Do not render here: report state is declared below.
+
+// v2.2: historical reporting is separate from the forward-looking operational model.
+let rphReportPeriod={year:2026,month:10};
+function rphSeedIndex(s){return Math.max(0,seed.findIndex(a=>a[0]===s.store))}
+function rphDaily(s,date){
+ const i=rphSeedIndex(s),year=date.getUTCFullYear(),month=date.getUTCMonth()+1,day=date.getUTCDate(),dow=date.getUTCDay();
+ const monthly=[.87,.85,.99,1.01,1.04,.96,1.00,1.01,1.08,1.12,1.16,1.37][month-1];
+ const growth=Math.pow(1.064,year-2026),weekend=dow===0||dow===6?1.28:.885;
+ const oscillation=1+.072*Math.sin((Date.UTC(year,month-1,day)/86400000+i*37)*.37)+.028*Math.cos(day*.79+i);
+ const days=new Date(Date.UTC(year,month,0)).getUTCDate();
+ const visitors=Math.max(1,Math.round(s.traffic*monthly*growth*weekend*oscillation/days));
+ const cr=Math.max(1,Math.min(50,s.cr+.055*(month-9)+.20*Math.sin(day*.23+i*.8)+.13*(year-2026)));
+ const checks=visitors*cr/100,upt=Math.max(1,s.upt*(1+.018*Math.cos(day*.31+i))),asp=s.asp*Math.pow(1.058,year-2026)*(1+.014*Math.sin(month+i));
+ const items=checks*upt,revenue=items*asp;
+ const monthPlan=s.plan*monthly*Math.pow(1.074,year-2026);
+ return {visitors,checks,items,revenue,plan:monthPlan*weekend/days};
+}
+function rphHistorical(s,y,m,w){
+ if(s.dataSource==='imported'){
+  const key=rphKey(s,y,m,w);
+  if(rphPeriodData[key])return {...s,...rphPeriodData[key],periodSource:'imported'};
+  return null;
+ }
+ let dates=[];
+ if(w){const d=rphISOWeekStart(y,w);for(let j=0;j<7;j++){const x=new Date(d);x.setUTCDate(d.getUTCDate()+j);dates.push(x)}}
+ else {let begin=m?new Date(Date.UTC(y,m-1,1)):new Date(Date.UTC(y,0,1));let end=m?new Date(Date.UTC(y,m,1)):new Date(Date.UTC(y+1,0,1));for(let x=begin;x<end;x=new Date(x.getTime()+86400000))dates.push(x)}
+ const base=rphBaseStores.find(x=>x.store===s.store)||s;
+ let traffic=0,checks=0,items=0,rev=0,plan=0;
+ for(const d of dates){const row=rphDaily(base,d);traffic+=row.visitors;checks+=row.checks;items+=row.items;rev+=row.revenue;plan+=row.plan}
+ const key=rphKey(s,y,m,w);
+ let obj={...base,traffic,cr:traffic?checks/traffic*100:0,upt:checks?items/checks:0,asp:items?rev/items:0,plan:Math.round(plan),periodSource:'demo'};
+ // Plans imported or entered for exactly this period take precedence.
+ if(Object.prototype.hasOwnProperty.call(rphPlans,key))obj.plan=rphPlans[key];
+ else if(!w&&!m){const mp=Array.from({length:12},(_,j)=>rphPlans[rphKey(s,y,j+1,0)]);if(mp.every(Number.isFinite))obj.plan=mp.reduce((a,b)=>a+b,0)}
+ else if(w){const months=rphMonthlyDaysForWeek(y,w);const entries=Object.entries(months);if(entries.every(([mm])=>Number.isFinite(rphPlans[rphKey(s,y,+mm,0)])))obj.plan=Math.round(entries.reduce((a,[mm,days])=>a+rphPlans[rphKey(s,y,+mm,0)]*days/new Date(Date.UTC(y,+mm,0)).getUTCDate(),0))}
+ if(rphPeriodData[key])obj={...obj,...rphPeriodData[key]};
+ return obj;
+}
+function rphMonthFinance(s,y,m){
+ const key=`${y}-${String(m).padStart(2,'0')}|${s.store}`;
+ if(financeDB[key])return financeDB[key];
+ if(s.dataSource==='imported')return null;
+ const base=rphBaseStores.find(x=>x.store===s.store)||s;
+ const f=rphDemoFinancial(base);const i=rphSeedIndex(s);
+ const growth=Math.pow(1.055,y-2026),season=1+.022*Math.sin(m*.61+i*.36);
+ return {margin:Math.min(79,Math.max(24,f.margin+.32*Math.sin(m+i))),payroll:Math.round(f.payroll*growth*season),rent:Math.round(f.rent*Math.pow(1.07,y-2026)*(1+(m>=7?.008:0))),utilities:Math.round(f.utilities*growth*(1+.12*Math.cos(m*.54))),other:Math.round(f.other*growth*season),variable:f.variable};
+}
+function rphFinanceNumbers(s,y,m){const t=rphHistorical(s,y,m,0),f=rphMonthFinance(s,y,m);if(!t||!f)return null;const rev=revenue(t),cost=f.payroll+f.rent+f.utilities+f.other;return {profit:rev*(f.margin-f.variable)/100-cost,rent:f.rent,payroll:f.payroll,expenses:cost+rev*f.variable/100,be:f.margin>f.variable?cost/((f.margin-f.variable)/100):null}}
+// The live store object remains unchanged when filtering historical views.
+function rphSyncPeriod(){rphSyncSelectors();rphRenderHistoricalMain();rphRenderHistoricalReports();rphScheduleSave()}
+function rphRenderHistoricalMain(){
+ const list=rphAllView?stores:[stores[current]],period=rphPeriod;
+ const rows=list.map(s=>({s,r:rphHistorical(s,period.year,period.month,period.week)}));
+ if(rows.some(x=>!x.r)){
+  $('mRevenue').textContent='Нет данных';$('mRevGap').textContent='Для выбранного периода отсутствуют фактические данные';$('mProfit').textContent='—';$('mMargin').textContent='Нужен импорт';$('mPotential').textContent='—';$('mBreakEven').textContent='—';$('mSafety').textContent='';$('profile').innerHTML='';$('chart').innerHTML='';$('problems').innerHTML='';$('diagnosis').textContent='Загрузите данные за выбранный период. Демоданные не подставляются для импортированных магазинов.';return;
+ }
+ const sum=k=>rows.reduce((a,x)=>a+k(x.r),0),traffic=sum(x=>x.traffic),checks=sum(x=>x.traffic*x.cr/100),items=sum(x=>x.traffic*x.cr/100*x.upt),rev=sum(revenue),plan=sum(x=>x.plan),cr=checks/Math.max(traffic,1)*100,upt=items/Math.max(checks,1),asp=rev/Math.max(items,1);
+ $('planEntry').value=String(Math.round(plan));
+ const pyRows=period.year>2024?list.map(s=>rphHistorical(s,period.year-1,period.month,period.week)):[];
+ const pyAvailable=pyRows.length===list.length&&pyRows.every(Boolean);
+ const pyRevenue=pyAvailable?pyRows.reduce((a,x)=>a+revenue(x),0):null;
+ const yoyLabel=pyAvailable&&pyRevenue>0?((rev/pyRevenue-1)>=0?'+':'')+((rev/pyRevenue-1)*100).toFixed(1).replace('.',',')+'%':'—';
+ $('mRevenue').textContent=rub(rev);$('mRevGap').innerHTML=`<div>${escapeHtml(rphPeriodLabel())}</div><div>План: ${rub(plan)} · отклонение <b class="${rev>=plan?'positive':'negative'}">${plan?((rev/plan-1)>=0?'+':'')+((rev/plan-1)*100).toFixed(1).replace('.',',')+'%':'—'}</b></div><div>Прошлый год: ${pyAvailable?rub(pyRevenue):'нет данных'} · отклонение <b class="${pyAvailable&&rev>=pyRevenue?'positive':'negative'}">${yoyLabel}</b></div>`;$('mRevGap').className='delta';
+ const month=period.month&&!period.week;let finance=month?rows.map(x=>rphFinanceNumbers(x.s,period.year,period.month)):[];
+ const have=month&&finance.every(Boolean);
+ const profit=have?finance.reduce((a,f)=>a+f.profit,0):null;
+ $('mProfit').textContent=have?rub(profit):'Только месяц';$('mMargin').textContent=have?'Рентабельность '+pct(profit/rev*100):'Расходы считаются по календарным месяцам';
+ $('mPotential').textContent=rub(Math.max(0,plan-rev));$('potentialUnit').textContent='Разрыв до плана продаж, не прогноз прибыли';
+ $('mBreakEven').textContent=have&&rows.length===1&&finance[0].be!==null?rub(finance[0].be):'—';$('mSafety').textContent=rows.length>1?'Точка безубыточности — по отдельным магазинам':'Для месячной модели';
+ $('profile').innerHTML=[['Магазинов',fmt(rows.length)],['Трафик',fmt(traffic)],['Чеков (расчёт)',fmt(checks)],['CR',pct(cr)],['UPT',upt.toFixed(2)],['ASP',rub(asp)],['ATV',rub(upt*asp)]].map(([k,v])=>`<div class="panel-head" style="padding:5px 0;border-bottom:1px solid #edf0f5"><span class="legend">${k}</span><b>${v}</b></div>`).join('');
+ $('problems').innerHTML=`<div class="callout"><b>Период: ${escapeHtml(rphPeriodLabel())}</b>. Факт ${rub(rev)}; план ${rub(plan)}; отклонение ${rub(rev-plan)}; прошлый год ${pyAvailable?rub(pyRevenue):'нет данных'}; динамика ${yoyLabel}. Историческая вкладка не создаёт задачи задним числом.</div>`;
+ $('diagnosis').textContent='Историческая аналитика: данные только для выбранного периода. Симулятор и план действий используют отдельную текущую модель магазина и не изменяются при выборе года, месяца или недели.';
+ // Build the chart from the selected period and selected store(s), never from legacy `trend`.
+ // Year: 12 calendar months; month: six months ending at the selected month;
+ // week: six ISO weeks ending at the selected week.
+ $('salesChartHeading').textContent=period.week?'Динамика выручки · 6 недель':period.month===0?'Динамика выручки · 12 месяцев':'Динамика выручки · 6 месяцев';
+ const chartPeriods=period.week
+  ? Array.from({length:6},(_,j)=>{let w=period.week-5+j,y=period.year;while(w<1){y--;w+=52}return {y,w,m:0,label:'Н'+w}})
+  : period.month===0
+   ? Array.from({length:12},(_,j)=>({y:period.year,m:j+1,w:0,label:RPH_MONTHS[j].slice(0,3)}))
+   : Array.from({length:6},(_,j)=>{const d=new Date(Date.UTC(period.year,period.month-6+j,1));return {y:d.getUTCFullYear(),m:d.getUTCMonth()+1,w:0,label:RPH_MONTHS[d.getUTCMonth()].slice(0,3)}});
+ const series=chartPeriods.map(p=>{
+   const values=list.map(s=>rphHistorical(s,p.y,p.m,p.w));
+   if(values.some(v=>!v))return {...p,actual:null,plan:null};
+   const prior=p.y>2024?list.map(s=>rphHistorical(s,p.y-1,p.m,p.w)):[];
+   const lastyear=prior.length===list.length&&prior.every(Boolean)?prior.reduce((a,v)=>a+revenue(v),0):null;
+   return {...p,actual:values.reduce((a,v)=>a+revenue(v),0),plan:values.reduce((a,v)=>a+v.plan,0),lastyear};
+ });
+ const max=Math.max(1,...series.flatMap(v=>[v.actual||0,v.plan||0,v.lastyear||0]));
+ $('chart').innerHTML=series.map(v=>{
+   const label=v.label+' '+(v.y!==period.year?String(v.y).slice(2):'');
+   if(v.actual===null)return `<div class="bar-col"><div class="bar-pair"></div><span class="bar-label">${label}</span><span class="bar-gap neutral">нет данных</span></div>`;
+   const gap=v.plan>0?(v.actual/v.plan-1)*100:null;
+   const gapLabel=gap===null?'нет плана':(gap>0?'+':'')+gap.toFixed(1).replace('.',',')+'%';
+   const gapClass=gap===null?'neutral':gap>=0?'positive':'negative';
+   const pyGap=v.lastyear>0?(v.actual/v.lastyear-1)*100:null;
+   const pyLabel=pyGap===null?'нет базы':(pyGap>0?'+':'')+pyGap.toFixed(1).replace('.',',')+'%';
+   return `<div class="bar-col"><div class="bar-pair"><div title="Факт: ${rub(v.actual)}" aria-label="Факт ${rub(v.actual)}" class="bar bar-actual" style="height:${Math.max(4,v.actual/max*145)}px"></div><div title="План: ${rub(v.plan)}" aria-label="План ${rub(v.plan)}" class="bar bar-plan" style="height:${Math.max(4,v.plan/max*145)}px"></div>${v.lastyear===null?'':`<div title="Прошлый год: ${rub(v.lastyear)}" aria-label="Прошлый год ${rub(v.lastyear)}" class="bar bar-lastyear" style="height:${Math.max(4,v.lastyear/max*145)}px"></div>`}</div><span class="bar-label">${label}</span><span class="bar-gap ${gapClass}" title="Отклонение от плана">П: ${gapLabel}</span><span class="bar-gap-yoy ${pyGap===null?'neutral':pyGap>=0?'positive':'negative'}" title="Отклонение от прошлого года">Г: ${pyLabel}</span></div>`;
+ }).join('');
+}
+function rphDrawReportFilters(){
+ const y=Number(rphReportPeriod.year),m=Number(rphReportPeriod.month);
+ const years=[2024,2025,2026];
+ const months=[{value:0,label:'Весь год'},...RPH_MONTHS.map((label,i)=>({value:i+1,label}))];
+ $('reportYearButtons').innerHTML=years.map(value=>`<button type="button" data-report-year="${value}" class="${value===y?'selected':''}" aria-pressed="${value===y}">${value}</button>`).join('');
+ $('reportMonthButtons').innerHTML=months.map(x=>`<button type="button" data-report-month="${x.value}" class="${x.value===m?'selected':''}" aria-pressed="${x.value===m}">${x.label}</button>`).join('');
+ $('reportSelectionStatus').textContent=`Выбрано: ${m===0?'весь год':RPH_MONTHS[m-1]} ${y}`;
+}
+// Delegated click events survive redraws. Report period does not affect Simulator / Action Plan.
+$('reportYearButtons').addEventListener('click',event=>{
+ const button=event.target.closest('button[data-report-year]');if(!button)return;
+ rphReportPeriod.year=Number(button.dataset.reportYear);rphRenderHistoricalReports();rphScheduleSave();
+});
+$('reportMonthButtons').addEventListener('click',event=>{
+ const button=event.target.closest('button[data-report-month]');if(!button)return;
+ rphReportPeriod.month=Number(button.dataset.reportMonth);rphRenderHistoricalReports();rphScheduleSave();
+});
+function rphRenderHistoricalReports(){
+ rphDrawReportFilters();
+ const y=rphReportPeriod.year,m=rphReportPeriod.month;
+ if($('reportYear').value!==String(y))$('reportYear').value=String(y);
+ if($('reportMonth').value!==String(m))$('reportMonth').value=String(m);
+ const list=rphAllView?stores:[stores[current]],rows=list.map(s=>({s,r:rphHistorical(s,y,m,0),f:m?rphFinanceNumbers(s,y,m):null}));
+ let totalRev=0,totalPlan=0,totalProfit=0,canProfit=!!m&&rows.every(x=>x.f);
+ const lines=rows.map(({s,r,f})=>{if(!r)return `<tr><td>${escapeHtml(s.store)}</td><td colspan="11">Нет данных — требуется импорт</td></tr>`;
+ const rv=revenue(r);totalRev+=rv;totalPlan+=r.plan;if(f)totalProfit+=f.profit;
+ return `<tr><td>${escapeHtml(s.store)}</td><td>${rub(rv)}</td><td>${rub(r.plan)}</td><td class="${rv>=r.plan?'positive':'negative'}">${rub(rv-r.plan)}</td><td>${pct(rv/Math.max(1,r.plan)*100)}</td><td>${pct(r.cr)}</td><td>${r.upt.toFixed(2)}</td><td>${rub(r.asp)}</td><td>${f?rub(f.rent):'—'}</td><td>${f?rub(f.payroll):'—'}</td><td>${f?rub(f.expenses):'—'}</td><td>${f?rub(f.profit):'—'}</td></tr>`}).join('');
+ $('reportSummary').innerHTML=`<span class="pill">${m?RPH_MONTHS[m-1]:'Весь год'} ${y}</span><span class="pill">Выручка: <b>${rub(totalRev)}</b></span><span class="pill">План: <b>${rub(totalPlan)}</b></span><span class="pill">Δ: <b>${rub(totalRev-totalPlan)}</b></span><span class="pill">Опер. прибыль: <b>${canProfit?rub(totalProfit):'Выберите месяц'}</b></span>`;
+ $('reportTable').innerHTML=`<thead><tr>${['Магазин','Продажи','План','Δ ₽','% плана','CR','UPT','ASP','Аренда','ФОТ','Расходы','Опер. прибыль'].map(x=>'<th>'+x+'</th>').join('')}</tr></thead><tbody>${lines}</tbody>`;
+
+}
+$('reportYear').innerHTML=[2024,2025,2026].map(y=>`<option value="${y}">${y}</option>`).join('');
+$('reportMonth').innerHTML='<option value="0">Весь год · только продажи</option>'+RPH_MONTHS.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');
+function rphSetReportFilter(){
+ const newYear=Number(document.getElementById('reportYear').value);
+ const newMonth=Number(document.getElementById('reportMonth').value);
+ if(!Number.isInteger(newYear)||!Number.isInteger(newMonth))return;
+ rphReportPeriod={year:newYear,month:newMonth};
+ rphRenderHistoricalReports();
+ rphScheduleSave();
+}
+document.getElementById('reportYear').onchange=rphSetReportFilter;
+document.getElementById('reportMonth').onchange=rphSetReportFilter;
+// Sales plan editor lives in «Основной» and uses the top-level period selectors.
+$('planApply').onclick=()=>{
+ const v=Number($('planEntry').value);
+ if(!Number.isFinite(v)||v<=0){alert('Введите положительный план продаж.');return}
+ const {year:y,month:m,week:w}=rphPeriod;
+ if(rphAllView){
+  const rows=stores.map(s=>({s,r:rphHistorical(s,y,m,w)}));
+  const denom=rows.reduce((a,x)=>a+(x.r?.plan||0),0);let assigned=0;
+  rows.forEach((x,i)=>{const amount=i===rows.length-1?v-assigned:Math.round(v*(denom?x.r.plan/denom:1/rows.length));rphPlans[rphKey(x.s,y,m,w)]=amount;assigned+=amount});
+ }else rphPlans[rphKey(stores[current],y,m,w)]=v;
+ rphRenderHistoricalMain();rphRenderHistoricalReports();rphScheduleSave();
+};
+$('planTemplate').onclick=()=>rphDownloadText('retail_sales_plan_template.csv','store,year,month,week,plan\n'+stores.map(s=>`"${s.store.replace(/"/g,'""')}",${rphPeriod.year},${rphPeriod.month},${rphPeriod.week},${Math.round(rphHistorical(s,rphPeriod.year,rphPeriod.month,rphPeriod.week)?.plan||0)}`).join('\n'));
+// Main selection doesn't rewrite current operational settings or finance.
+const rphLastRender=render;
+render=function(){rphLastRender();rphRenderHistoricalMain();rphRenderHistoricalReports()};
+const rphPreviousFinalState=rphState;
+rphState=function(){return {...rphPreviousFinalState(),reportPeriod:rphReportPeriod}};
+const rphPreviousFinalApply=rphApply;
+rphApply=function(data){rphPreviousFinalApply(data);rphReportPeriod=data.reportPeriod||{year:2026,month:10};rphBaseStores=JSON.parse(JSON.stringify(stores));rphRenderHistoricalMain();rphRenderHistoricalReports()};
+// Restore current baseline: earlier versions mutated store data on period change.
+if(typeof rphBaseStores!=='undefined')stores.forEach(s=>{const b=rphBaseStores.find(x=>x.store===s.store);if(b)['traffic','cr','upt','asp','plan','trend'].forEach(k=>{if(b[k]!==undefined)s[k]=b[k]})});
+FIN_PERIOD='2026-09';
+try{let v=JSON.parse(localStorage.getItem(RPH_STATE_KEY)||'null');if(v?.reportPeriod)rphReportPeriod=v.reportPeriod}catch(e){}
+rphSyncPeriod();
+// Updated instruction section: precise period separation and data provenance.
+$('guide').insertAdjacentHTML('beforeend',`<section class="card" style="margin-top:16px"><h2>Версия 2.3: исторические периоды и текущие решения</h2><p><b>Основной:</b> фильтры в верхней панели выбирают год, календарный месяц либо ISO-неделю 1–52. Это только история продаж и KPI. Выбор не меняет симулятор и план действий.</p><p><b>Отчёты:</b> независимые выпадающие фильтры года и месяца; здесь нет ввода плана. План редактируется в «Основной». В отчёте за месяц видны выручка, план, CR, UPT, ASP, ФОТ, аренда, расходы и операционная прибыль. При выборе всего года показываются продажи; операционная прибыль за год не подменяется одним месячным P&L.</p><p><b>Симулятор и план:</b> используют текущие базовые KPI и предназначены для будущих действий. Исторические выборки никак не заменяют эти данные.</p><p><b>Финансовая модель:</b> расходы учитываются за календарный месяц. Демонстрационные месячные расходы за 2024–2026 гг. формируются отдельно для магазина и месяца. Фактические загруженные данные имеют приоритет и не должны смешиваться с демонстрацией.</p><p><b>Внимание:</b> все первоначальные показатели за 2024–2026 годы являются математически согласованной симуляцией, а не реальными результатами. Недельные продажи из дневной базы могут включать несколько дней соседнего года в соответствии с границами ISO-недели.</p></section>`);
+</script>
+<style>
+/* Reports access prompt — UI guard, not cryptographic access control. */
+.tab[data-tab="network"]:not(.rph-unlocked)::before{content:"🔒 ";font-size:12px}
+#rphPinBackdrop{position:fixed;inset:0;z-index:99999;background:rgba(9,21,42,.66);display:none;align-items:center;justify-content:center;padding:20px}
+#rphPinBackdrop.rph-open{display:flex}
+#rphPinDialog{width:min(100%,400px);background:#fff;border-radius:17px;padding:26px;box-shadow:0 25px 70px #07152e60}
+#rphPinDialog h2{font-size:21px;margin:0 0 8px}
+#rphPinDialog p{color:#68758a;margin:0 0 18px}
+#rphPinInput{width:100%;font-size:26px;letter-spacing:10px;text-align:center;border:1px solid #bdc9db;border-radius:10px;padding:11px}
+#rphPinError{min-height:22px;color:#b42336;margin-top:10px;font-size:13px}
+#rphPinDialog .row{margin-top:15px;justify-content:end}
+</style>
+<div aria-hidden="true" id="rphPinBackdrop">
+<div aria-labelledby="rphPinTitle" aria-modal="true" id="rphPinDialog" role="dialog">
+<h2 id="rphPinTitle">🔒 Доступ к отчётам</h2>
+<p>Для просмотра финансовых отчётов введите четырёхзначный пароль.</p>
+<form id="rphPinForm">
+<label for="rphPinInput" style="display:block;margin-bottom:8px;font-weight:650">Пароль</label>
+<input autocomplete="off" id="rphPinInput" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="••••" required="" type="password"/>
+<div aria-live="polite" id="rphPinError" role="alert"></div>
+<div class="row"><button class="btn" id="rphPinCancel" type="button">Отмена</button><button class="btn primary" type="submit">Открыть отчёты</button></div>
+</form>
+</div>
+</div>
+<script>
+(function(){
+ let reportsUnlocked=false;
+ const backdrop=document.getElementById('rphPinBackdrop');
+ const input=document.getElementById('rphPinInput');
+ const error=document.getElementById('rphPinError');
+ const reportsButton=document.querySelector('.tab[data-tab="network"]');
+ function closePrompt(){backdrop.classList.remove('rph-open');backdrop.setAttribute('aria-hidden','true');input.value='';error.textContent='';reportsButton.focus()}
+ function openPrompt(){backdrop.classList.add('rph-open');backdrop.setAttribute('aria-hidden','false');input.value='';error.textContent='';input.focus()}
+ // A saved project must not silently restore reports on refresh.
+ if(document.querySelector('.tab.active')?.dataset.tab==='network')tab('overview');
+ reportsButton.setAttribute('aria-label','05 · Отчёты, требуется пароль');
+ reportsButton.addEventListener('click',function(event){
+   if(!reportsUnlocked){event.preventDefault();event.stopImmediatePropagation();openPrompt()}
+ },true);
+ document.getElementById('rphPinForm').addEventListener('submit',function(event){
+   event.preventDefault();
+   if(input.value==='1111'){
+     reportsUnlocked=true;reportsButton.classList.add('rph-unlocked');
+     reportsButton.setAttribute('aria-label','05 · Отчёты, доступ открыт');
+     closePrompt();tab('network');
+   }else{error.textContent='Неверный пароль. Попробуйте ещё раз.';input.value='';input.focus()}
+ });
+ document.getElementById('rphPinCancel').addEventListener('click',closePrompt);
+ backdrop.addEventListener('click',function(event){if(event.target===backdrop)closePrompt()});
+ document.addEventListener('keydown',function(event){if(event.key==='Escape'&&backdrop.classList.contains('rph-open'))closePrompt()});
+ // Protect programmatic report navigation too (e.g. restored projects).
+ const originalTab=tab;
+ tab=function(target){if(target==='network'&&!reportsUnlocked){openPrompt();return}return originalTab(target)};
+ // Do not preserve unlocked state in project or local storage: relock on reload.
+})();
+</script>
+<script>
+(function(){
+ const menu=document.getElementById('rphFileMenu');
+ const trigger=document.getElementById('rphFileTrigger');
+ const dropdown=document.getElementById('rphFileDropdown');
+ if(!menu||!trigger||!dropdown)return;
+ function toggle(open){dropdown.hidden=!open;trigger.setAttribute('aria-expanded',String(open));}
+ trigger.addEventListener('click',e=>{e.stopPropagation();toggle(dropdown.hidden)});
+ dropdown.addEventListener('click',e=>{
+   const button=e.target.closest('button');
+   if(button && button!==trigger)toggle(false);
+ });
+ document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target))toggle(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dropdown.hidden){toggle(false);trigger.focus()}});
+})();
+</script>
+<script>(function(){const labels={overview:'Обзор сети',model:'Симулятор решений',finance:'Финансовая модель',plan:'План действий',network:'Отчёты',tools:'Инструменты',method:'Методика',guide:'Инструкция'};document.querySelectorAll('.aizi-side-nav .tab').forEach(b=>b.addEventListener('click',()=>{const title=document.getElementById('aiziPageTitle');if(title)title.textContent=labels[b.dataset.tab]||'AIzi Profit';}));})();</script><script id="aizi-unified-project-js">(function(){
+const root=document.getElementById('rphFileDropdown'); if(!root || root.dataset.aiziUnified)return;
+root.dataset.aiziUnified='1';root.classList.add('aizi-unify-menu');
+const original=[...root.children];
+const advanced=document.createElement('div');advanced.className='aizi-advanced';advanced.hidden=true;
+for(const el of original)advanced.appendChild(el);
+root.innerHTML='';
+const label=document.createElement('div');label.className='aizi-menu-label';label.textContent='ДАННЫЕ И ПРОЕКТ';root.appendChild(label);
+function make(title,subtitle,icon,action){const btn=document.createElement('button');btn.type='button';btn.className='aizi-main-action';btn.innerHTML='<span class="u-icon">'+icon+'</span><span><span class="u-title">'+title+'</span><span class="u-caption">'+subtitle+'</span></span>';btn.addEventListener('click',function(e){e.stopPropagation();try{action()}catch(err){alert('Ошибка: '+(err.message||err))}});root.appendChild(btn);return btn}
+make('Загрузить данные','Excel · показатели сети','↑',()=>{ document.getElementById('uploadBtn').click() });
+make('Выгрузить данные','Excel · показатели сети','↓',()=>{ aiziExportXlsx('AIzi_Profit_export.xlsx',header,sourceRows()) });
+make('Резервная копия','Полная копия проекта · JSON','▣',()=>{ document.getElementById('saveProject').click() });
+const div=document.createElement('div');div.className='aizi-unify-divider';root.appendChild(div);
+const toggle=document.createElement('button');toggle.type='button';toggle.className='aizi-expand';toggle.innerHTML='<span>⚙ Дополнительно</span><span class="arr">⌄</span>';toggle.setAttribute('aria-expanded','false');root.appendChild(toggle);root.appendChild(advanced);
+toggle.addEventListener('click',e=>{e.stopPropagation();advanced.hidden=!advanced.hidden;toggle.setAttribute('aria-expanded',String(!advanced.hidden));toggle.querySelector('.arr').textContent=advanced.hidden?'⌄':'⌃';});
+})()</script></body></html>
