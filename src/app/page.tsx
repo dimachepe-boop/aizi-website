@@ -38,15 +38,15 @@ export default function Home() {
         <div className="container mx-auto">
           <div className="flex flex-wrap justify-center gap-8 md:gap-16">
             <div className="text-center">
-              <div className="text-2xl font-bold text-slate-900 dark:text-white">35%</div>
+              <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">35%</div>
               <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">Рост производительности</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-slate-900 dark:text-white">24/7</div>
+              <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">24/7</div>
               <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">Поддержка клиентов</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-slate-900 dark:text-white">100%</div>
+              <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">100%</div>
               <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">Локальное развертывание</div>
             </div>
           </div>
