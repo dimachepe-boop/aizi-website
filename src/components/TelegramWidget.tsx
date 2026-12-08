@@ -43,7 +43,7 @@ export default function TelegramWidget() {
 
       {/* Кнопка Telegram */}
       <a
-        href="https://t.me/aizi_support"
+        href="https://t.me/AI_on_easy"
         target="_blank"
         rel="noopener noreferrer"
         className="group flex items-center justify-center w-14 h-14 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full shadow-lg shadow-blue-600/30 hover:shadow-xl hover:shadow-blue-600/40 hover:scale-105 transition-all"
