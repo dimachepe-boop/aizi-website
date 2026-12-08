@@ -4,49 +4,31 @@ import EmailForm from '@/components/EmailForm'
 export default function Home() {
   return (
     <div className="min-h-screen bg-white dark:bg-slate-900">
-      {/* Hero — как mdaudit.ru */}
-      <section className="pt-32 pb-20 px-6">
-        <div className="container mx-auto">
-          <div className="max-w-4xl">
-            <h1 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-6 leading-tight">
-              ИИ-платформа с цифровыми ассистентами для бизнеса
-            </h1>
-            <p className="text-xl text-slate-600 dark:text-slate-300 mb-10 max-w-3xl leading-relaxed">
-              Aizi Hub — готовые B2B-решения для автоматизации процессов. 
-              Aizi Lab — практическое обучение работе с искусственным интеллектом.
-            </p>
+      {/* Hero — компактный, по центру */}
+      <section className="pt-32 pb-16 px-6">
+        <div className="container mx-auto text-center">
+          <h1 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4 leading-tight">
+            ИИ-платформа с цифровыми ассистентами для бизнеса
+          </h1>
+          <p className="text-lg text-slate-600 dark:text-slate-300 mb-8 max-w-2xl mx-auto">
+            Aizi Hub — готовые B2B-решения для автоматизации процессов. 
+            Aizi Lab — практическое обучение работе с искусственным интеллектом.
+          </p>
 
-            <div className="flex flex-wrap gap-4 mb-8">
-              <Link 
-                href="/hub"
-                className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-medium px-8 py-3 rounded-lg transition-colors"
-              >
-                Aizi Hub — для бизнеса
-              </Link>
+          <div className="flex flex-wrap justify-center gap-4">
+            <Link 
+              href="/hub"
+              className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-3 rounded-lg transition-colors"
+            >
+              Aizi Hub — для бизнеса
+            </Link>
 
-              <Link 
-                href="/lab"
-                className="inline-flex items-center gap-2 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium px-8 py-3 rounded-lg border border-slate-300 dark:border-slate-600 hover:border-slate-400 transition-colors"
-              >
-                Aizi Lab — обучение
-              </Link>
-            </div>
-
-            <div className="flex flex-wrap gap-4">
-              <Link 
-                href="/calculator"
-                className="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 font-medium hover:underline"
-              >
-                🧮 Рассчитать ROI от ИИ →
-              </Link>
-
-              <Link 
-                href="/blog"
-                className="inline-flex items-center gap-2 text-slate-600 dark:text-slate-400 font-medium hover:underline"
-              >
-                📚 Читать блог →
-              </Link>
-            </div>
+            <Link 
+              href="/lab"
+              className="inline-flex items-center gap-2 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium px-6 py-3 rounded-lg border border-slate-300 dark:border-slate-600 hover:border-slate-400 transition-colors"
+            >
+              Aizi Lab — обучение
+            </Link>
           </div>
         </div>
       </section>
