@@ -119,7 +119,7 @@ export default function FAQPage() {
       {/* Hero */}
       <section className="px-6 py-12">
         <div className="container mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-4 text-center">
             Частые вопросы
           </h1>
           <p className="text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
@@ -196,7 +196,7 @@ export default function FAQPage() {
       <section className="px-6 py-12">
         <div className="container mx-auto text-center">
           <div className="bg-blue-50 dark:bg-blue-900/20 rounded-2xl p-8 max-w-2xl mx-auto border border-blue-200 dark:border-blue-800">
-            <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4 text-center">
               Не нашли ответ?
             </h2>
             <p className="text-slate-600 dark:text-slate-400 mb-6">
