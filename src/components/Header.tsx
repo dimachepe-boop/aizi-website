@@ -46,7 +46,6 @@ export default function Header() {
       >
         <div className="container mx-auto px-6">
           <div className="flex items-center justify-between h-16">
-            {/* Логотип слева */}
             <Link href="/" className="flex items-center gap-2">
               <Image 
                 src="/logo.png" 
@@ -60,7 +59,6 @@ export default function Header() {
               </span>
             </Link>
 
-            {/* Навигация по центру */}
             <nav className="hidden lg:flex items-center gap-6">
               {NAV_ITEMS.map((item) => (
                 <Link
@@ -77,7 +75,6 @@ export default function Header() {
               ))}
             </nav>
 
-            {/* Правая часть */}
             <div className="flex items-center gap-3">
               <ThemeToggle />
 
@@ -88,7 +85,6 @@ export default function Header() {
                 Связаться
               </button>
 
-              {/* Мобильное меню */}
               <button 
                 className="lg:hidden p-2 text-slate-600 dark:text-slate-300"
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -101,7 +97,6 @@ export default function Header() {
           </div>
         </div>
 
-        {/* Мобильное меню */}
         {isMenuOpen && (
           <div className="lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
             <nav className="container mx-auto px-6 py-4 flex flex-col gap-3">
