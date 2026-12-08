@@ -210,7 +210,7 @@ export default function FAQPage() {
                 Задать вопрос
               </Link>
               <a
-                href="https://t.me/aizi_support"
+                href="https://t.me/AI_on_easy"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium px-6 py-3 rounded-lg border border-slate-300 dark:border-slate-600 hover:border-slate-400 transition-colors"
