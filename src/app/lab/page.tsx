@@ -105,7 +105,7 @@ export default function LabPage() {
         <Decor variant="gray" />
         <div className="container mx-auto max-w-md">
           <div className="text-center mb-8 scroll-reveal">
-            <h2 className="text-3xl md:text-4xl font-bold text-black mb-2">Записаться</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-2">Записаться</h2>
             <p className="text-gray-500">Сообщим о старте курсов</p>
           </div>
           <div className="card-dark p-8 scroll-reveal delay-1">
