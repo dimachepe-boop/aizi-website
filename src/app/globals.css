@@ -7,8 +7,10 @@
   --bg-light: #f5f5f5;
   --text-dark: #ffffff;
   --text-light: #0a0a0a;
-  --accent: #3b82f6;
   --gray: #888888;
+  --gray-light: #cccccc;
+  --border-dark: #222222;
+  --border-light: #e5e5e5;
 }
 
 body {
@@ -29,26 +31,14 @@ body {
   to { opacity: 1; transform: translateX(0); }
 }
 
-@keyframes slideInRight {
-  from { opacity: 0; transform: translateX(40px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-
 @keyframes scaleIn {
-  from { opacity: 0; transform: scale(0.9); }
+  from { opacity: 0; transform: scale(0.95); }
   to { opacity: 1; transform: scale(1); }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
 }
 
 .animate-fade-up { opacity: 0; animation: fadeUp 0.8s ease-out forwards; }
 .animate-slide-left { opacity: 0; animation: slideInLeft 0.8s ease-out forwards; }
-.animate-slide-right { opacity: 0; animation: slideInRight 0.8s ease-out forwards; }
 .animate-scale-in { opacity: 0; animation: scaleIn 0.6s ease-out forwards; }
-.animate-float { animation: float 3s ease-in-out infinite; }
 
 .delay-1 { animation-delay: 0.1s; }
 .delay-2 { animation-delay: 0.2s; }
@@ -82,7 +72,7 @@ body {
 /* Карточки */
 .card-dark {
   background: #141414;
-  border: 1px solid #222;
+  border: 1px solid var(--border-dark);
   border-radius: 20px;
   transition: all 0.4s ease;
 }
@@ -95,7 +85,7 @@ body {
 
 .card-light {
   background: #ffffff;
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--border-light);
   border-radius: 20px;
   transition: all 0.4s ease;
 }
@@ -144,21 +134,15 @@ body {
   transform: scale(1.03);
 }
 
-/* Акценты */
-.accent-blue { color: #3b82f6; }
-.accent-gradient {
-  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Декоративные элементы — белые/серые */
+.decor-white {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 50%;
+  filter: blur(80px);
 }
 
-/* Градиентные блоки */
-.gradient-block {
-  background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
-  border-radius: 24px;
-}
-
-.gradient-block-light {
-  background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
-  border-radius: 24px;
+.decor-gray {
+  background: rgba(128, 128, 128, 0.05);
+  border-radius: 50%;
+  filter: blur(100px);
 }
