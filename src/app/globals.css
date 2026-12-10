@@ -3,76 +3,63 @@
 @tailwind utilities;
 
 :root {
-  --foreground: #ffffff;
-  --background: #0a0a0a;
+  --bg-dark: #0a0a0a;
+  --bg-light: #f5f5f5;
+  --text-dark: #ffffff;
+  --text-light: #0a0a0a;
   --accent: #3b82f6;
   --gray: #888888;
-  --border: #222222;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  background: var(--bg-dark);
+  color: var(--text-dark);
 }
 
-/* Анимации появления при скролле */
+/* Анимации */
 @keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
-@keyframes scaleUp {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
-/* Классы для анимаций */
-.animate-fade-up {
-  opacity: 0;
-  animation: fadeUp 0.8s ease-out forwards;
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
 }
 
-.animate-fade-in {
-  opacity: 0;
-  animation: fadeIn 1s ease-out forwards;
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
 
-.animate-scale-up {
-  opacity: 0;
-  animation: scaleUp 0.6s ease-out forwards;
-}
+.animate-fade-up { opacity: 0; animation: fadeUp 0.8s ease-out forwards; }
+.animate-slide-left { opacity: 0; animation: slideInLeft 0.8s ease-out forwards; }
+.animate-slide-right { opacity: 0; animation: slideInRight 0.8s ease-out forwards; }
+.animate-scale-in { opacity: 0; animation: scaleIn 0.6s ease-out forwards; }
+.animate-float { animation: float 3s ease-in-out infinite; }
 
-/* Задержки */
 .delay-1 { animation-delay: 0.1s; }
 .delay-2 { animation-delay: 0.2s; }
 .delay-3 { animation-delay: 0.3s; }
 .delay-4 { animation-delay: 0.4s; }
 .delay-5 { animation-delay: 0.5s; }
 
-/* Scroll reveal — элементы появляются при скролле */
+/* Scroll reveal */
 .scroll-reveal {
   opacity: 0;
-  transform: translateY(30px);
+  transform: translateY(40px);
   transition: opacity 0.8s ease-out, transform 0.8s ease-out;
 }
 
@@ -81,59 +68,58 @@ body {
   transform: translateY(0);
 }
 
-/* Утилиты */
-.text-balance {
-  text-wrap: balance;
+/* Секции */
+.section-dark {
+  background: var(--bg-dark);
+  color: var(--text-dark);
 }
 
-.gradient-text {
-  background: linear-gradient(135deg, #fff 0%, #888 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.section-light {
+  background: var(--bg-light);
+  color: var(--text-light);
 }
 
-/* Скроллбар */
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: #0a0a0a;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #333;
-  border-radius: 3px;
-}
-
-/* Стили для карточек — минимализм */
-.card {
-  background: #111;
+/* Карточки */
+.card-dark {
+  background: #141414;
   border: 1px solid #222;
-  border-radius: 16px;
+  border-radius: 20px;
   transition: all 0.4s ease;
 }
 
-.card:hover {
+.card-dark:hover {
   border-color: #333;
-  transform: translateY(-4px);
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.card-light {
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 20px;
+  transition: all 0.4s ease;
+}
+
+.card-light:hover {
+  border-color: #ccc;
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
 }
 
 /* Кнопки */
-.btn-primary {
+.btn-white {
   background: #fff;
   color: #000;
   border-radius: 100px;
   transition: all 0.3s ease;
 }
 
-.btn-primary:hover {
+.btn-white:hover {
   background: #e0e0e0;
-  transform: scale(1.02);
+  transform: scale(1.03);
 }
 
-.btn-secondary {
+.btn-outline {
   background: transparent;
   color: #fff;
   border: 1px solid #333;
@@ -141,7 +127,38 @@ body {
   transition: all 0.3s ease;
 }
 
-.btn-secondary:hover {
+.btn-outline:hover {
   border-color: #555;
   background: rgba(255,255,255,0.05);
+}
+
+.btn-dark {
+  background: #0a0a0a;
+  color: #fff;
+  border-radius: 100px;
+  transition: all 0.3s ease;
+}
+
+.btn-dark:hover {
+  background: #222;
+  transform: scale(1.03);
+}
+
+/* Акценты */
+.accent-blue { color: #3b82f6; }
+.accent-gradient {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Градиентные блоки */
+.gradient-block {
+  background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+  border-radius: 24px;
+}
+
+.gradient-block-light {
+  background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+  border-radius: 24px;
 }
