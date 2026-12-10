@@ -78,9 +78,10 @@ export default function HubPage() {
         </div>
       </section>
 
-      {/* Модули — светлая секция */}
-      <section className="section-light py-32 px-6 bg-[#fafafa]">
-        <div className="container mx-auto max-w-6xl">
+      {/* Модули — тёмная секция */}
+      <section className="section-dark py-32 px-6 relative overflow-hidden">
+        <Decor variant="gray" position="top-right" />
+        <div className="container mx-auto max-w-6xl relative z-10">
           <div className="text-center mb-16 scroll-reveal">
             <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-white">Модули</h2>
             <p className="text-gray-500">Выберите для демо</p>
@@ -109,7 +110,7 @@ export default function HubPage() {
 
                 <button
                   onClick={() => setActiveDemo(mod)}
-                  className="w-full bg-black text-white text-sm font-medium py-3 rounded-full hover:bg-gray-800 transition-all"
+                  className="w-full bg-white text-black text-sm font-medium py-3 rounded-full hover:bg-gray-200 transition-all"
                 >
                   Открыть демо
                 </button>
