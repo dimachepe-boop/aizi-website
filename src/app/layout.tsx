@@ -1,4 +1,4 @@
-import type { Metadata, Viewport } from 'next'
+import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
 import Header from '@/components/Header'
@@ -7,15 +7,9 @@ import TelegramWidget from '@/components/TelegramWidget'
 
 const inter = Inter({ subsets: ['latin', 'cyrillic'] })
 
-export const viewport: Viewport = {
-  themeColor: '#ffffff',
-  width: 'device-width',
-  initialScale: 1,
-}
-
 export const metadata: Metadata = {
-  title: 'AIzi — ИИ для бизнеса и обучение',
-  description: 'Платформа искусственного интеллекта для компаний (AIzi Hub) и практическое обучение ИИ для профессионалов (AIzi Lab)',
+  title: 'Aizi — ИИ для бизнеса и обучение',
+  description: 'Платформа искусственного интеллекта для компаний (Aizi Hub) и практическое обучение ИИ для профессионалов (Aizi Lab)',
   keywords: 'искусственный интеллект, ИИ для бизнеса, обучение ИИ, автоматизация, AI инструменты',
   icons: {
     icon: '/favicon.png',
@@ -23,7 +17,7 @@ export const metadata: Metadata = {
     apple: '/logo.png',
   },
   openGraph: {
-    title: 'AIzi — ИИ инфраструктура',
+    title: 'Aizi — ИИ инфраструктура',
     description: 'Готовые ИИ-решения для бизнеса и образование для специалистов',
     type: 'website',
     locale: 'ru_RU',
@@ -37,17 +31,17 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="ru">
+    <html lang="ru" data-theme="light">
       <head>
         <script
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
                 try {
-                  var theme = localStorage.getItem('theme') || 'dark';
+                  var theme = localStorage.getItem('theme') || 'light';
                   document.documentElement.setAttribute('data-theme', theme);
                 } catch (e) {
-                  document.documentElement.setAttribute('data-theme', 'dark');
+                  document.documentElement.setAttribute('data-theme', 'light');
                 }
               })();
             `,
