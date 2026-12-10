@@ -26,9 +26,8 @@ export default function Home() {
 
   return (
     <div className="min-h-screen">
-      {/* Hero — тёмная секция с динамикой */}
+      {/* Hero — тёмная секция */}
       <section className="section-dark min-h-screen flex items-center justify-center px-6 relative overflow-hidden">
-        {/* Декоративные элементы */}
         <div className="absolute top-20 right-20 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl animate-float"></div>
         <div className="absolute bottom-20 left-20 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-float" style={{ animationDelay: '1s' }}></div>
 
@@ -83,7 +82,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Продукты — тёмная секция с карточками */}
+      {/* Продукты — тёмная секция с SVG иконками */}
       <section className="section-dark py-32 px-6">
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-20 scroll-reveal">
@@ -94,9 +93,14 @@ export default function Home() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-8">
+            {/* AIzi Hub — SVG иконка вместо эмодзи */}
             <Link href="/hub" className="card-dark group p-10 md:p-14 scroll-reveal">
-              <div className="text-6xl mb-8 animate-float">🏢</div>
-              <h3 className="text-3xl font-bold text-white mb-4 group-hover:text-blue-400 transition-colors">
+              <div className="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mb-8">
+                <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                </svg>
+              </div>
+              <h3 className="text-3xl font-bold text-white mb-4 group-hover:text-gray-300 transition-colors">
                 AIzi Hub
               </h3>
               <p className="text-gray-400 text-lg mb-10 leading-relaxed">
@@ -111,9 +115,14 @@ export default function Home() {
               </span>
             </Link>
 
+            {/* AIzi Lab — SVG иконка вместо эмодзи */}
             <Link href="/lab" className="card-dark group p-10 md:p-14 scroll-reveal delay-1">
-              <div className="text-6xl mb-8 animate-float" style={{ animationDelay: '0.5s' }}>🎓</div>
-              <h3 className="text-3xl font-bold text-white mb-4 group-hover:text-purple-400 transition-colors">
+              <div className="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mb-8">
+                <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+              </div>
+              <h3 className="text-3xl font-bold text-white mb-4 group-hover:text-gray-300 transition-colors">
                 AIzi Lab
               </h3>
               <p className="text-gray-400 text-lg mb-10 leading-relaxed">
@@ -131,13 +140,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ROI и Блог — светлая секция */}
+      {/* ROI и Блог — светлая секция с SVG иконками */}
       <section className="section-light py-32 px-6">
         <div className="container mx-auto max-w-4xl">
           <div className="grid md:grid-cols-2 gap-6">
             <Link href="/calculator" className="card-light group flex items-center justify-between p-8 scroll-reveal">
               <div className="flex items-center gap-4">
-                <span className="text-4xl">🧮</span>
+                <div className="w-12 h-12 bg-black/5 rounded-xl flex items-center justify-center">
+                  <svg className="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                  </svg>
+                </div>
                 <div>
                   <h3 className="text-black font-bold text-lg">Рассчитать ROI</h3>
                   <p className="text-gray-500 text-sm">Экономия от автоматизации</p>
@@ -150,7 +163,11 @@ export default function Home() {
 
             <Link href="/blog" className="card-light group flex items-center justify-between p-8 scroll-reveal delay-1">
               <div className="flex items-center gap-4">
-                <span className="text-4xl">📚</span>
+                <div className="w-12 h-12 bg-black/5 rounded-xl flex items-center justify-center">
+                  <svg className="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                  </svg>
+                </div>
                 <div>
                   <h3 className="text-black font-bold text-lg">Блог</h3>
                   <p className="text-gray-500 text-sm">Статьи о внедрении ИИ</p>
@@ -164,10 +181,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Форма связи — тёмная секция с градиентом */}
-      <section id="contact" className="section-dark py-32 px-6 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-900/20 to-purple-900/20"></div>
-        <div className="container mx-auto max-w-md relative z-10">
+      {/* Форма связи — тёмная секция */}
+      <section id="contact" className="section-dark py-32 px-6">
+        <div className="container mx-auto max-w-md">
           <div className="text-center mb-12 scroll-reveal">
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
               Связаться
