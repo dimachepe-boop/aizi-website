@@ -40,9 +40,8 @@ export default function LabPage() {
   return (
     <div className="min-h-screen">
       {/* Hero — тёмный */}
-      <section className="section-dark py-32 px-6 relative overflow-hidden">
-        <div className="absolute top-20 right-20 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl"></div>
-        <div className="container mx-auto max-w-6xl relative z-10 text-center">
+      <section className="section-dark py-32 px-6">
+        <div className="container mx-auto max-w-6xl text-center">
           <p className="text-sm text-gray-500 mb-6 tracking-widest uppercase animate-fade-up">
             Обучение
           </p>
