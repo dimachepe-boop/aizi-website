@@ -45,7 +45,7 @@ export default function PricingPage() {
       </section>
 
       {/* Тарифы — светлая секция */}
-      <section className="section-light py-32 px-6">
+      <section className="section-light py-32 px-6 bg-[#fafafa]">
         <div className="container mx-auto max-w-6xl">
           <div className="grid md:grid-cols-3 gap-6">
             {PLANS.map((plan, idx) => (
@@ -71,8 +71,9 @@ export default function PricingPage() {
         </div>
       </section>
 
-      {/* CTA — тёмный */}
-      <section className="section-dark py-24 px-6 text-center">
+      {/* CTA — тёмный с декором */}
+      <section className="section-dark py-24 px-6 text-center relative overflow-hidden">
+        <Decor variant="white" />
         <Link href="/#contact" className="inline-flex items-center gap-2 bg-white text-black text-sm font-medium px-8 py-4 rounded-full hover:bg-gray-200 transition-all scroll-reveal">
           Получить консультацию
         </Link>
