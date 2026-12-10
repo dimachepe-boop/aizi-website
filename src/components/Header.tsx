@@ -4,7 +4,6 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useState, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
-import ThemeToggle from './ThemeToggle'
 import ContactModal from './ContactModal'
 
 const NAV_ITEMS = [
@@ -40,36 +39,34 @@ export default function Header() {
       <header 
         className={`fixed top-0 w-full z-50 transition-all duration-500 ${
           isScrolled 
-            ? 'bg-[#0a0a0a]/90 backdrop-blur-xl border-b border-white/10' 
+            ? 'bg-[#0a0a0a]/95 backdrop-blur-xl border-b border-[#1a1a1a]' 
             : 'bg-transparent'
         }`}
       >
         <div className="container mx-auto px-6">
           <div className="flex items-center justify-between h-20">
-            {/* Логотип */}
-            <Link href="/" className="flex items-center gap-3 group">
+            <Link href="/" className="flex items-center gap-3">
               <Image 
                 src="/logo.png" 
                 alt="Aizi" 
-                width={40} 
-                height={40}
-                className="rounded-xl transition-transform group-hover:scale-105"
+                width={36} 
+                height={36}
+                className="rounded-lg"
               />
-              <span className="text-xl font-bold text-white tracking-tight">
+              <span className="text-lg font-bold text-white tracking-tight">
                 Aizi
               </span>
             </Link>
 
-            {/* Навигация — минималистичная */}
             <nav className="hidden lg:flex items-center gap-8">
               {NAV_ITEMS.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`text-sm font-medium transition-all duration-300 ${
+                  className={`text-sm font-medium transition-colors ${
                     isActive(item.href)
                       ? 'text-white'
-                      : 'text-gray-400 hover:text-white'
+                      : 'text-gray-500 hover:text-white'
                   }`}
                 >
                   {item.label}
@@ -77,20 +74,16 @@ export default function Header() {
               ))}
             </nav>
 
-            {/* Правая часть */}
             <div className="flex items-center gap-4">
-              <ThemeToggle />
-
               <button 
                 onClick={() => setIsContactOpen(true)}
-                className="hidden sm:inline-flex items-center gap-2 bg-white text-black text-sm font-medium px-6 py-2.5 rounded-full hover:bg-gray-200 transition-all duration-300"
+                className="hidden sm:inline-flex items-center bg-white text-black text-sm font-medium px-6 py-2.5 rounded-full hover:bg-gray-200 transition-all"
               >
                 Связаться
               </button>
 
-              {/* Мобильное меню */}
               <button 
-                className="lg:hidden p-2 text-gray-400 hover:text-white transition-colors"
+                className="lg:hidden p-2 text-gray-400"
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
               >
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -101,9 +94,8 @@ export default function Header() {
           </div>
         </div>
 
-        {/* Мобильное меню */}
         {isMenuOpen && (
-          <div className="lg:hidden bg-[#0a0a0a]/95 backdrop-blur-xl border-t border-white/10">
+          <div className="lg:hidden bg-[#0a0a0a]/95 backdrop-blur-xl border-t border-[#1a1a1a]">
             <nav className="container mx-auto px-6 py-6 flex flex-col gap-4">
               {NAV_ITEMS.map((item) => (
                 <Link
@@ -111,9 +103,7 @@ export default function Header() {
                   href={item.href}
                   onClick={() => setIsMenuOpen(false)}
                   className={`text-base font-medium py-2 ${
-                    isActive(item.href)
-                      ? 'text-white'
-                      : 'text-gray-400'
+                    isActive(item.href) ? 'text-white' : 'text-gray-400'
                   }`}
                 >
                   {item.label}
