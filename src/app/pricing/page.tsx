@@ -34,7 +34,7 @@ export default function PricingPage() {
     <div className="min-h-screen">
       {/* Hero — тёмный с декором */}
       <section className="section-dark py-32 px-6 relative overflow-hidden">
-        <Decor variant="white" />
+        <Decor variant="mixed" />
         <div className="container mx-auto max-w-6xl relative z-10 text-center">
           <p className="text-sm text-gray-500 mb-6 tracking-widest uppercase animate-fade-up">Тарифы</p>
           <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-6 animate-fade-up delay-1">Цены</h1>
@@ -45,7 +45,7 @@ export default function PricingPage() {
       </section>
 
       {/* Тарифы — светлая секция */}
-      <section className="section-light py-32 px-6 bg-[#fafafa]">
+      <section className="section-light py-32 px-6">
         <div className="container mx-auto max-w-6xl">
           <div className="grid md:grid-cols-3 gap-6">
             {PLANS.map((plan, idx) => (
@@ -71,9 +71,8 @@ export default function PricingPage() {
         </div>
       </section>
 
-      {/* CTA — тёмный с декором */}
-      <section className="section-dark py-24 px-6 text-center relative overflow-hidden">
-        <Decor variant="white" />
+      {/* CTA — тёмный */}
+      <section className="section-dark py-24 px-6 text-center">
         <Link href="/#contact" className="inline-flex items-center gap-2 bg-white text-black text-sm font-medium px-8 py-4 rounded-full hover:bg-gray-200 transition-all scroll-reveal">
           Получить консультацию
         </Link>
