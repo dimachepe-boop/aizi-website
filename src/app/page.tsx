@@ -39,9 +39,7 @@ export default function Home() {
             </p>
 
             <h1 className="text-6xl md:text-8xl lg:text-9xl font-bold tracking-tighter leading-none mb-8 animate-fade-up delay-1">
-              <span className="text-white">Aizi</span>
-              <br />
-              <span className="accent-gradient">Digital</span>
+              <span className="text-white">AIzi</span>
             </h1>
 
             <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-12 leading-relaxed animate-fade-up delay-2">
@@ -52,13 +50,13 @@ export default function Home() {
 
             <div className="flex flex-wrap justify-center gap-4 animate-fade-up delay-3">
               <Link href="/hub" className="btn-white inline-flex items-center gap-2 text-sm font-medium px-8 py-4">
-                Aizi Hub
+                AIzi Hub
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
               </Link>
               <Link href="/lab" className="btn-outline inline-flex items-center gap-2 text-sm font-medium px-8 py-4">
-                Aizi Lab
+                AIzi Lab
               </Link>
             </div>
           </div>
@@ -99,7 +97,7 @@ export default function Home() {
             <Link href="/hub" className="card-dark group p-10 md:p-14 scroll-reveal">
               <div className="text-6xl mb-8 animate-float">🏢</div>
               <h3 className="text-3xl font-bold text-white mb-4 group-hover:text-blue-400 transition-colors">
-                Aizi Hub
+                AIzi Hub
               </h3>
               <p className="text-gray-400 text-lg mb-10 leading-relaxed">
                 B2B-платформа для управления бизнесом. 
@@ -116,7 +114,7 @@ export default function Home() {
             <Link href="/lab" className="card-dark group p-10 md:p-14 scroll-reveal delay-1">
               <div className="text-6xl mb-8 animate-float" style={{ animationDelay: '0.5s' }}>🎓</div>
               <h3 className="text-3xl font-bold text-white mb-4 group-hover:text-purple-400 transition-colors">
-                Aizi Lab
+                AIzi Lab
               </h3>
               <p className="text-gray-400 text-lg mb-10 leading-relaxed">
                 Практические курсы по работе с ИИ. 
