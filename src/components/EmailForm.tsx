@@ -22,8 +22,8 @@ interface EmailFormProps {
 
 export default function EmailForm({ 
   source, 
-  title = 'Оставьте заявку',
-  description = 'Мы свяжемся с вами и расскажем о запуске',
+  title = '',
+  description = '',
   buttonText = 'Отправить'
 }: EmailFormProps) {
   const [isSubmitted, setIsSubmitted] = useState(false)
@@ -36,9 +36,7 @@ export default function EmailForm({
     reset,
   } = useForm<SubscribeForm>({
     resolver: zodResolver(subscribeSchema),
-    defaultValues: {
-      source,
-    },
+    defaultValues: { source },
   })
 
   const onSubmit = async (data: SubscribeForm) => {
@@ -63,25 +61,29 @@ export default function EmailForm({
 
   if (isSubmitted) {
     return (
-      <div className="p-6 bg-green-900/20 border border-green-700 rounded-xl text-center">
-        <div className="text-green-400 text-xl mb-2">✓</div>
+      <div className="text-center py-8">
+        <div className="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-4">
+          <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
         <h3 className="text-white font-semibold mb-2">Заявка принята!</h3>
-        <p className="text-slate-300 text-sm">Мы свяжемся с вами в ближайшее время.</p>
+        <p className="text-gray-400 text-sm">Мы свяжемся с вами в ближайшее время.</p>
       </div>
     )
   }
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-      <h3 className="text-xl font-bold text-white">{title}</h3>
-      <p className="text-slate-400 text-sm">{description}</p>
+      {title && <h3 className="text-xl font-bold text-white">{title}</h3>}
+      {description && <p className="text-gray-400 text-sm">{description}</p>}
 
       <div>
         <input
           type="text"
           placeholder="Ваше имя (необязательно)"
           {...register('name')}
-          className="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:border-blue-500 focus:outline-none"
+          className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:border-white/30 focus:outline-none transition-colors"
         />
       </div>
 
@@ -90,7 +92,7 @@ export default function EmailForm({
           type="email"
           placeholder="Email *"
           {...register('email')}
-          className="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:border-blue-500 focus:outline-none"
+          className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:border-white/30 focus:outline-none transition-colors"
         />
         {errors.email && (
           <p className="text-red-400 text-xs mt-1">{errors.email.message}</p>
@@ -102,7 +104,7 @@ export default function EmailForm({
       <button
         type="submit"
         disabled={isLoading}
-        className="w-full bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-semibold py-3 px-6 rounded-lg transition-colors"
+        className="w-full bg-white text-black font-semibold py-3 px-6 rounded-xl hover:bg-gray-200 disabled:opacity-50 transition-all"
       >
         {isLoading ? 'Отправка...' : buttonText}
       </button>
