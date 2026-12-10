@@ -27,9 +27,9 @@ export default function Home() {
 
   return (
     <div className="min-h-screen">
-      {/* Hero — тёмный */}
+      {/* Hero — тёмный с декором */}
       <section className="section-dark min-h-screen flex items-center justify-center px-6 relative overflow-hidden">
-        <Decor variant="white" />
+        <Decor variant="mixed" />
         <div className="container mx-auto max-w-6xl relative z-10">
           <div className="text-center">
             <p className="text-sm text-gray-500 mb-8 tracking-widest uppercase animate-fade-up">
@@ -78,34 +78,35 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Продукты — светлая */}
-      <section className="section-light py-32 px-6 bg-[#fafafa]">
-        <div className="container mx-auto max-w-6xl">
+      {/* Продукты — тёмный с декором */}
+      <section className="section-dark py-32 px-6 relative overflow-hidden">
+        <Decor variant="blue" position="top-right" />
+        <div className="container mx-auto max-w-6xl relative z-10">
           <div className="text-center mb-20 scroll-reveal">
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tight mb-4 text-black">Продукты</h2>
+            <h2 className="text-4xl md:text-6xl font-bold tracking-tight mb-4 text-white">Продукты</h2>
             <p className="text-gray-500 text-lg">Два направления платформы</p>
           </div>
           <div className="grid md:grid-cols-2 gap-8">
-            <Link href="/hub" className="card-light group p-10 md:p-14 scroll-reveal text-center bg-white">
-              <h3 className="text-3xl font-bold text-black mb-4 group-hover:text-gray-600 transition-colors">AIzi Hub</h3>
-              <p className="text-gray-500 text-lg mb-10 leading-relaxed">
+            <Link href="/hub" className="card-dark group p-10 md:p-14 scroll-reveal text-center">
+              <h3 className="text-3xl font-bold text-white mb-4 group-hover:text-gray-300 transition-colors">AIzi Hub</h3>
+              <p className="text-gray-400 text-lg mb-10 leading-relaxed">
                 B2B-платформа для управления бизнесом. 
                 6 модулей для автоматизации процессов.
               </p>
-              <span className="inline-flex items-center justify-center gap-2 text-black text-sm font-medium group-hover:gap-4 transition-all">
+              <span className="inline-flex items-center justify-center gap-2 text-white text-sm font-medium group-hover:gap-4 transition-all">
                 Подробнее
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
               </span>
             </Link>
-            <Link href="/lab" className="card-light group p-10 md:p-14 scroll-reveal delay-1 text-center bg-white">
-              <h3 className="text-3xl font-bold text-black mb-4 group-hover:text-gray-600 transition-colors">AIzi Lab</h3>
-              <p className="text-gray-500 text-lg mb-10 leading-relaxed">
+            <Link href="/lab" className="card-dark group p-10 md:p-14 scroll-reveal delay-1 text-center">
+              <h3 className="text-3xl font-bold text-white mb-4 group-hover:text-gray-300 transition-colors">AIzi Lab</h3>
+              <p className="text-gray-400 text-lg mb-10 leading-relaxed">
                 Практические курсы по работе с ИИ. 
                 От основ до автоматизации процессов.
               </p>
-              <span className="inline-flex items-center justify-center gap-2 text-black text-sm font-medium group-hover:gap-4 transition-all">
+              <span className="inline-flex items-center justify-center gap-2 text-white text-sm font-medium group-hover:gap-4 transition-all">
                 Подробнее
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
@@ -120,7 +121,7 @@ export default function Home() {
       <section className="section-light py-32 px-6">
         <div className="container mx-auto max-w-4xl">
           <div className="grid md:grid-cols-2 gap-6">
-            <Link href="/calculator" className="card-light group flex items-center justify-between p-8 scroll-reveal bg-white">
+            <Link href="/calculator" className="card-light group flex items-center justify-between p-8 scroll-reveal">
               <div className="text-center flex-1">
                 <h3 className="text-black font-bold text-lg mb-1">Рассчитать ROI</h3>
                 <p className="text-gray-500 text-sm">Экономия от автоматизации</p>
@@ -129,7 +130,7 @@ export default function Home() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
             </Link>
-            <Link href="/blog" className="card-light group flex items-center justify-between p-8 scroll-reveal delay-1 bg-white">
+            <Link href="/blog" className="card-light group flex items-center justify-between p-8 scroll-reveal delay-1">
               <div className="text-center flex-1">
                 <h3 className="text-black font-bold text-lg mb-1">Блог</h3>
                 <p className="text-gray-500 text-sm">Статьи о внедрении ИИ</p>
@@ -142,9 +143,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CTA — тёмный */}
+      {/* Форма — тёмный с декором */}
       <section id="contact" className="section-dark py-32 px-6 relative overflow-hidden">
-        <Decor variant="gray" position="bottom-left" />
+        <Decor variant="purple" position="bottom-left" />
         <div className="container mx-auto max-w-md relative z-10">
           <div className="text-center mb-12 scroll-reveal">
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">Связаться</h2>
