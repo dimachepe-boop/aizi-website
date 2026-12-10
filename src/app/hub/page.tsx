@@ -40,7 +40,7 @@ export default function HubPage() {
     <div className="min-h-screen">
       {/* Hero — тёмный с декором */}
       <section className="section-dark py-32 px-6 relative overflow-hidden">
-        <Decor variant="blue" />
+        <Decor variant="white" />
         <div className="container mx-auto max-w-6xl relative z-10 text-center">
           <p className="text-sm text-gray-500 mb-6 tracking-widest uppercase animate-fade-up">
             B2B-платформа
