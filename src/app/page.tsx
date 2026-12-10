@@ -3,6 +3,7 @@
 import { useEffect } from 'react'
 import Link from 'next/link'
 import EmailForm from '@/components/EmailForm'
+import Decor from '@/components/Decor'
 
 export default function Home() {
   useEffect(() => {
@@ -26,25 +27,22 @@ export default function Home() {
 
   return (
     <div className="min-h-screen">
-      {/* Hero */}
-      <section className="section-dark min-h-screen flex items-center justify-center px-6">
-
-        <div className="container mx-auto max-w-6xl">
+      {/* Hero — тёмный с декором */}
+      <section className="section-dark min-h-screen flex items-center justify-center px-6 relative overflow-hidden">
+        <Decor variant="mixed" />
+        <div className="container mx-auto max-w-6xl relative z-10">
           <div className="text-center">
             <p className="text-sm text-gray-500 mb-8 tracking-widest uppercase animate-fade-up">
               ИИ-платформа для бизнеса
             </p>
-
             <h1 className="text-6xl md:text-8xl lg:text-9xl font-bold tracking-tighter leading-none mb-8 animate-fade-up delay-1">
               <span className="text-white">AIzi</span>
             </h1>
-
             <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-12 leading-relaxed animate-fade-up delay-2">
               Готовые B2B-решения для автоматизации процессов.
               <br />
               Практическое обучение работе с искусственным интеллектом.
             </p>
-
             <div className="flex flex-wrap justify-center gap-4 animate-fade-up delay-3">
               <Link href="/hub" className="btn-white inline-flex items-center gap-2 text-sm font-medium px-8 py-4">
                 AIzi Hub
@@ -60,7 +58,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Статистика */}
+      {/* Статистика — светлая */}
       <section className="section-light py-32 px-6">
         <div className="container mx-auto max-w-6xl">
           <div className="grid grid-cols-3 gap-8">
@@ -80,22 +78,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Продукты — без иконок, текст по центру */}
-      <section className="section-dark py-32 px-6">
-        <div className="container mx-auto max-w-6xl">
+      {/* Продукты — тёмный с декором */}
+      <section className="section-dark py-32 px-6 relative overflow-hidden">
+        <Decor variant="blue" position="top-right" />
+        <div className="container mx-auto max-w-6xl relative z-10">
           <div className="text-center mb-20 scroll-reveal">
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tight mb-4 text-white">
-              Продукты
-            </h2>
+            <h2 className="text-4xl md:text-6xl font-bold tracking-tight mb-4 text-white">Продукты</h2>
             <p className="text-gray-500 text-lg">Два направления платформы</p>
           </div>
-
           <div className="grid md:grid-cols-2 gap-8">
-            {/* AIzi Hub */}
             <Link href="/hub" className="card-dark group p-10 md:p-14 scroll-reveal text-center">
-              <h3 className="text-3xl font-bold text-white mb-4 group-hover:text-gray-300 transition-colors">
-                AIzi Hub
-              </h3>
+              <h3 className="text-3xl font-bold text-white mb-4 group-hover:text-gray-300 transition-colors">AIzi Hub</h3>
               <p className="text-gray-400 text-lg mb-10 leading-relaxed">
                 B2B-платформа для управления бизнесом. 
                 6 модулей для автоматизации процессов.
@@ -107,12 +100,8 @@ export default function Home() {
                 </svg>
               </span>
             </Link>
-
-            {/* AIzi Lab */}
             <Link href="/lab" className="card-dark group p-10 md:p-14 scroll-reveal delay-1 text-center">
-              <h3 className="text-3xl font-bold text-white mb-4 group-hover:text-gray-300 transition-colors">
-                AIzi Lab
-              </h3>
+              <h3 className="text-3xl font-bold text-white mb-4 group-hover:text-gray-300 transition-colors">AIzi Lab</h3>
               <p className="text-gray-400 text-lg mb-10 leading-relaxed">
                 Практические курсы по работе с ИИ. 
                 От основ до автоматизации процессов.
@@ -128,7 +117,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ROI и Блог — без иконок */}
+      {/* ROI и Блог — светлая */}
       <section className="section-light py-32 px-6">
         <div className="container mx-auto max-w-4xl">
           <div className="grid md:grid-cols-2 gap-6">
@@ -141,7 +130,6 @@ export default function Home() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
             </Link>
-
             <Link href="/blog" className="card-light group flex items-center justify-between p-8 scroll-reveal delay-1">
               <div className="text-center flex-1">
                 <h3 className="text-black font-bold text-lg mb-1">Блог</h3>
@@ -155,13 +143,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Форма связи */}
-      <section id="contact" className="section-dark py-32 px-6">
-        <div className="container mx-auto max-w-md">
+      {/* Форма — тёмный с декором */}
+      <section id="contact" className="section-dark py-32 px-6 relative overflow-hidden">
+        <Decor variant="purple" position="bottom-left" />
+        <div className="container mx-auto max-w-md relative z-10">
           <div className="text-center mb-12 scroll-reveal">
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-              Связаться
-            </h2>
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">Связаться</h2>
             <p className="text-gray-500 text-lg">Ответим в течение часа</p>
           </div>
           <div className="card-dark p-10 scroll-reveal delay-1">
