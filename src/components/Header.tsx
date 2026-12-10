@@ -48,13 +48,13 @@ export default function Header() {
             <Link href="/" className="flex items-center gap-3">
               <Image 
                 src="/logo.png" 
-                alt="Aizi" 
+                alt="AIzi" 
                 width={36} 
                 height={36}
                 className="rounded-lg"
               />
               <span className="text-lg font-bold text-white tracking-tight">
-                Aizi
+                AIzi
               </span>
             </Link>
 
