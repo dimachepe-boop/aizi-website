@@ -86,7 +86,7 @@ export default function LabPage() {
       <section className="section-light py-32 px-6 bg-[#fafafa]">
         <div className="container mx-auto max-w-5xl">
           <div className="text-center mb-16 scroll-reveal">
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-white">Кому подойдет</h2>
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-black">Кому подойдет</h2>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
