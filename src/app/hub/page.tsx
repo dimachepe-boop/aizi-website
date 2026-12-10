@@ -5,12 +5,12 @@ import Link from 'next/link'
 import EmailForm from '@/components/EmailForm'
 
 const MODULES = [
-  { id: 'cost', name: 'Cost Control', version: 'v1.5', description: 'Управление затратами', icon: '💰', demoUrl: '/demos/cost.html', stat: '-30%', statLabel: 'к затратам' },
-  { id: 'profit', name: 'Profit', version: 'v4.3', description: 'Анализ прибыльности', icon: '📈', demoUrl: '/demos/profit.html', stat: '+25%', statLabel: 'к прибыли' },
-  { id: 'rent', name: 'Rent Control', version: 'v2.0', description: 'Управление арендой', icon: '🏢', demoUrl: '/demos/rent.html', stat: '100%', statLabel: 'контроль' },
-  { id: 'hr', name: 'HR Hunter', version: 'v7.3', description: 'Рекрутинг', icon: '👥', demoUrl: '/demos/hr.html', stat: '-40%', statLabel: 'ко времени найма' },
-  { id: 'vm', name: 'VM Demo', version: 'Demo', description: 'Мерчандайзинг', icon: '🎨', demoUrl: '/demos/vm.html', stat: '2x', statLabel: 'скорость' },
-  { id: 'priority', name: 'Priority', version: 'v1.1', description: 'Задачи с AI', icon: '⚡', demoUrl: '/demos/portal.html', stat: '+50%', statLabel: 'продуктивность' },
+  { id: 'cost', name: 'Cost Control', version: 'v1.5', description: 'Управление затратами', stat: '-30%', statLabel: 'к затратам', demoUrl: '/demos/cost.html' },
+  { id: 'profit', name: 'Profit', version: 'v4.3', description: 'Анализ прибыльности', stat: '+25%', statLabel: 'к прибыли', demoUrl: '/demos/profit.html' },
+  { id: 'rent', name: 'Rent Control', version: 'v2.0', description: 'Управление арендой', stat: '100%', statLabel: 'контроль', demoUrl: '/demos/rent.html' },
+  { id: 'hr', name: 'HR Hunter', version: 'v7.3', description: 'Рекрутинг', stat: '-40%', statLabel: 'ко времени найма', demoUrl: '/demos/hr.html' },
+  { id: 'vm', name: 'VM Demo', version: 'Demo', description: 'Мерчандайзинг', stat: '2x', statLabel: 'скорость', demoUrl: '/demos/vm.html' },
+  { id: 'priority', name: 'Priority', version: 'v1.1', description: 'Задачи с AI', stat: '+50%', statLabel: 'продуктивность', demoUrl: '/demos/portal.html' },
 ]
 
 export default function HubPage() {
@@ -36,11 +36,12 @@ export default function HubPage() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white pt-20">
-      {/* Hero */}
-      <section className="py-32 px-6">
-        <div className="container mx-auto max-w-6xl text-center">
-          <p className="text-sm text-gray-500 mb-6 tracking-widest uppercase animate-fade-in">
+    <div className="min-h-screen">
+      {/* Hero — тёмный */}
+      <section className="section-dark py-32 px-6 relative overflow-hidden">
+        <div className="absolute top-20 right-20 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl"></div>
+        <div className="container mx-auto max-w-6xl relative z-10 text-center">
+          <p className="text-sm text-gray-500 mb-6 tracking-widest uppercase animate-fade-up">
             B2B-платформа
           </p>
           <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-6 animate-fade-up delay-1">
@@ -52,35 +53,35 @@ export default function HubPage() {
         </div>
       </section>
 
-      {/* Статистика */}
-      <section className="py-24 px-6 border-t border-[#1a1a1a]">
+      {/* Статистика — светлая секция для контраста */}
+      <section className="section-light py-24 px-6">
         <div className="container mx-auto max-w-5xl">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             <div className="text-center scroll-reveal">
-              <div className="text-4xl md:text-5xl font-bold text-white mb-2">6</div>
+              <div className="text-4xl md:text-5xl font-bold text-black mb-2">6</div>
               <div className="text-sm text-gray-500">модулей</div>
             </div>
             <div className="text-center scroll-reveal delay-1">
-              <div className="text-4xl md:text-5xl font-bold text-white mb-2">35%</div>
+              <div className="text-4xl md:text-5xl font-bold text-black mb-2">35%</div>
               <div className="text-sm text-gray-500">рост эффективности</div>
             </div>
             <div className="text-center scroll-reveal delay-2">
-              <div className="text-4xl md:text-5xl font-bold text-white mb-2">24/7</div>
+              <div className="text-4xl md:text-5xl font-bold text-black mb-2">24/7</div>
               <div className="text-sm text-gray-500">поддержка</div>
             </div>
             <div className="text-center scroll-reveal delay-3">
-              <div className="text-4xl md:text-5xl font-bold text-white mb-2">100%</div>
+              <div className="text-4xl md:text-5xl font-bold text-black mb-2">100%</div>
               <div className="text-sm text-gray-500">локально</div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Модули */}
-      <section className="py-32 px-6 border-t border-[#1a1a1a]">
+      {/* Модули — тёмная секция, всё по центру */}
+      <section className="section-dark py-32 px-6">
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-16 scroll-reveal">
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">Модули</h2>
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-white">Модули</h2>
             <p className="text-gray-500">Выберите для демо</p>
           </div>
 
@@ -88,12 +89,11 @@ export default function HubPage() {
             {MODULES.map((mod, idx) => (
               <div
                 key={mod.id}
-                className="card group p-8 scroll-reveal"
+                className="card-dark group p-8 scroll-reveal text-center"
                 style={{ animationDelay: `${idx * 0.1}s` }}
               >
-                <div className="flex items-start justify-between mb-6">
-                  <div className="text-4xl">{mod.icon}</div>
-                  <span className="text-xs px-3 py-1 bg-[#1a1a1a] text-gray-400 rounded-full">
+                <div className="flex items-center justify-center gap-2 mb-6">
+                  <span className="text-xs px-3 py-1 bg-white/10 text-gray-400 rounded-full">
                     {mod.version}
                   </span>
                 </div>
@@ -101,7 +101,7 @@ export default function HubPage() {
                 <h3 className="text-xl font-bold text-white mb-2">{mod.name}</h3>
                 <p className="text-gray-500 text-sm mb-4">{mod.description}</p>
 
-                <div className="flex items-center gap-2 mb-6">
+                <div className="flex items-center justify-center gap-2 mb-6">
                   <span className="text-2xl font-bold text-white">{mod.stat}</span>
                   <span className="text-xs text-gray-500">{mod.statLabel}</span>
                 </div>
@@ -118,6 +118,45 @@ export default function HubPage() {
         </div>
       </section>
 
+      {/* Процесс — светлая секция для контраста */}
+      <section className="section-light py-32 px-6">
+        <div className="container mx-auto max-w-4xl">
+          <div className="text-center mb-16 scroll-reveal">
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-black">Как мы работаем</h2>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {[
+              { num: '1', title: 'Аудит', desc: 'Анализ процессов' },
+              { num: '2', title: 'Пилот', desc: 'Тестовый запуск' },
+              { num: '3', title: 'Внедрение', desc: 'Полный запуск' },
+              { num: '4', title: 'Поддержка', desc: '24/7 помощь' },
+            ].map((step, idx) => (
+              <div key={step.num} className="text-center scroll-reveal" style={{ animationDelay: `${idx * 0.1}s` }}>
+                <div className="w-12 h-12 bg-black text-white rounded-full flex items-center justify-center mx-auto mb-4 text-lg font-bold">
+                  {step.num}
+                </div>
+                <h3 className="text-lg font-bold text-black mb-2">{step.title}</h3>
+                <p className="text-sm text-gray-500">{step.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA — тёмная */}
+      <section className="section-dark py-32 px-6">
+        <div className="container mx-auto max-w-md">
+          <div className="text-center mb-8 scroll-reveal">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-2">Запросить демо</h2>
+            <p className="text-gray-500">Покажем на ваших данных</p>
+          </div>
+          <div className="card-dark p-8 scroll-reveal delay-1">
+            <EmailForm source="hub" title="" description="" buttonText="Отправить" />
+          </div>
+        </div>
+      </section>
+
       {/* Модальное окно с демо */}
       {activeDemo && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
@@ -125,7 +164,6 @@ export default function HubPage() {
           <div className="relative w-full max-w-6xl h-[90vh] bg-[#0a0a0a] rounded-2xl overflow-hidden border border-[#1a1a1a]">
             <div className="flex items-center justify-between p-4 border-b border-[#1a1a1a]">
               <div className="flex items-center gap-3">
-                <span className="text-2xl">{activeDemo.icon}</span>
                 <div>
                   <h3 className="font-bold text-white">{activeDemo.name} — Демо</h3>
                   <span className="text-xs text-gray-500">Только просмотр • 3 минуты</span>
@@ -148,19 +186,6 @@ export default function HubPage() {
           </div>
         </div>
       )}
-
-      {/* CTA */}
-      <section className="py-32 px-6 border-t border-[#1a1a1a]">
-        <div className="container mx-auto max-w-md">
-          <div className="text-center mb-8 scroll-reveal">
-            <h2 className="text-3xl font-bold text-white mb-2">Запросить демо</h2>
-            <p className="text-gray-500">Покажем на ваших данных</p>
-          </div>
-          <div className="card p-8 scroll-reveal delay-1">
-            <EmailForm source="hub" title="" description="" buttonText="Отправить" />
-          </div>
-        </div>
-      </section>
     </div>
   )
 }
