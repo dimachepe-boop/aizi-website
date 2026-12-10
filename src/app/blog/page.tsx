@@ -34,7 +34,7 @@ export default function BlogPage() {
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white pt-20">
-      <section className="section-dark py-32 px-6">
+      <section className="py-32 px-6">
         <div className="container mx-auto max-w-6xl text-center">
           <p className="text-sm text-gray-500 mb-6 tracking-widest uppercase animate-fade-in">Блог</p>
           <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-6 animate-fade-up delay-1">Статьи</h1>
@@ -42,7 +42,7 @@ export default function BlogPage() {
         </div>
       </section>
 
-      <section className="section-dark py-32 px-6 border-t border-[#1a1a1a]">
+      <section className="py-32 px-6 border-t border-[#1a1a1a]">
         <div className="container mx-auto max-w-6xl">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {POSTS.map((post, idx) => (
@@ -63,8 +63,8 @@ export default function BlogPage() {
         </div>
       </section>
 
-      <section className="section-dark py-24 px-6 border-t border-[#1a1a1a] text-center">
-        <Link href="/#contact" className="inline-flex items-center gap-2 bg-white text-white text-sm font-medium px-8 py-4 rounded-full hover:bg-gray-200 transition-all scroll-reveal">
+      <section className="py-24 px-6 border-t border-[#1a1a1a] text-center">
+        <Link href="/#contact" className="inline-flex items-center gap-2 bg-white text-black text-sm font-medium px-8 py-4 rounded-full hover:bg-gray-200 transition-all scroll-reveal">
           Подписаться на рассылку
         </Link>
       </section>
