@@ -3,6 +3,7 @@
 import { useEffect } from 'react'
 import Link from 'next/link'
 import EmailForm from '@/components/EmailForm'
+import Decor from '@/components/Decor'
 
 const COURSES = [
   { id: 'basics', title: 'Основы ИИ', description: 'Базовый курс по работе с нейросетями', level: 'Начальный', duration: '2 недели' },
@@ -39,9 +40,10 @@ export default function LabPage() {
 
   return (
     <div className="min-h-screen">
-      {/* Hero — тёмный */}
-      <section className="section-dark py-32 px-6">
-        <div className="container mx-auto max-w-6xl text-center">
+      {/* Hero — тёмный с декором */}
+      <section className="section-dark py-32 px-6 relative overflow-hidden">
+        <Decor variant="purple" />
+        <div className="container mx-auto max-w-6xl relative z-10 text-center">
           <p className="text-sm text-gray-500 mb-6 tracking-widest uppercase animate-fade-up">
             Обучение
           </p>
@@ -80,9 +82,10 @@ export default function LabPage() {
         </div>
       </section>
 
-      {/* Для кого — тёмная секция */}
-      <section className="section-dark py-32 px-6">
-        <div className="container mx-auto max-w-5xl">
+      {/* Для кого — тёмная секция с декором */}
+      <section className="section-dark py-32 px-6 relative overflow-hidden">
+        <Decor variant="blue" position="bottom-left" />
+        <div className="container mx-auto max-w-5xl relative z-10">
           <div className="text-center mb-16 scroll-reveal">
             <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-white">Кому подойдет</h2>
           </div>
