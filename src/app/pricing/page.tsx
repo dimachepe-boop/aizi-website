@@ -30,10 +30,12 @@ export default function PricingPage() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white pt-20">
-      <section className="py-32 px-6">
-        <div className="container mx-auto max-w-6xl text-center">
-          <p className="text-sm text-gray-500 mb-6 tracking-widest uppercase animate-fade-in">Тарифы</p>
+    <div className="min-h-screen">
+      {/* Hero — тёмный */}
+      <section className="section-dark py-32 px-6 relative overflow-hidden">
+        <div className="absolute top-20 right-20 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl"></div>
+        <div className="container mx-auto max-w-6xl relative z-10 text-center">
+          <p className="text-sm text-gray-500 mb-6 tracking-widest uppercase animate-fade-up">Тарифы</p>
           <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-6 animate-fade-up delay-1">Цены</h1>
           <p className="text-lg text-gray-400 max-w-2xl mx-auto animate-fade-up delay-2">
             Три варианта для разного масштаба. Стоимость рассчитываем индивидуально.
@@ -41,24 +43,25 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <section className="py-32 px-6 border-t border-[#1a1a1a]">
+      {/* Тарифы — светлая секция */}
+      <section className="section-light py-32 px-6">
         <div className="container mx-auto max-w-6xl">
           <div className="grid md:grid-cols-3 gap-6">
             {PLANS.map((plan, idx) => (
-              <div key={plan.id} className="card p-8 scroll-reveal" style={{ animationDelay: `${idx * 0.1}s` }}>
-                <h3 className="text-2xl font-bold text-white mb-2 text-center">{plan.name}</h3>
-                <p className="text-gray-500 text-sm mb-8 text-center">{plan.description}</p>
-                <ul className="space-y-3 mb-8">
+              <div key={plan.id} className="card-light p-8 scroll-reveal text-center" style={{ animationDelay: `${idx * 0.1}s` }}>
+                <h3 className="text-2xl font-bold text-black mb-2">{plan.name}</h3>
+                <p className="text-gray-500 text-sm mb-8">{plan.description}</p>
+                <ul className="space-y-3 mb-8 text-left">
                   {plan.features.map((f) => (
-                    <li key={f} className="flex items-center gap-3 text-sm text-gray-400">
-                      <svg className="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <li key={f} className="flex items-center gap-3 text-sm text-gray-600">
+                      <svg className="w-4 h-4 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                       </svg>
                       {f}
                     </li>
                   ))}
                 </ul>
-                <Link href="/#contact" className="block w-full text-center bg-white text-black text-sm font-medium py-3 rounded-full hover:bg-gray-200 transition-all">
+                <Link href="/#contact" className="block w-full bg-black text-white text-sm font-medium py-3 rounded-full hover:bg-gray-800 transition-all text-center">
                   {plan.cta}
                 </Link>
               </div>
@@ -67,7 +70,8 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <section className="py-24 px-6 border-t border-[#1a1a1a] text-center">
+      {/* CTA — тёмный */}
+      <section className="section-dark py-24 px-6 text-center">
         <Link href="/#contact" className="inline-flex items-center gap-2 bg-white text-black text-sm font-medium px-8 py-4 rounded-full hover:bg-gray-200 transition-all scroll-reveal">
           Получить консультацию
         </Link>
