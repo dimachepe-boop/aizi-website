@@ -1,106 +1,61 @@
+'use client'
+
+import { useEffect } from 'react'
 import Link from 'next/link'
 
 const POSTS = [
-  {
-    id: 'ai-roi-2025',
-    title: 'Как считать ROI от внедрения ИИ',
-    excerpt: 'Разбираемся, как оценить окупаемость ИИ-проектов',
-    date: '2025-01-15',
-    category: 'Бизнес',
-    readTime: '8 мин'
-  },
-  {
-    id: 'prompt-engineering-basics',
-    title: 'Промпт-инжиниринг для менеджеров',
-    excerpt: '10 техник составления запросов к нейросетям',
-    date: '2025-01-10',
-    category: 'Обучение',
-    readTime: '12 мин'
-  },
-  {
-    id: 'ai-hr-recruiting',
-    title: 'ИИ в HR: автоматизация поиска',
-    excerpt: 'Как нейросети помогают скринить резюме',
-    date: '2025-01-05',
-    category: 'HR',
-    readTime: '6 мин'
-  },
-  {
-    id: 'local-ai-vs-cloud',
-    title: 'Локальный ИИ vs Облако',
-    excerpt: 'Что выбрать для бизнеса в 2025',
-    date: '2024-12-28',
-    category: 'Технологии',
-    readTime: '10 мин'
-  },
-  {
-    id: 'ai-retail-cases',
-    title: '5 кейсов ИИ в ритейле',
-    excerpt: 'От прогноза спроса до мерчандайзинга',
-    date: '2024-12-20',
-    category: 'Кейсы',
-    readTime: '15 мин'
-  },
-  {
-    id: 'ai-myths',
-    title: '5 мифов об ИИ в бизнесе',
-    excerpt: 'Заблуждения, которые мешают расти',
-    date: '2024-12-15',
-    category: 'Мнение',
-    readTime: '7 мин'
-  }
+  { id: '1', title: 'Как считать ROI от ИИ', excerpt: 'Оценка окупаемости ИИ-проектов', date: '15 янв', category: 'Бизнес', readTime: '8 мин' },
+  { id: '2', title: 'Промпт-инжиниринг', excerpt: '10 техник для менеджеров', date: '10 янв', category: 'Обучение', readTime: '12 мин' },
+  { id: '3', title: 'ИИ в HR', excerpt: 'Автоматизация поиска кандидатов', date: '5 янв', category: 'HR', readTime: '6 мин' },
+  { id: '4', title: 'Локальный ИИ vs Облако', excerpt: 'Что выбрать в 2025', date: '28 дек', category: 'Технологии', readTime: '10 мин' },
+  { id: '5', title: '5 кейсов ИИ в ритейле', excerpt: 'От прогноза до мерчандайзинга', date: '20 дек', category: 'Кейсы', readTime: '15 мин' },
+  { id: '6', title: '5 мифов об ИИ', excerpt: 'Заблуждения в бизнесе', date: '15 дек', category: 'Мнение', readTime: '7 мин' },
 ]
 
 export default function BlogPage() {
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed')
+          }
+        })
+      },
+      { threshold: 0.1 }
+    )
+
+    document.querySelectorAll('.scroll-reveal').forEach((el) => {
+      observer.observe(el)
+    })
+
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <div className="min-h-screen pt-24 pb-8">
-      {/* Hero */}
-      <section className="px-6 py-8">
-        <div className="container mx-auto text-center">
-          <h1 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-3 text-center">
-            Блог Aizi
-          </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
-            Практические статьи о внедрении ИИ в бизнес
-          </p>
+    <div className="min-h-screen bg-[#0a0a0a] text-white pt-20">
+      <section className="py-32 px-6">
+        <div className="container mx-auto max-w-6xl text-center">
+          <p className="text-sm text-gray-500 mb-6 tracking-widest uppercase animate-fade-in">Блог</p>
+          <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-6 animate-fade-up delay-1">Статьи</h1>
+          <p className="text-lg text-gray-400 max-w-2xl mx-auto animate-fade-up delay-2">Практические материалы о внедрении ИИ</p>
         </div>
       </section>
 
-      {/* Статьи */}
-      <section className="px-6 py-6">
-        <div className="container mx-auto">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
-            {POSTS.map((post) => (
-              <article
-                key={post.id}
-                className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4"
-              >
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="text-xs px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-full">
-                    {post.category}
-                  </span>
-                  <span className="text-xs text-slate-500 dark:text-slate-400">
-                    {post.readTime}
-                  </span>
+      <section className="py-32 px-6 border-t border-[#1a1a1a]">
+        <div className="container mx-auto max-w-6xl">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {POSTS.map((post, idx) => (
+              <article key={post.id} className="card group p-8 scroll-reveal cursor-pointer" style={{ animationDelay: `${idx * 0.1}s` }}>
+                <div className="flex items-center gap-2 mb-4">
+                  <span className="text-xs px-3 py-1 bg-[#1a1a1a] text-gray-400 rounded-full">{post.category}</span>
+                  <span className="text-xs text-gray-600">{post.readTime}</span>
                 </div>
-
-                <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-4 text-center">
-                  {post.title}
-                </h2>
-                <p className="text-xs text-slate-600 dark:text-slate-400 mb-3">
-                  {post.excerpt}
-                </p>
-
+                <h2 className="text-xl font-bold text-white mb-3 group-hover:text-gray-300 transition-colors">{post.title}</h2>
+                <p className="text-gray-500 text-sm mb-6">{post.excerpt}</p>
                 <div className="flex items-center justify-between">
-                  <time className="text-xs text-slate-500 dark:text-slate-400">
-                    {new Date(post.date).toLocaleDateString('ru-RU', {
-                      day: 'numeric',
-                      month: 'short'
-                    })}
-                  </time>
-                  <span className="text-blue-600 dark:text-blue-400 text-xs font-medium">
-                    Читать →
-                  </span>
+                  <span className="text-xs text-gray-600">{post.date}</span>
+                  <span className="text-white text-sm font-medium group-hover:translate-x-1 transition-transform">→</span>
                 </div>
               </article>
             ))}
@@ -108,16 +63,10 @@ export default function BlogPage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="px-6 py-6">
-        <div className="container mx-auto text-center">
-          <Link
-            href="/#contact"
-            className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-6 py-2.5 rounded-lg transition-colors"
-          >
-            Подписаться на рассылку
-          </Link>
-        </div>
+      <section className="py-24 px-6 border-t border-[#1a1a1a] text-center">
+        <Link href="/#contact" className="inline-flex items-center gap-2 bg-white text-black text-sm font-medium px-8 py-4 rounded-full hover:bg-gray-200 transition-all scroll-reveal">
+          Подписаться на рассылку
+        </Link>
       </section>
     </div>
   )
