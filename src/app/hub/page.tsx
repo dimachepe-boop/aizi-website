@@ -44,7 +44,7 @@ export default function HubPage() {
             B2B-платформа
           </p>
           <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-6 animate-fade-up delay-1">
-            Aizi Hub
+            AIzi Hub
           </h1>
           <p className="text-lg text-gray-400 max-w-2xl mx-auto animate-fade-up delay-2">
             6 модулей для автоматизации бизнеса. Локальное развертывание, Excel-интеграция.
