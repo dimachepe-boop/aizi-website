@@ -39,7 +39,7 @@ export default function Header() {
       <header 
         className={`fixed top-0 w-full z-50 transition-all duration-500 ${
           isScrolled 
-            ? 'bg-[#0a0a0a]/95 backdrop-blur-xl border-b border-[#1a1a1a]' 
+            ? 'bg-white border-b border-gray-200 shadow-sm' 
             : 'bg-transparent'
         }`}
       >
@@ -53,7 +53,7 @@ export default function Header() {
                 height={36}
                 className="rounded-lg"
               />
-              <span className="text-lg font-bold text-white tracking-tight">
+              <span className={`text-lg font-bold tracking-tight transition-colors ${isScrolled ? 'text-black' : 'text-white'}`}>
                 AIzi
               </span>
             </Link>
@@ -65,8 +65,8 @@ export default function Header() {
                   href={item.href}
                   className={`text-sm font-medium transition-colors ${
                     isActive(item.href)
-                      ? 'text-white'
-                      : 'text-gray-500 hover:text-white'
+                      ? isScrolled ? 'text-black' : 'text-white'
+                      : isScrolled ? 'text-gray-500 hover:text-black' : 'text-gray-400 hover:text-white'
                   }`}
                 >
                   {item.label}
@@ -77,13 +77,17 @@ export default function Header() {
             <div className="flex items-center gap-4">
               <button 
                 onClick={() => setIsContactOpen(true)}
-                className="hidden sm:inline-flex items-center bg-white text-black text-sm font-medium px-6 py-2.5 rounded-full hover:bg-gray-200 transition-all"
+                className={`hidden sm:inline-flex items-center text-sm font-medium px-6 py-2.5 rounded-full transition-all ${
+                  isScrolled 
+                    ? 'bg-black text-white hover:bg-gray-800' 
+                    : 'bg-white text-black hover:bg-gray-200'
+                }`}
               >
                 Связаться
               </button>
 
               <button 
-                className="lg:hidden p-2 text-gray-400"
+                className={`lg:hidden p-2 transition-colors ${isScrolled ? 'text-gray-600' : 'text-gray-400'}`}
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
               >
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -95,7 +99,7 @@ export default function Header() {
         </div>
 
         {isMenuOpen && (
-          <div className="lg:hidden bg-[#0a0a0a]/95 backdrop-blur-xl border-t border-[#1a1a1a]">
+          <div className={`lg:hidden border-t ${isScrolled ? 'bg-white border-gray-200' : 'bg-[#0a0a0a] border-[#1a1a1a]'}`}>
             <nav className="container mx-auto px-6 py-6 flex flex-col gap-4">
               {NAV_ITEMS.map((item) => (
                 <Link
@@ -103,7 +107,9 @@ export default function Header() {
                   href={item.href}
                   onClick={() => setIsMenuOpen(false)}
                   className={`text-base font-medium py-2 ${
-                    isActive(item.href) ? 'text-white' : 'text-gray-400'
+                    isActive(item.href) 
+                      ? isScrolled ? 'text-black' : 'text-white'
+                      : isScrolled ? 'text-gray-500' : 'text-gray-400'
                   }`}
                 >
                   {item.label}
@@ -114,7 +120,9 @@ export default function Header() {
                   setIsContactOpen(true)
                   setIsMenuOpen(false)
                 }}
-                className="mt-4 bg-white text-black px-6 py-3 rounded-full text-sm font-medium text-left"
+                className={`mt-4 px-6 py-3 rounded-full text-sm font-medium text-left ${
+                  isScrolled ? 'bg-black text-white' : 'bg-white text-black'
+                }`}
               >
                 Связаться
               </button>
