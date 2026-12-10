@@ -3,178 +3,177 @@ import EmailForm from '@/components/EmailForm'
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-900">
-      {/* Hero */}
-      <section className="pt-28 pb-10 px-6">
-        <div className="container mx-auto text-center">
-          <h1 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-3 text-center">
-            ИИ-платформа с цифровыми ассистентами для бизнеса
+    <div className="min-h-screen bg-[#0a0a0a] text-white">
+      {/* Hero — стиль VANTA: крупный заголовок, минимализм */}
+      <section className="min-h-screen flex items-center justify-center px-6 pt-16">
+        <div className="container mx-auto text-center max-w-5xl">
+          {/* Главный заголовок — очень крупный */}
+          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-8 animate-fade-in">
+            <span className="text-white">ИИ для</span>
+            <br />
+            <span className="gradient-text">бизнеса</span>
           </h1>
-          <p className="text-base text-slate-600 dark:text-slate-400 max-w-xl mx-auto mb-6">
-            Aizi Hub — готовые B2B-решения для автоматизации процессов. 
+
+          {/* Подзаголовок */}
+          <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-12 animate-fade-in delay-200">
+            Aizi Hub — готовые B2B-решения для автоматизации процессов.
+            <br className="hidden md:block" />
             Aizi Lab — практическое обучение работе с искусственным интеллектом.
           </p>
 
-          <div className="flex flex-wrap justify-center gap-3">
+          {/* Кнопки — минималистичные */}
+          <div className="flex flex-wrap justify-center gap-4 animate-fade-in delay-300">
             <Link 
               href="/hub"
-              className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-5 py-2.5 rounded-lg transition-colors"
+              className="group inline-flex items-center gap-3 bg-white text-black text-sm font-medium px-8 py-4 rounded-full hover:bg-gray-200 transition-all duration-300"
             >
-              Aizi Hub — для бизнеса
+              Aizi Hub
+              <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
             </Link>
 
             <Link 
               href="/lab"
-              className="inline-flex items-center gap-2 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-medium px-5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 hover:border-slate-400 transition-colors"
+              className="group inline-flex items-center gap-3 border border-white/20 text-white text-sm font-medium px-8 py-4 rounded-full hover:bg-white/10 transition-all duration-300"
             >
-              Aizi Lab — обучение
+              Aizi Lab
+              <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Статистика */}
-      <section className="py-6 px-6 bg-slate-50 dark:bg-slate-800/50">
+      {/* Статистика — минималистичная */}
+      <section className="py-24 px-6 border-t border-white/10">
         <div className="container mx-auto">
-          <div className="flex flex-wrap justify-center gap-8 md:gap-16">
-            <div className="text-center">
-              <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">35%</div>
-              <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">Рост производительности</div>
+          <div className="grid grid-cols-3 gap-8 max-w-4xl mx-auto">
+            <div className="text-center animate-slide-up">
+              <div className="text-4xl md:text-5xl font-bold text-white mb-2">35%</div>
+              <div className="text-sm text-gray-500">Рост эффективности</div>
             </div>
-            <div className="text-center">
-              <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">24/7</div>
-              <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">Поддержка клиентов</div>
+            <div className="text-center animate-slide-up delay-100">
+              <div className="text-4xl md:text-5xl font-bold text-white mb-2">24/7</div>
+              <div className="text-sm text-gray-500">Поддержка</div>
             </div>
-            <div className="text-center">
-              <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">100%</div>
-              <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">Локальное развертывание</div>
+            <div className="text-center animate-slide-up delay-200">
+              <div className="text-4xl md:text-5xl font-bold text-white mb-2">100%</div>
+              <div className="text-sm text-gray-500">Локально</div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Продукты */}
-      <section className="py-8 px-6">
-        <div className="container mx-auto">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-2 text-center">
-            Продукты Aizi
+      {/* Продукты — минималистичные карточки */}
+      <section className="py-24 px-6 border-t border-white/10">
+        <div className="container mx-auto max-w-6xl">
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-4 animate-fade-in">
+            Продукты
           </h2>
-          <p className="text-sm text-slate-600 dark:text-slate-400 text-center mb-6">
-            Единая платформа: инструменты для бизнеса и обучение
+          <p className="text-gray-400 text-center mb-16 animate-fade-in delay-100">
+            Два направления платформы
           </p>
 
-          <div className="grid md:grid-cols-2 gap-4 max-w-3xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-6">
+            {/* Aizi Hub */}
             <Link 
               href="/hub" 
-              className="group p-5 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition-all"
+              className="group p-8 md:p-12 bg-[#111] rounded-2xl border border-white/10 hover:border-white/30 transition-all duration-500 hover-lift animate-slide-up"
             >
-              <div className="w-10 h-10 bg-slate-100 dark:bg-slate-700 rounded-lg flex items-center justify-center mb-3 text-lg">
-                🏢
-              </div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+              <div className="text-4xl mb-6">🏢</div>
+              <h3 className="text-2xl font-bold text-white mb-4 group-hover:text-blue-400 transition-colors">
                 Aizi Hub
               </h3>
-              <p className="text-xs text-slate-600 dark:text-slate-400 mb-3">
-                B2B-платформа для управления бизнесом. 6 модулей для автоматизации процессов.
+              <p className="text-gray-400 mb-8 leading-relaxed">
+                B2B-платформа для управления бизнесом. 
+                6 модулей для автоматизации процессов: 
+                от контроля затрат до HR-рекрутинга.
               </p>
-              <span className="inline-flex items-center gap-1 text-blue-600 dark:text-blue-400 text-xs font-medium">
-                Подробнее →
+              <span className="inline-flex items-center gap-2 text-white text-sm font-medium group-hover:gap-4 transition-all">
+                Подробнее
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
               </span>
+            </Link>
+
+            {/* Aizi Lab */}
+            <Link 
+              href="/lab" 
+              className="group p-8 md:p-12 bg-[#111] rounded-2xl border border-white/10 hover:border-white/30 transition-all duration-500 hover-lift animate-slide-up delay-100"
+            >
+              <div className="text-4xl mb-6">🎓</div>
+              <h3 className="text-2xl font-bold text-white mb-4 group-hover:text-purple-400 transition-colors">
+                Aizi Lab
+              </h3>
+              <p className="text-gray-400 mb-8 leading-relaxed">
+                Практические курсы по работе с ИИ. 
+                От основ промпт-инжиниринга до автоматизации 
+                сложных бизнес-процессов.
+              </p>
+              <span className="inline-flex items-center gap-2 text-white text-sm font-medium group-hover:gap-4 transition-all">
+                Подробнее
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ROI и Блог — минималистичные ссылки */}
+      <section className="py-24 px-6 border-t border-white/10">
+        <div className="container mx-auto max-w-4xl">
+          <div className="grid md:grid-cols-2 gap-6">
+            <Link 
+              href="/calculator"
+              className="group flex items-center justify-between p-6 bg-[#111] rounded-xl border border-white/10 hover:border-white/30 transition-all duration-300"
+            >
+              <div className="flex items-center gap-4">
+                <span className="text-2xl">🧮</span>
+                <div>
+                  <h3 className="text-white font-medium">Рассчитать ROI</h3>
+                  <p className="text-gray-500 text-sm">Сколько сэкономит автоматизация</p>
+                </div>
+              </div>
+              <svg className="w-5 h-5 text-gray-500 group-hover:text-white group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
             </Link>
 
             <Link 
-              href="/lab" 
-              className="group p-5 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition-all"
+              href="/blog"
+              className="group flex items-center justify-between p-6 bg-[#111] rounded-xl border border-white/10 hover:border-white/30 transition-all duration-300"
             >
-              <div className="w-10 h-10 bg-slate-100 dark:bg-slate-700 rounded-lg flex items-center justify-center mb-3 text-lg">
-                🎓
+              <div className="flex items-center gap-4">
+                <span className="text-2xl">📚</span>
+                <div>
+                  <h3 className="text-white font-medium">Блог</h3>
+                  <p className="text-gray-500 text-sm">Статьи о внедрении ИИ</p>
+                </div>
               </div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                Aizi Lab
-              </h3>
-              <p className="text-xs text-slate-600 dark:text-slate-400 mb-3">
-                Практические курсы по работе с ИИ. От основ до автоматизации процессов.
-              </p>
-              <span className="inline-flex items-center gap-1 text-blue-600 dark:text-blue-400 text-xs font-medium">
-                Подробнее →
-              </span>
+              <svg className="w-5 h-5 text-gray-500 group-hover:text-white group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Чек-листы */}
-      <section className="py-6 px-6 bg-slate-50 dark:bg-slate-800/50">
-        <div className="container mx-auto max-w-2xl">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-4 text-center">
-            Чек-листы
+      {/* Форма связи — минималистичная */}
+      <section id="contact" className="py-24 px-6 border-t border-white/10">
+        <div className="container mx-auto max-w-md text-center">
+          <h2 className="text-3xl font-bold text-white mb-4">
+            Связаться
           </h2>
+          <p className="text-gray-400 mb-8">
+            Ответим в течение часа в рабочее время
+          </p>
 
-          <div className="grid md:grid-cols-2 gap-4">
-            <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4">
-              <h3 className="font-bold text-slate-900 dark:text-white mb-3 text-sm">
-                ✅ Проверка обновлений
-              </h3>
-              <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
-                <li className="flex items-center gap-2">
-                  <span className="text-green-500">✓</span>
-                  Favicon в закладках (логотип Aizi)
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="text-green-500">✓</span>
-                  Нет раздела "Команда" в меню
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="text-green-500">✓</span>
-                  Нет фейкового email
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="text-green-500">✓</span>
-                  Telegram-виджет в углу
-                </li>
-              </ul>
-            </div>
-
-            <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4">
-              <h3 className="font-bold text-slate-900 dark:text-white mb-3 text-sm">
-                📋 Функции сайта
-              </h3>
-              <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
-                <li className="flex items-center gap-2">
-                  <span className="text-blue-500">→</span>
-                  Aizi Hub с демо-версиями
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="text-blue-500">→</span>
-                  Aizi Lab с курсами
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="text-blue-500">→</span>
-                  Калькулятор ROI
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="text-blue-500">→</span>
-                  Блог со статьями
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Форма связи */}
-      <section id="contact" className="py-8 px-6">
-        <div className="container mx-auto max-w-md">
-          <div className="text-center mb-4">
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-1">
-              Свяжитесь с нами
-            </h2>
-            <p className="text-xs text-slate-600 dark:text-slate-400">
-              Ответим в течение часа в рабочее время
-            </p>
-          </div>
-
-          <div className="p-5 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
+          <div className="p-8 bg-[#111] rounded-2xl border border-white/10">
             <EmailForm 
               source="general"
               title=""
