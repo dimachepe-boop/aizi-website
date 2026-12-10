@@ -7,6 +7,12 @@ import TelegramWidget from '@/components/TelegramWidget'
 
 const inter = Inter({ subsets: ['latin', 'cyrillic'] })
 
+export const viewport = {
+  themeColor: '#ffffff',
+  width: 'device-width',
+  initialScale: 1,
+}
+
 export const metadata: Metadata = {
   title: 'Aizi — ИИ для бизнеса и обучение',
   description: 'Платформа искусственного интеллекта для компаний (Aizi Hub) и практическое обучение ИИ для профессионалов (Aizi Lab)',
