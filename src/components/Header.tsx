@@ -9,8 +9,8 @@ import ContactModal from './ContactModal'
 
 const NAV_ITEMS = [
   { href: '/', label: 'Главная' },
-  { href: '/hub', label: 'Aizi Hub' },
-  { href: '/lab', label: 'Aizi Lab' },
+  { href: '/hub', label: 'Hub' },
+  { href: '/lab', label: 'Lab' },
   { href: '/pricing', label: 'Цены' },
   { href: '/blog', label: 'Блог' },
   { href: '/faq', label: 'FAQ' },
@@ -24,7 +24,7 @@ export default function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10)
+      setIsScrolled(window.scrollY > 50)
     }
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
@@ -38,36 +38,38 @@ export default function Header() {
   return (
     <>
       <header 
-        className={`fixed top-0 w-full z-50 transition-all duration-300 ${
+        className={`fixed top-0 w-full z-50 transition-all duration-500 ${
           isScrolled 
-            ? 'bg-white dark:bg-slate-900 shadow-md' 
-            : 'bg-white dark:bg-slate-900'
-        } border-b border-slate-200 dark:border-slate-800`}
+            ? 'bg-[#0a0a0a]/90 backdrop-blur-xl border-b border-white/10' 
+            : 'bg-transparent'
+        }`}
       >
         <div className="container mx-auto px-6">
-          <div className="flex items-center justify-between h-16">
-            <Link href="/" className="flex items-center gap-2">
+          <div className="flex items-center justify-between h-20">
+            {/* Логотип */}
+            <Link href="/" className="flex items-center gap-3 group">
               <Image 
                 src="/logo.png" 
                 alt="Aizi" 
-                width={36} 
-                height={36}
-                className="rounded-lg"
+                width={40} 
+                height={40}
+                className="rounded-xl transition-transform group-hover:scale-105"
               />
-              <span className="text-xl font-bold text-slate-900 dark:text-white">
+              <span className="text-xl font-bold text-white tracking-tight">
                 Aizi
               </span>
             </Link>
 
-            <nav className="hidden lg:flex items-center gap-6">
+            {/* Навигация — минималистичная */}
+            <nav className="hidden lg:flex items-center gap-8">
               {NAV_ITEMS.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`text-sm font-medium transition-colors ${
+                  className={`text-sm font-medium transition-all duration-300 ${
                     isActive(item.href)
-                      ? 'text-blue-600 dark:text-blue-400'
-                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                      ? 'text-white'
+                      : 'text-gray-400 hover:text-white'
                   }`}
                 >
                   {item.label}
@@ -75,18 +77,20 @@ export default function Header() {
               ))}
             </nav>
 
-            <div className="flex items-center gap-3">
+            {/* Правая часть */}
+            <div className="flex items-center gap-4">
               <ThemeToggle />
 
               <button 
                 onClick={() => setIsContactOpen(true)}
-                className="hidden sm:inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-5 py-2 rounded-lg transition-colors"
+                className="hidden sm:inline-flex items-center gap-2 bg-white text-black text-sm font-medium px-6 py-2.5 rounded-full hover:bg-gray-200 transition-all duration-300"
               >
                 Связаться
               </button>
 
+              {/* Мобильное меню */}
               <button 
-                className="lg:hidden p-2 text-slate-600 dark:text-slate-300"
+                className="lg:hidden p-2 text-gray-400 hover:text-white transition-colors"
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
               >
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -97,18 +101,19 @@ export default function Header() {
           </div>
         </div>
 
+        {/* Мобильное меню */}
         {isMenuOpen && (
-          <div className="lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-            <nav className="container mx-auto px-6 py-4 flex flex-col gap-3">
+          <div className="lg:hidden bg-[#0a0a0a]/95 backdrop-blur-xl border-t border-white/10">
+            <nav className="container mx-auto px-6 py-6 flex flex-col gap-4">
               {NAV_ITEMS.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setIsMenuOpen(false)}
-                  className={`text-sm font-medium py-2 ${
+                  className={`text-base font-medium py-2 ${
                     isActive(item.href)
-                      ? 'text-blue-600 dark:text-blue-400'
-                      : 'text-slate-600 dark:text-slate-300'
+                      ? 'text-white'
+                      : 'text-gray-400'
                   }`}
                 >
                   {item.label}
@@ -119,7 +124,7 @@ export default function Header() {
                   setIsContactOpen(true)
                   setIsMenuOpen(false)
                 }}
-                className="mt-2 bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium text-left"
+                className="mt-4 bg-white text-black px-6 py-3 rounded-full text-sm font-medium text-left"
               >
                 Связаться
               </button>
