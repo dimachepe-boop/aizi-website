@@ -8,8 +8,8 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row items-center justify-between gap-8">
           {/* Логотип */}
           <div className="flex items-center gap-3">
-            <Image src="/logo.png" alt="Aizi" width={32} height={32} className="rounded-lg" />
-            <span className="text-xl font-bold text-white">Aizi</span>
+            <Image src="/logo.png" alt="AIzi" width={32} height={32} className="rounded-lg" />
+            <span className="text-xl font-bold text-white">AIzi</span>
           </div>
 
           {/* Навигация */}
@@ -25,7 +25,7 @@ export default function Footer() {
           <div className="flex items-center gap-4">
             <span className="text-sm text-gray-600">Соцсети:</span>
             <a 
-              href="https://t.me/aizihub" 
+              href="https://t.me/AI_on_easy" 
               target="_blank" 
               rel="noopener noreferrer"
               className="w-10 h-10 bg-[#1a1a1a] rounded-full flex items-center justify-center text-gray-400 hover:text-white hover:bg-[#252525] transition-all"
@@ -39,7 +39,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 pt-8 border-t border-[#1a1a1a] text-center text-sm text-gray-600">
-          © 2024 Aizi. Все права защищены.
+          © 2024 AIzi. Все права защищены.
         </div>
       </div>
     </footer>
