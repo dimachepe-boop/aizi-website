@@ -42,7 +42,7 @@ export default function LabPage() {
     <div className="min-h-screen">
       {/* Hero — тёмный с декором */}
       <section className="section-dark py-32 px-6 relative overflow-hidden">
-        <Decor variant="white" />
+        <Decor variant="purple" />
         <div className="container mx-auto max-w-6xl relative z-10 text-center">
           <p className="text-sm text-gray-500 mb-6 tracking-widest uppercase animate-fade-up">
             Обучение
@@ -82,17 +82,18 @@ export default function LabPage() {
         </div>
       </section>
 
-      {/* Для кого — светлая секция */}
-      <section className="section-light py-32 px-6 bg-[#fafafa]">
-        <div className="container mx-auto max-w-5xl">
+      {/* Для кого — тёмная секция с декором */}
+      <section className="section-dark py-32 px-6 relative overflow-hidden">
+        <Decor variant="blue" position="bottom-left" />
+        <div className="container mx-auto max-w-5xl relative z-10">
           <div className="text-center mb-16 scroll-reveal">
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-black">Кому подойдет</h2>
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-white">Кому подойдет</h2>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {AUDIENCE.map((item, idx) => (
               <div key={item.title} className="text-center scroll-reveal" style={{ animationDelay: `${idx * 0.1}s` }}>
-                <h3 className="text-lg font-bold text-black mb-2">{item.title}</h3>
+                <h3 className="text-lg font-bold text-white mb-2">{item.title}</h3>
                 <p className="text-sm text-gray-500">{item.desc}</p>
               </div>
             ))}
@@ -100,16 +101,17 @@ export default function LabPage() {
         </div>
       </section>
 
-      {/* CTA — тёмная секция */}
-      <section className="section-dark py-32 px-6 relative overflow-hidden">
-        <Decor variant="gray" />
+      {/* CTA — светлая секция */}
+      <section className="section-light py-32 px-6">
         <div className="container mx-auto max-w-md">
           <div className="text-center mb-8 scroll-reveal">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-2">Записаться</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-black mb-2">Записаться</h2>
             <p className="text-gray-500">Сообщим о старте курсов</p>
           </div>
-          <div className="card-dark p-8 scroll-reveal delay-1">
-            <EmailForm source="lab" title="" description="" buttonText="Записаться" />
+          <div className="card-light p-8 scroll-reveal delay-1">
+            <div className="[&_input]:bg-black/5 [&_input]:border-black/10 [&_input]:text-black [&_input]:placeholder-gray-400 [&_button]:bg-black [&_button]:text-white [&_button]:hover:bg-gray-800">
+              <EmailForm source="lab" title="" description="" buttonText="Записаться" />
+            </div>
           </div>
         </div>
       </section>
