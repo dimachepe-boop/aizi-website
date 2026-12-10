@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import EmailForm from '@/components/EmailForm'
+import Decor from '@/components/Decor'
 
 const MODULES = [
   { id: 'cost', name: 'Cost Control', version: 'v1.5', description: 'Управление затратами', stat: '-30%', statLabel: 'к затратам', demoUrl: '/demos/cost.html' },
@@ -37,9 +38,10 @@ export default function HubPage() {
 
   return (
     <div className="min-h-screen">
-      {/* Hero — тёмный */}
-      <section className="section-dark py-32 px-6">
-        <div className="container mx-auto max-w-6xl text-center">
+      {/* Hero — тёмный с декором */}
+      <section className="section-dark py-32 px-6 relative overflow-hidden">
+        <Decor variant="blue" />
+        <div className="container mx-auto max-w-6xl relative z-10 text-center">
           <p className="text-sm text-gray-500 mb-6 tracking-widest uppercase animate-fade-up">
             B2B-платформа
           </p>
@@ -76,9 +78,10 @@ export default function HubPage() {
         </div>
       </section>
 
-      {/* Модули — тёмная секция, всё по центру */}
-      <section className="section-dark py-32 px-6">
-        <div className="container mx-auto max-w-6xl">
+      {/* Модули — тёмная секция с декором */}
+      <section className="section-dark py-32 px-6 relative overflow-hidden">
+        <Decor variant="purple" position="top-right" />
+        <div className="container mx-auto max-w-6xl relative z-10">
           <div className="text-center mb-16 scroll-reveal">
             <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-white">Модули</h2>
             <p className="text-gray-500">Выберите для демо</p>
