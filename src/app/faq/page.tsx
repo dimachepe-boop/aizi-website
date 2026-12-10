@@ -1,45 +1,40 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 
 const FAQ_ITEMS = [
-  {
-    q: 'Что такое Aizi Hub?',
-    a: 'B2B-платформа с модулями для автоматизации: Cost Control, Profit, Rent, HR Hunter, VM, Priority.'
-  },
-  {
-    q: 'Что такое Aizi Lab?',
-    a: 'Практические курсы по работе с ИИ: промпт-инжиниринг, автоматизация, рабочие инструменты.'
-  },
-  {
-    q: 'Сколько времени занимает внедрение?',
-    a: 'Простые модули — 1-2 недели. Комплексное внедрение — от 1 до 3 месяцев.'
-  },
-  {
-    q: 'Какие требования к инфраструктуре?',
-    a: 'Сервер с 4 CPU, 8 GB RAM, 50 GB SSD. Windows, Linux или macOS.'
-  },
-  {
-    q: 'Где хранятся данные?',
-    a: 'На ваших серверах (on-premise) или в облаке РФ. Мы не имеем доступа к данным.'
-  },
-  {
-    q: 'Есть ли бесплатный пробный период?',
-    a: 'Да, демо-доступ на 14 дней с полным функционалом.'
-  },
-  {
-    q: 'Работаете с малым бизнесом?',
-    a: 'Да, от 5 человек. Есть упрощённые тарифы.'
-  },
-  {
-    q: 'Какая поддержка?',
-    a: 'Email, Telegram, выделенный менеджер на старших тарифах.'
-  }
+  { q: 'Что такое Aizi Hub?', a: 'B2B-платформа с модулями для автоматизации: Cost Control, Profit, Rent, HR Hunter, VM, Priority.' },
+  { q: 'Что такое Aizi Lab?', a: 'Практические курсы по работе с ИИ: промпт-инжиниринг, автоматизация, рабочие инструменты.' },
+  { q: 'Сколько времени занимает внедрение?', a: 'Простые модули — 1-2 недели. Комплексное внедрение — от 1 до 3 месяцев.' },
+  { q: 'Какие требования к инфраструктуре?', a: 'Сервер с 4 CPU, 8 GB RAM, 50 GB SSD. Windows, Linux или macOS.' },
+  { q: 'Где хранятся данные?', a: 'На ваших серверах (on-premise) или в облаке РФ. Мы не имеем доступа к данным.' },
+  { q: 'Есть ли бесплатный пробный период?', a: 'Да, демо-доступ на 14 дней с полным функционалом.' },
+  { q: 'Работаете с малым бизнесом?', a: 'Да, от 5 человек. Есть упрощённые тарифы.' },
+  { q: 'Какая поддержка?', a: 'Email, Telegram, выделенный менеджер на старших тарифах.' },
 ]
 
 export default function FAQPage() {
   const [openItems, setOpenItems] = useState<Set<number>>(new Set())
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed')
+          }
+        })
+      },
+      { threshold: 0.1 }
+    )
+
+    document.querySelectorAll('.scroll-reveal').forEach((el) => {
+      observer.observe(el)
+    })
+
+    return () => observer.disconnect()
+  }, [])
 
   const toggleItem = (idx: number) => {
     const newOpen = new Set(openItems)
@@ -52,52 +47,30 @@ export default function FAQPage() {
   }
 
   return (
-    <div className="min-h-screen pt-24 pb-8">
-      {/* Hero */}
-      <section className="px-6 py-8">
-        <div className="container mx-auto text-center">
-          <h1 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-3 text-center">
-            Частые вопросы
-          </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
-            Ответы на популярные вопросы о платформе
-          </p>
+    <div className="min-h-screen bg-[#0a0a0a] text-white pt-20">
+      <section className="py-32 px-6">
+        <div className="container mx-auto max-w-4xl text-center">
+          <p className="text-sm text-gray-500 mb-6 tracking-widest uppercase animate-fade-in">FAQ</p>
+          <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-6 animate-fade-up delay-1">Вопросы</h1>
+          <p className="text-lg text-gray-400 animate-fade-up delay-2">Ответы на популярные вопросы</p>
         </div>
       </section>
 
-      {/* Вопросы */}
-      <section className="px-6 py-6">
-        <div className="container mx-auto max-w-2xl">
-          <div className="space-y-2">
+      <section className="py-32 px-6 border-t border-[#1a1a1a]">
+        <div className="container mx-auto max-w-3xl">
+          <div className="space-y-4">
             {FAQ_ITEMS.map((item, idx) => {
               const isOpen = openItems.has(idx)
-
               return (
-                <div
-                  key={idx}
-                  className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4"
-                >
-                  <button
-                    onClick={() => toggleItem(idx)}
-                    className="w-full flex items-center justify-between p-4 text-left hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors"
-                  >
-                    <span className="font-medium text-slate-900 dark:text-white text-sm pr-4">
-                      {item.q}
-                    </span>
-                    <svg
-                      className={`w-4 h-4 text-slate-400 transition-transform flex-shrink-0 ${isOpen ? 'rotate-180' : ''}`}
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
+                <div key={idx} className="card overflow-hidden scroll-reveal" style={{ animationDelay: `${idx * 0.05}s` }}>
+                  <button onClick={() => toggleItem(idx)} className="w-full flex items-center justify-between p-6 text-left hover:bg-[#151515] transition-colors">
+                    <span className="font-medium text-white pr-4">{item.q}</span>
+                    <svg className={`w-5 h-5 text-gray-500 transition-transform flex-shrink-0 ${isOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                     </svg>
                   </button>
-
                   {isOpen && (
-                    <div className="px-4 pb-4 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                      {item.a}
-                    </div>
+                    <div className="px-6 pb-6 text-gray-400 leading-relaxed">{item.a}</div>
                   )}
                 </div>
               )
@@ -106,16 +79,10 @@ export default function FAQPage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="px-6 py-6">
-        <div className="container mx-auto text-center">
-          <Link
-            href="/#contact"
-            className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-6 py-2.5 rounded-lg transition-colors"
-          >
-            Задать вопрос
-          </Link>
-        </div>
+      <section className="py-24 px-6 border-t border-[#1a1a1a] text-center">
+        <Link href="/#contact" className="inline-flex items-center gap-2 bg-white text-black text-sm font-medium px-8 py-4 rounded-full hover:bg-gray-200 transition-all scroll-reveal">
+          Задать вопрос
+        </Link>
       </section>
     </div>
   )
