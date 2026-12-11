@@ -1,19 +1,17 @@
 'use client'
 
-import { useEffect } from 'react'
-import Link from 'next/link'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import ContactModal from '@/components/ContactModal'
-import Decor from '@/components/Decor'
 
 const PLANS = [
-  { id: 'starter', name: 'Старт', description: 'До 20 сотрудников', features: ['1 модуль', 'До 5 пользователей', 'Базовая настройка', 'Excel интеграция', 'Email поддержка'], cta: 'Обсудить' },
-  { id: 'business', name: 'Бизнес', description: '20-100 сотрудников', features: ['Все 6 модулей', 'До 50 пользователей', 'Кастомная настройка', 'Интеграция с 1С', 'Выделенный менеджер', 'Обучение команды'], cta: 'Обсудить' },
-  { id: 'enterprise', name: 'Корпорация', description: '100+ сотрудников', features: ['Неограниченно', 'On-premise', 'Кастомная разработка', 'SLA 99.9%', 'Выделенная команда'], cta: 'Связаться' },
+  { id: 'starter', name: 'Старт', description: 'До 20 сотрудников', features: ['1 модуль', 'До 5 пользователей', 'Базовая настройка', 'Excel интеграция', 'Email поддержка'] },
+  { id: 'business', name: 'Бизнес', description: '20-100 сотрудников', features: ['Все 6 модулей', 'До 50 пользователей', 'Кастомная настройка', 'Интеграция с 1С', 'Выделенный менеджер', 'Обучение команды'] },
+  { id: 'enterprise', name: 'Корпорация', description: '100+ сотрудников', features: ['Неограниченно', 'On-premise', 'Кастомная разработка', 'SLA 99.9%', 'Выделенная команда'] },
 ]
 
 export default function PricingPage() {
   const [isContactOpen, setIsContactOpen] = useState(false)
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -35,10 +33,9 @@ export default function PricingPage() {
 
   return (
     <div className="min-h-screen">
-      {/* Hero — тёмный с декором */}
-      <section className="section-dark py-32 px-6 relative overflow-hidden">
-        <Decor variant="white" />
-        <div className="container mx-auto max-w-6xl relative z-10 text-center">
+      {/* Hero — тёмный */}
+      <section className="section-dark py-32 px-6">
+        <div className="container mx-auto max-w-6xl text-center">
           <p className="text-sm text-gray-500 mb-6 tracking-widest uppercase animate-fade-up">Тарифы</p>
           <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-6 animate-fade-up delay-1">Цены</h1>
           <p className="text-lg text-gray-400 max-w-2xl mx-auto animate-fade-up delay-2">
@@ -52,7 +49,7 @@ export default function PricingPage() {
         <div className="container mx-auto max-w-6xl">
           <div className="grid md:grid-cols-3 gap-6">
             {PLANS.map((plan, idx) => (
-              <div key={plan.id} className="card-light p-8 scroll-reveal text-center" style={{ animationDelay: `${idx * 0.1}s` }}>
+              <div key={plan.id} className="card-light p-8 scroll-reveal text-center bg-white" style={{ animationDelay: `${idx * 0.1}s` }}>
                 <h3 className="text-2xl font-bold text-black mb-2">{plan.name}</h3>
                 <p className="text-gray-500 text-sm mb-8">{plan.description}</p>
                 <ul className="space-y-3 mb-8 text-left">
@@ -65,7 +62,10 @@ export default function PricingPage() {
                     </li>
                   ))}
                 </ul>
-                <button onClick={() => setIsContactOpen(true)} className="block w-full btn-primary text-sm font-medium py-3 text-center">
+                <button 
+                  onClick={() => setIsContactOpen(true)}
+                  className="block w-full btn-primary text-sm font-medium py-3 text-center"
+                >
                   Связаться
                 </button>
               </div>
@@ -74,16 +74,18 @@ export default function PricingPage() {
         </div>
       </section>
 
-      {/* CTA — тёмный с декором */}
-      <section className="section-dark py-24 px-6 text-center relative overflow-hidden">
-        <Decor variant="white" />
-        <Link href="/#contact" className="inline-flex items-center gap-2 btn-primary text-sm font-medium px-8 py-4 scroll-reveal">
+      {/* CTA — тёмный */}
+      <section className="section-dark py-24 px-6 text-center">
+        <button 
+          onClick={() => setIsContactOpen(true)}
+          className="inline-flex items-center gap-2 btn-primary text-sm font-medium px-8 py-4 scroll-reveal"
+        >
           Получить консультацию
-        </Link>
+        </button>
       </section>
-    </div>
+
+      {/* Модальное окно */}
       <ContactModal isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
     </div>
   )
 }
-
