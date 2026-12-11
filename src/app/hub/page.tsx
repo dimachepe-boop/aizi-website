@@ -110,7 +110,7 @@ export default function HubPage() {
 
                 <button
                   onClick={() => setActiveDemo(mod)}
-                  className="w-full bg-white text-black text-sm font-medium py-3 rounded-full hover:bg-gray-200 transition-all"
+                  className="w-full btn-primary text-sm font-medium py-3"
                 >
                   Открыть демо
                 </button>
@@ -135,7 +135,7 @@ export default function HubPage() {
               { num: '4', title: 'Поддержка', desc: '24/7 помощь' },
             ].map((step, idx) => (
               <div key={step.num} className="text-center scroll-reveal" style={{ animationDelay: `${idx * 0.1}s` }}>
-                <div className="w-12 h-12 bg-black text-white rounded-full flex items-center justify-center mx-auto mb-4 text-lg font-bold">
+                <div className="w-12 h-12 bg-[#FF6B4A] text-white rounded-full flex items-center justify-center mx-auto mb-4 text-lg font-bold">
                   {step.num}
                 </div>
                 <h3 className="text-lg font-bold text-black mb-2">{step.title}</h3>
