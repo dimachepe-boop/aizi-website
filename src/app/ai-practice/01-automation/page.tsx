@@ -55,7 +55,7 @@ export default function AutomationPage() {
 
   const tools = [
     { name: 'ChatGPT', icon: '🤖', desc: 'Генерация текстов' },
-    { name: 'Zapier', icon: '⚡', desc: 'Автоматизация流程' },
+    { name: 'Zapier', icon: '⚡', desc: 'Автоматизация процессов' },
     { name: 'Notion AI', icon: '📝', desc: 'Умные заметки' },
     { name: 'Gmail API', icon: '📧', desc: 'Обработка писем' },
   ]
