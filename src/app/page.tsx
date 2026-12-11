@@ -29,7 +29,7 @@ export default function Home() {
     <div className="min-h-screen">
       {/* Hero — тёмный с декором */}
       <section className="section-dark min-h-screen flex items-center justify-center px-6 relative overflow-hidden">
-        <Decor variant="mixed" />
+        <Decor variant="white" />
         <div className="container mx-auto max-w-6xl relative z-10">
           <div className="text-center">
             <p className="text-sm text-gray-500 mb-8 tracking-widest uppercase animate-fade-up">
@@ -80,7 +80,7 @@ export default function Home() {
 
       {/* Продукты — тёмный с декором */}
       <section className="section-dark py-32 px-6 relative overflow-hidden">
-        <Decor variant="blue" position="top-right" />
+        <Decor variant="white" position="top-right" />
         <div className="container mx-auto max-w-6xl relative z-10">
           <div className="text-center mb-20 scroll-reveal">
             <h2 className="text-4xl md:text-6xl font-bold tracking-tight mb-4 text-white">Продукты</h2>
@@ -145,7 +145,7 @@ export default function Home() {
 
       {/* Форма — тёмный с декором */}
       <section id="contact" className="section-dark py-32 px-6 relative overflow-hidden">
-        <Decor variant="purple" position="bottom-left" />
+        <Decor variant="white" position="bottom-left" />
         <div className="container mx-auto max-w-md relative z-10">
           <div className="text-center mb-12 scroll-reveal">
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">Связаться</h2>
