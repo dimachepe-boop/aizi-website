@@ -7,11 +7,11 @@ import { usePathname } from 'next/navigation'
 import ContactModal from './ContactModal'
 
 const NAV_ITEMS = [
-  { href: '/', label: 'Главная' },
-  { href: '/hub', label: 'Hub' },
-  { href: '/lab', label: 'Lab' },
-  { href: '/pricing', label: 'Цены' },
-  { href: '/blog', label: 'Блог' },
+  { href: '/', label: 'ГЛАВНАЯ' },
+  { href: '/hub', label: 'HUB' },
+  { href: '/lab', label: 'LAB' },
+  { href: '/pricing', label: 'ЦЕНЫ' },
+  { href: '/blog', label: 'БЛОГ' },
   { href: '/faq', label: 'FAQ' },
 ]
 
