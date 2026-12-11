@@ -7,11 +7,11 @@ const TOPICS = [
   { id: '01-automation', title: 'Автоматизация рутины', subtitle: 'Освобождаем 15 часов в неделю', icon: '🎯', color: 'from-blue-500 to-cyan-500', before: '15 часов', after: '2 часа', savings: '87%' },
   { id: '02-analytics', title: 'Аналитика данных', subtitle: 'От 3 дней анализа к 5 минутам', icon: '📊', color: 'from-purple-500 to-pink-500', before: '3 дня', after: '5 мин', savings: '99%' },
   { id: '03-content', title: 'Контент и маркетинг', subtitle: '20 вариантов текста за час', icon: '✍️', color: 'from-green-500 to-emerald-500', before: '8 часов', after: '1 час', savings: '88%' },
-  { id: '04-development', title: 'Разработка и код', subtitle: 'Legacy-код за 2 дня вместо недели', icon: '💻', color: 'from-orange-500 to-red-500', before: '7 дней', after: '2 дня', savings: '71%' },
+  { id: '04-development', title: 'Разработка и код', subtitle: 'Legacy-код за 2 дня вместо недели', icon: '💻', color: 'from-ORANGE-500 to-red-500', before: '7 дней', after: '2 дня', savings: '71%' },
   { id: '05-learning', title: 'Обучение и развитие', subtitle: 'Тренировка без риска', icon: '🎓', color: 'from-indigo-500 to-blue-500', before: '3 месяца', after: '2 недели', savings: '83%' },
   { id: '06-design', title: 'Дизайн и визуал', subtitle: 'Бренд-концепция за вечер', icon: '🎨', color: 'from-pink-500 to-rose-500', before: '1 неделя', after: '1 вечер', savings: '93%' },
   { id: '07-customer-service', title: 'Клиентский сервис', subtitle: 'Ответ за 30 секунд вместо 4 часов', icon: '🎧', color: 'from-teal-500 to-cyan-500', before: '4 часа', after: '30 сек', savings: '99%' },
-  { id: '08-finance', title: 'Финансы и учёт', subtitle: 'Закрытие месяца за 1 день', icon: '💰', color: 'from-yellow-500 to-orange-500', before: '7 дней', after: '1 день', savings: '86%' },
+  { id: '08-finance', title: 'Финансы и учёт', subtitle: 'Закрытие месяца за 1 день', icon: '💰', color: 'from-yellow-500 to-ORANGE-500', before: '7 дней', after: '1 день', savings: '86%' },
   { id: '09-wellness', title: 'Здоровье и wellness', subtitle: 'Персональный тренер за $5/мес', icon: '💪', color: 'from-red-500 to-pink-500', before: '$200/мес', after: '$5/мес', savings: '97%' },
   { id: '10-lifestyle', title: 'Лайфстайл и быт', subtitle: 'Планирование за 10 минут', icon: '🌴', color: 'from-cyan-500 to-blue-500', before: '3 часа', after: '10 мин', savings: '94%' },
 ]
