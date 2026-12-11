@@ -49,7 +49,7 @@ export default function AutomationPage() {
   const steps = [
     { icon: '📧', title: 'Подключить ИИ к почте', desc: 'API Gmail/Outlook', time: '1 день', num: '01' },
     { icon: '📋', title: 'Создать шаблоны', desc: 'Типовые документы', time: '2 дня', num: '02' },
-    { icon: '🎯', title: 'Настроить правила', desc: 'Приоритизация писем', time: '1 день', num: '03' },
+    { icon: '', title: 'Настроить правила', desc: 'Приоритизация писем', time: '1 день', num: '03' },
     { icon: '🚀', title: 'Запустить пилот', desc: 'Тест на 2 недели', time: '2 недели', num: '04' },
   ]
 
@@ -67,9 +67,9 @@ export default function AutomationPage() {
         {/* Геометрические фигуры */}
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute top-20 left-10 w-72 h-72 border border-white/10 rounded-full animate-pulse"></div>
-          <div className="absolute bottom-20 right-10 w-96 h-96 border border-orange-500/20 rounded-full animate-pulse delay-700"></div>
+          <div className="absolute bottom-20 right-10 w-96 h-96 border border-ORANGE-500/20 rounded-full animate-pulse delay-700"></div>
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 border border-white/5 rounded-full"></div>
-          <div className="absolute top-1/4 right-1/4 w-2 h-2 bg-orange-500 rounded-full animate-ping"></div>
+          <div className="absolute top-1/4 right-1/4 w-2 h-2 bg-ORANGE-500 rounded-full animate-ping"></div>
           <div className="absolute bottom-1/3 left-1/3 w-1 h-1 bg-white rounded-full animate-ping delay-300"></div>
         </div>
 
@@ -86,12 +86,12 @@ export default function AutomationPage() {
           <div className="flex items-end gap-8 mb-16">
             <div className="text-[12rem] font-bold text-white/5 leading-none select-none">01</div>
             <div className="pb-4">
-              <div className="w-16 h-16 bg-orange-500 rounded-2xl flex items-center justify-center text-4xl mb-6 rotate-3 hover:rotate-0 transition-transform">
-                🎯
+              <div className="w-16 h-16 bg-ORANGE-500 rounded-2xl flex items-center justify-center text-4xl mb-6 rotate-3 hover:rotate-0 transition-transform">
+                
               </div>
               <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-4">
                 Автоматизация<br />
-                <span className="text-orange-500">рутины</span>
+                <span className="text-ORANGE-500">рутины</span>
               </h1>
               <p className="text-xl text-gray-400 max-w-xl">
                 Освобождаем 15 часов в неделю с помощью ИИ-агентов
@@ -114,18 +114,18 @@ export default function AutomationPage() {
 
             <div className="relative group">
               <div className="absolute -inset-1 bg-gradient-to-r from-[#FF6B4A]/20 to-transparent rounded-3xl blur opacity-25 group-hover:opacity-50 transition-opacity"></div>
-              <div className="relative bg-gray-900 border border-orange-500/30 rounded-3xl p-8 hover:border-orange-500 transition-colors">
-                <div className="text-6xl font-bold text-orange-500 mb-2">2ч</div>
+              <div className="relative bg-gray-900 border border-ORANGE-500/30 rounded-3xl p-8 hover:border-ORANGE-500 transition-colors">
+                <div className="text-6xl font-bold text-ORANGE-500 mb-2">2ч</div>
                 <div className="text-gray-500 uppercase tracking-widest text-sm">Стало с ИИ</div>
                 <div className="mt-4 h-1 bg-white/10 rounded-full overflow-hidden">
-                  <div className="h-full bg-orange-500 rounded-full" style={{width: '13%'}}></div>
+                  <div className="h-full bg-ORANGE-500 rounded-full" style={{width: '13%'}}></div>
                 </div>
               </div>
             </div>
 
             <div className="relative group">
               <div className="absolute -inset-1 bg-gradient-to-r from-[#FF6B4A] to-[#FF6B4A]/50 rounded-3xl blur opacity-40 group-hover:opacity-60 transition-opacity"></div>
-              <div className="relative bg-orange-500 rounded-3xl p-8">
+              <div className="relative bg-ORANGE-500 rounded-3xl p-8">
                 <div className="text-6xl font-bold text-white mb-2">{progress}%</div>
                 <div className="text-white/80 uppercase tracking-widest text-sm">Экономия времени</div>
                 <div className="mt-4 flex items-center gap-2">
@@ -179,12 +179,12 @@ export default function AutomationPage() {
 
             {/* Правая часть — решение */}
             <div className="scroll-reveal delay-200">
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-orange-500/10 rounded-full mb-6">
-                <span className="w-2 h-2 bg-orange-500 rounded-full animate-pulse"></span>
-                <span className="text-sm text-orange-500 uppercase tracking-widest">Решение</span>
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-ORANGE-500/10 rounded-full mb-6">
+                <span className="w-2 h-2 bg-ORANGE-500 rounded-full animate-pulse"></span>
+                <span className="text-sm text-ORANGE-500 uppercase tracking-widest">Решение</span>
               </div>
               <h2 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
-                ИИ берёт рутину<br />на <span className="text-orange-500">себя</span>
+                ИИ берёт рутину<br />на <span className="text-ORANGE-500">себя</span>
               </h2>
               <p className="text-xl text-gray-400 mb-8">
                 Агенты работают 24/7. Отчёты, письма, планирование — автоматически.
@@ -193,7 +193,7 @@ export default function AutomationPage() {
               {/* Визуализация решения */}
               <div className="bg-gray-900 border border-white/10 rounded-3xl p-6">
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="w-12 h-12 bg-orange-500 rounded-xl flex items-center justify-center text-2xl">
+                  <div className="w-12 h-12 bg-ORANGE-500 rounded-xl flex items-center justify-center text-2xl">
                     🤖
                   </div>
                   <div>
@@ -215,7 +215,7 @@ export default function AutomationPage() {
                     { task: 'Документы отсортированы', time: '3 мин', done: false },
                   ].map((item, idx) => (
                     <div key={idx} className="flex items-center gap-3 p-3 bg-white/5 rounded-xl">
-                      <div className={`w-6 h-6 rounded-full flex items-center justify-center ${item.done ? 'bg-green-500/20 text-green-500' : 'bg-orange-500/20 text-orange-500'}`}>
+                      <div className={`w-6 h-6 rounded-full flex items-center justify-center ${item.done ? 'bg-green-500/20 text-green-500' : 'bg-ORANGE-500/20 text-ORANGE-500'}`}>
                         {item.done ? '✓' : '⟳'}
                       </div>
                       <span className="flex-1 text-gray-300">{item.task}</span>
@@ -233,7 +233,7 @@ export default function AutomationPage() {
       <section className="py-24 px-6 bg-black overflow-hidden">
         <div className="container mx-auto max-w-7xl">
           <h2 className="text-3xl md:text-4xl font-bold mb-16 text-center">
-            Внедрение за <span className="text-orange-500">2 недели</span>
+            Внедрение за <span className="text-ORANGE-500">2 недели</span>
           </h2>
 
           <div className="relative">
@@ -250,7 +250,7 @@ export default function AutomationPage() {
                 >
                   {/* Точка на линии */}
                   <div className={`absolute top-8 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full transition-all ${
-                    activeStep === idx ? 'bg-orange-500 scale-150 shadow-orange-500/50' : 'bg-white/20'
+                    activeStep === idx ? 'bg-ORANGE-500 scale-150 shadow-ORANGE-500/50' : 'bg-white/20'
                   }`}></div>
 
                   <div className={`pt-20 text-center transition-all ${activeStep === idx ? 'transform -translate-y-2' : ''}`}>
@@ -280,13 +280,13 @@ export default function AutomationPage() {
             {tools.map((tool, idx) => (
               <div 
                 key={idx} 
-                className="group relative bg-gray-900 border border-white/10 rounded-2xl p-6 hover:border-orange-500/50 transition-all hover:-translate-y-1 scroll-reveal"
+                className="group relative bg-gray-900 border border-white/10 rounded-2xl p-6 hover:border-ORANGE-500/50 transition-all hover:-translate-y-1 scroll-reveal"
                 style={{ animationDelay: `${idx * 0.1}s` }}
               >
                 <div className="text-5xl mb-4 group-hover:scale-110 transition-transform">{tool.icon}</div>
                 <h3 className="font-bold text-lg mb-1">{tool.name}</h3>
                 <p className="text-gray-500 text-sm">{tool.desc}</p>
-                <div className="absolute top-4 right-4 w-2 h-2 bg-white/20 rounded-full group-hover:bg-orange-500 transition-colors"></div>
+                <div className="absolute top-4 right-4 w-2 h-2 bg-white/20 rounded-full group-hover:bg-ORANGE-500 transition-colors"></div>
               </div>
             ))}
           </div>
@@ -307,13 +307,13 @@ export default function AutomationPage() {
 
             <div className="p-8">
               <div className="font-mono text-lg text-gray-300 mb-6">
-                <span className="text-orange-500">$</span> Создай еженедельный отчёт по продажам...
+                <span className="text-ORANGE-500">$</span> Создай еженедельный отчёт по продажам...
               </div>
               <div className="bg-black rounded-xl p-6 font-mono text-sm text-gray-400 border border-white/5">
                 "Создай еженедельный отчёт по продажам. Используй данные из таблицы. 
                 Выдели ключевые метрики и аномалии. Формат — PDF на 2 страницы."
               </div>
-              <button className="mt-6 px-6 py-3 bg-orange-500 text-white rounded-xl font-medium hover:bg-orange-600 transition-all flex items-center gap-2 group">
+              <button className="mt-6 px-6 py-3 bg-ORANGE-500 text-white rounded-xl font-medium hover:bg-ORANGE-600 transition-all flex items-center gap-2 group">
                 <span className="group-hover:scale-110 transition-transform">📋</span>
                 Скопировать промпт
               </button>
@@ -329,14 +329,14 @@ export default function AutomationPage() {
         <div className="container mx-auto max-w-4xl text-center relative z-10">
           <h2 className="text-5xl md:text-6xl font-bold mb-6">
             Готовы освободить<br />
-            <span className="text-orange-500">15 часов</span> в неделю?
+            <span className="text-ORANGE-500">15 часов</span> в неделю?
           </h2>
           <p className="text-xl text-gray-400 mb-12 max-w-2xl mx-auto">
             Расскажем как автоматизировать процессы в вашей компании за 2 недели
           </p>
           <Link 
             href="/#contact" 
-            className="inline-flex items-center gap-3 bg-orange-500 text-white text-lg font-bold px-12 py-6 rounded-full hover:bg-orange-600 hover:scale-105 transition-all shadow-orange-500/30"
+            className="inline-flex items-center gap-3 bg-ORANGE-500 text-white text-lg font-bold px-12 py-6 rounded-full hover:bg-ORANGE-600 hover:scale-105 transition-all shadow-ORANGE-500/30"
           >
             Обсудить проект
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
