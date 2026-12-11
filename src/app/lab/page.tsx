@@ -42,7 +42,7 @@ export default function LabPage() {
     <div className="min-h-screen">
       {/* Hero — тёмный с декором */}
       <section className="section-dark py-32 px-6 relative overflow-hidden">
-        <Decor variant="purple" />
+        <Decor variant="white" />
         <div className="container mx-auto max-w-6xl relative z-10 text-center">
           <p className="text-sm text-gray-500 mb-6 tracking-widest uppercase animate-fade-up">
             Обучение
@@ -84,7 +84,7 @@ export default function LabPage() {
 
       {/* Для кого — тёмная секция с декором */}
       <section className="section-dark py-32 px-6 relative overflow-hidden">
-        <Decor variant="blue" position="bottom-left" />
+        <Decor variant="white" position="bottom-left" />
         <div className="container mx-auto max-w-5xl relative z-10">
           <div className="text-center mb-16 scroll-reveal">
             <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-white">Кому подойдет</h2>
