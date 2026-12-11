@@ -34,7 +34,7 @@ export default function BlogPage() {
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white pt-20">
-      <section className="py-32 px-6">
+      <section className="section-dark py-32 px-6">
         <div className="container mx-auto max-w-6xl text-center">
           <p className="text-sm text-gray-500 mb-6 tracking-widest uppercase animate-fade-in">Блог</p>
           <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-6 animate-fade-up delay-1">Статьи</h1>
@@ -42,20 +42,20 @@ export default function BlogPage() {
         </div>
       </section>
 
-      <section className="py-32 px-6 border-t border-[#1a1a1a]">
+      <section className="section-dark py-32 px-6 border-t border-[#1a1a1a]">
         <div className="container mx-auto max-w-6xl">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {POSTS.map((post, idx) => (
               <article key={post.id} className="card group p-8 scroll-reveal cursor-pointer" style={{ animationDelay: `${idx * 0.1}s` }}>
                 <div className="flex items-center gap-2 mb-4">
-                  <span className="text-xs px-3 py-1 bg-[#1a1a1a] text-gray-400 rounded-full">{post.category}</span>
-                  <span className="text-xs text-gray-600">{post.readTime}</span>
+                  <span className="text-xs px-3 py-1 bg-gray-100 text-gray-600 rounded-full">{post.category}</span>
+                  <span className="text-xs text-gray-400">{post.readTime}</span>
                 </div>
-                <h2 className="text-xl font-bold text-white mb-3 group-hover:text-gray-300 transition-colors">{post.title}</h2>
+                <h2 className="text-xl font-bold text-black mb-3 group-hover:text-gray-600 transition-colors">{post.title}</h2>
                 <p className="text-gray-500 text-sm mb-6">{post.excerpt}</p>
                 <div className="flex items-center justify-between">
-                  <span className="text-xs text-gray-600">{post.date}</span>
-                  <span className="text-white text-sm font-medium group-hover:translate-x-1 transition-transform">→</span>
+                  <span className="text-xs text-gray-400">{post.date}</span>
+                  <span className="text-black text-sm font-medium group-hover:translate-x-1 transition-transform">→</span>
                 </div>
               </article>
             ))}
@@ -63,8 +63,8 @@ export default function BlogPage() {
         </div>
       </section>
 
-      <section className="py-24 px-6 border-t border-[#1a1a1a] text-center">
-        <Link href="/#contact" className="inline-flex items-center gap-2 bg-white text-black text-sm font-medium px-8 py-4 rounded-full hover:bg-gray-200 transition-all scroll-reveal">
+      <section className="section-dark py-24 px-6 border-t border-[#1a1a1a] text-center">
+        <Link href="/#contact" className="inline-flex items-center gap-2 bg-white text-white text-sm font-medium px-8 py-4 rounded-full hover:bg-gray-200 transition-all scroll-reveal">
           Подписаться на рассылку
         </Link>
       </section>
