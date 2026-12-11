@@ -63,7 +63,7 @@ export default function PricingPage() {
                   ))}
                 </ul>
                 <Link href="/#contact" className="block w-full btn-primary text-sm font-medium py-3 text-center">
-                  {plan.cta}
+                  Связаться
                 </Link>
               </div>
             ))}
