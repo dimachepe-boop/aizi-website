@@ -3,27 +3,27 @@ import Image from 'next/image'
 
 export default function Footer() {
   return (
-    <footer className="bg-white border-t border-gray-200 py-16">
+    <footer className="bg-black border-t border-gray-800 py-16">
       <div className="container mx-auto px-6">
         <div className="flex flex-col md:flex-row items-center justify-between gap-8">
           {/* Логотип */}
           <div className="flex items-center gap-3">
             <Image src="/logo.png" alt="AIzi" width={32} height={32} className="rounded-lg" />
-            <span className="text-xl font-bold text-black">AIzi</span>
+            <span className="text-xl font-bold text-white">AIzi</span>
           </div>
 
           {/* Навигация */}
-          <nav className="flex flex-wrap justify-center gap-6 text-sm text-gray-600">
-            <Link href="/hub" className="hover:text-black transition-colors">HUB</Link>
-            <Link href="/lab" className="hover:text-black transition-colors">LAB</Link>
-            <Link href="/pricing" className="hover:text-black transition-colors">ЦЕНЫ</Link>
-            <Link href="/blog" className="hover:text-black transition-colors">БЛОГ</Link>
-            <Link href="/faq" className="hover:text-black transition-colors">FAQ</Link>
+          <nav className="flex flex-wrap justify-center gap-6 text-sm text-gray-400">
+            <Link href="/hub" className="hover:text-white transition-colors">HUB</Link>
+            <Link href="/lab" className="hover:text-white transition-colors">LAB</Link>
+            <Link href="/pricing" className="hover:text-white transition-colors">ЦЕНЫ</Link>
+            <Link href="/blog" className="hover:text-white transition-colors">БЛОГ</Link>
+            <Link href="/faq" className="hover:text-white transition-colors">FAQ</Link>
           </nav>
 
           {/* Соцсети */}
           <div className="flex items-center gap-4">
-            <span className="text-sm text-gray-500">Соцсети:</span>
+            <span className="text-sm text-gray-400">Соцсети:</span>
             <a 
               href="https://t.me/AI_on_easy" 
               target="_blank" 
@@ -38,7 +38,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-gray-200 text-center text-sm text-black">
+        <div className="mt-12 pt-8 border-t border-gray-800 text-center text-sm text-gray-500">
           © 2024 AIzi. Все права защищены.
         </div>
       </div>
