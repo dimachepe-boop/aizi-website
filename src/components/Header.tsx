@@ -77,11 +77,7 @@ export default function Header() {
             <div className="flex items-center gap-4">
               <button 
                 onClick={() => setIsContactOpen(true)}
-                className={`hidden sm:inline-flex items-center text-sm font-medium px-6 py-2.5 rounded-full transition-all ${
-                  isScrolled 
-                    ? 'bg-black text-white hover:bg-gray-800' 
-                    : 'bg-white text-black hover:bg-gray-200'
-                }`}
+                className="hidden sm:inline-flex items-center bg-[#FF6B4A] text-white text-sm font-medium px-6 py-2.5 rounded-full hover:bg-[#e55a3a] transition-all"
               >
                 Связаться
               </button>
