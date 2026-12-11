@@ -13,6 +13,7 @@ const NAV_ITEMS = [
   { href: '/pricing', label: 'ЦЕНЫ' },
   { href: '/blog', label: 'БЛОГ' },
   { href: '/faq', label: 'FAQ' },
+  { href: '/ai-practice', label: 'ПРАКТИКА' },
 ]
 
 export default function Header() {
