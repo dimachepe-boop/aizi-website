@@ -38,9 +38,11 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 pt-8 pb-8 bg-black text-center text-sm text-gray-500">
-          © 2024 AIzi. Все права защищены.
-        </div>
+      </div>
+
+      {/* Чёрная часть — на всю ширину */}
+      <div className="w-full bg-black py-8 text-center text-sm text-gray-500">
+        © 2024 AIzi. Все права защищены.
       </div>
     </footer>
   )
