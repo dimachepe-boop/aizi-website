@@ -19,7 +19,7 @@ export default function Footer() {
             <Link href="/pricing" className="hover:text-black transition-colors">ЦЕНЫ</Link>
             <Link href="/blog" className="hover:text-black transition-colors">БЛОГ</Link>
             <Link href="/faq" className="hover:text-black transition-colors">FAQ</Link>
-            <Link href="/#contact" className="hover:text-black transition-colors">КОНТАКТЫ</Link>
+            <Link href="/ai-practice" className="hover:text-black transition-colors">ПРАКТИКА</Link>
           </nav>
 
           {/* Соцсети */}
