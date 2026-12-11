@@ -42,11 +42,11 @@ export default function BlogPage() {
         </div>
       </section>
 
-      <section className="section-dark py-32 px-6 border-t border-[#1a1a1a]">
+      <section className="section-light py-32 px-6 border-t border-[#e5e5e5] bg-[#fafafa]">
         <div className="container mx-auto max-w-6xl">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {POSTS.map((post, idx) => (
-              <article key={post.id} className="card group p-8 scroll-reveal cursor-pointer" style={{ animationDelay: `${idx * 0.1}s` }}>
+              <article key={post.id} className="card-light group p-8 scroll-reveal cursor-pointer bg-white" style={{ animationDelay: `${idx * 0.1}s` }}>
                 <div className="flex items-center gap-2 mb-4">
                   <span className="text-xs px-3 py-1 bg-gray-100 text-gray-600 rounded-full">{post.category}</span>
                   <span className="text-xs text-gray-400">{post.readTime}</span>
