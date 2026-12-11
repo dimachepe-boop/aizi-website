@@ -68,7 +68,7 @@ export default function AutomationPage() {
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute top-20 left-10 w-72 h-72 border border-white/10 rounded-full animate-pulse"></div>
           <div className="absolute bottom-20 right-10 w-96 h-96 border border-orange-500/20 rounded-full animate-pulse delay-700"></div>
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] border border-white/5 rounded-full"></div>
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 border border-white/5 rounded-full"></div>
           <div className="absolute top-1/4 right-1/4 w-2 h-2 bg-orange-500 rounded-full animate-ping"></div>
           <div className="absolute bottom-1/3 left-1/3 w-1 h-1 bg-white rounded-full animate-ping delay-300"></div>
         </div>
