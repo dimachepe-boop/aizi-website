@@ -33,21 +33,18 @@ export default function AutomationPage() {
   ]
 
   const tools = [
-    { name: 'ChatGPT', icon: '🤖', color: 'bg-green-100' },
-    { name: 'Zapier', icon: '⚡', color: 'bg-orange-100' },
-    { name: 'Notion AI', icon: '📝', color: 'bg-gray-100' },
-    { name: 'Gmail API', icon: '📧', color: 'bg-red-100' },
+    { name: 'ChatGPT', icon: '🤖' },
+    { name: 'Zapier', icon: '⚡' },
+    { name: 'Notion AI', icon: '📝' },
+    { name: 'Gmail API', icon: '📧' },
   ]
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
-      {/* Hero с градиентом */}
-      <section className="relative py-24 px-6 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-purple-600 to-pink-500 opacity-90"></div>
-        <div className="absolute inset-0 opacity-10" style={{backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '40px 40px'}}></div>
-
-        <div className="container mx-auto max-w-6xl relative z-10">
-          <Link href="/ai-practice" className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-8 transition-colors">
+    <div className="min-h-screen bg-white">
+      {/* Hero — тёмный минималистичный */}
+      <section className="bg-[#0a0a0a] py-24 px-6">
+        <div className="container mx-auto max-w-6xl">
+          <Link href="/ai-practice" className="inline-flex items-center gap-2 text-gray-400 hover:text-white mb-8 transition-colors">
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
@@ -55,28 +52,28 @@ export default function AutomationPage() {
           </Link>
 
           <div className="flex items-center gap-6 mb-8">
-            <div className="w-20 h-20 bg-white/20 backdrop-blur-lg rounded-2xl flex items-center justify-center text-5xl">
+            <div className="w-16 h-16 bg-[#FF6B4A] rounded-2xl flex items-center justify-center text-3xl">
               🎯
             </div>
             <div>
-              <h1 className="text-4xl md:text-6xl font-bold text-white mb-2">
+              <h1 className="text-4xl md:text-5xl font-bold text-white mb-2">
                 Автоматизация рутины
               </h1>
-              <p className="text-xl text-white/80">
+              <p className="text-xl text-gray-400">
                 Освобождаем 15 часов в неделю с помощью ИИ
               </p>
             </div>
           </div>
 
-          {/* Быстрые цифры */}
+          {/* Цифры */}
           <div className="grid grid-cols-3 gap-4 mt-12">
-            <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 text-center">
+            <div className="bg-[#141414] border border-[#222] rounded-2xl p-6 text-center">
               <div className="text-3xl font-bold text-white">15 часов</div>
-              <div className="text-white/70 text-sm mt-1">Было на рутину</div>
+              <div className="text-gray-500 text-sm mt-1">Было на рутину</div>
             </div>
-            <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 text-center">
+            <div className="bg-[#141414] border border-[#222] rounded-2xl p-6 text-center">
               <div className="text-3xl font-bold text-white">2 часа</div>
-              <div className="text-white/70 text-sm mt-1">Стало с ИИ</div>
+              <div className="text-gray-500 text-sm mt-1">Стало с ИИ</div>
             </div>
             <div className="bg-[#FF6B4A] rounded-2xl p-6 text-center">
               <div className="text-3xl font-bold text-white">87%</div>
@@ -86,87 +83,82 @@ export default function AutomationPage() {
         </div>
       </section>
 
-      {/* Проблема / Решение / Результат */}
-      <section className="py-16 px-6">
+      {/* Проблема / Решение / Результат — белые карточки */}
+      <section className="py-16 px-6 bg-[#fafafa]">
         <div className="container mx-auto max-w-6xl">
           <div className="grid md:grid-cols-3 gap-6">
             {/* Проблема */}
-            <div className="bg-white rounded-3xl p-8 shadow-lg border-t-4 border-red-400 scroll-reveal">
-              <div className="w-14 h-14 bg-red-100 rounded-2xl flex items-center justify-center text-3xl mb-4">
+            <div className="bg-white rounded-3xl p-8 shadow-sm border border-gray-100 scroll-reveal">
+              <div className="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center text-2xl mb-4">
                 💼
               </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">Проблема</h3>
+              <h3 className="text-xl font-bold text-black mb-3">Проблема</h3>
               <p className="text-gray-600">
-                Сотрудники тратят <strong className="text-red-600">15 часов в неделю</strong> на рутину: 
-                отчёты, письма, планирование. Нет времени на стратегические задачи.
+                Сотрудники тратят <strong className="text-black">15 часов в неделю</strong> на рутину: 
+                отчёты, письма, планирование.
               </p>
-              <div className="mt-4 p-3 bg-red-50 rounded-xl">
-                <div className="text-sm text-red-600 font-medium">Боль компании</div>
-                <div className="text-2xl font-bold text-red-700">-15 часов/нед</div>
+              <div className="mt-4 pt-4 border-t border-gray-100">
+                <div className="text-sm text-gray-500">Потеря времени</div>
+                <div className="text-2xl font-bold text-black">-15 часов/нед</div>
               </div>
             </div>
 
             {/* Решение */}
-            <div className="bg-white rounded-3xl p-8 shadow-lg border-t-4 border-blue-400 scroll-reveal delay-1">
-              <div className="w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center text-3xl mb-4">
+            <div className="bg-white rounded-3xl p-8 shadow-sm border border-gray-100 scroll-reveal delay-1">
+              <div className="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center text-2xl mb-4">
                 🤖
               </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">Решение</h3>
+              <h3 className="text-xl font-bold text-black mb-3">Решение</h3>
               <p className="text-gray-600">
                 ИИ-агенты берут на себя: генерацию отчётов, ответы на письма, 
-                планирование встреч, обработку документов.
+                планирование встреч.
               </p>
-              <div className="mt-4 p-3 bg-blue-50 rounded-xl">
-                <div className="text-sm text-blue-600 font-medium">Автоматизировано</div>
-                <div className="text-2xl font-bold text-blue-700">12 задач</div>
+              <div className="mt-4 pt-4 border-t border-gray-100">
+                <div className="text-sm text-gray-500">Автоматизировано</div>
+                <div className="text-2xl font-bold text-black">12 задач</div>
               </div>
             </div>
 
             {/* Результат */}
-            <div className="bg-white rounded-3xl p-8 shadow-lg border-t-4 border-green-400 scroll-reveal delay-2">
-              <div className="w-14 h-14 bg-green-100 rounded-2xl flex items-center justify-center text-3xl mb-4">
+            <div className="bg-white rounded-3xl p-8 shadow-sm border border-gray-100 scroll-reveal delay-2">
+              <div className="w-12 h-12 bg-[#FF6B4A]/10 rounded-xl flex items-center justify-center text-2xl mb-4">
                 📊
               </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">Результат</h3>
+              <h3 className="text-xl font-bold text-black mb-3">Результат</h3>
               <p className="text-gray-600">
-                <strong className="text-green-600">87% времени освобождено</strong>. 
-                Сотрудники фокусируются на развитии бизнеса вместо бумажной работы.
+                <strong className="text-black">87% времени освобождено</strong>. 
+                Фокус на развитии бизнеса.
               </p>
-              <div className="mt-4 p-3 bg-green-50 rounded-xl">
-                <div className="text-sm text-green-600 font-medium">Экономия в год</div>
-                <div className="text-2xl font-bold text-green-700">~700 часов</div>
+              <div className="mt-4 pt-4 border-t border-gray-100">
+                <div className="text-sm text-gray-500">Экономия в год</div>
+                <div className="text-2xl font-bold text-[#FF6B4A]">~700 часов</div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Таймлайн внедрения */}
-      <section className="py-16 px-6 bg-gray-50">
+      {/* Таймлайн — минималистичный */}
+      <section className="py-16 px-6">
         <div className="container mx-auto max-w-4xl">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">
+          <h2 className="text-3xl font-bold text-center text-black mb-12">
             Как внедрить за 2 недели
           </h2>
 
           <div className="relative">
-            {/* Линия таймлайна */}
-            <div className="absolute left-8 top-0 bottom-0 w-1 bg-gradient-to-b from-blue-400 to-purple-500"></div>
+            <div className="absolute left-8 top-0 bottom-0 w-px bg-gray-200"></div>
 
             <div className="space-y-8">
               {steps.map((step, idx) => (
-                <div 
-                  key={idx} 
-                  className={`flex items-start gap-6 scroll-reveal ${idx % 2 === 0 ? '' : 'md:flex-row-reverse'}`}
-                  style={{ animationDelay: `${idx * 0.1}s` }}
-                >
+                <div key={idx} className="flex items-start gap-6 scroll-reveal" style={{ animationDelay: `${idx * 0.1}s` }}>
                   <div className={`w-16 h-16 rounded-2xl flex items-center justify-center text-2xl flex-shrink-0 relative z-10 transition-all ${
-                    activeStep >= idx ? 'bg-[#FF6B4A] scale-110' : 'bg-white border-2 border-gray-200'
+                    activeStep >= idx ? 'bg-[#FF6B4A] text-white' : 'bg-gray-100 text-gray-600'
                   }`}>
                     {step.icon}
                   </div>
-                  <div className="flex-1 bg-white rounded-2xl p-6 shadow-md">
+                  <div className="flex-1 bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
                     <div className="flex items-center justify-between mb-2">
-                      <h3 className="text-lg font-bold text-gray-900">{step.title}</h3>
+                      <h3 className="text-lg font-bold text-black">{step.title}</h3>
                       <span className="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full">{step.time}</span>
                     </div>
                     <p className="text-gray-600">{step.desc}</p>
@@ -178,32 +170,32 @@ export default function AutomationPage() {
         </div>
       </section>
 
-      {/* Инструменты */}
-      <section className="py-16 px-6">
+      {/* Инструменты — минималистичные */}
+      <section className="py-16 px-6 bg-[#fafafa]">
         <div className="container mx-auto max-w-4xl">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-8">
+          <h2 className="text-3xl font-bold text-center text-black mb-8">
             Инструменты
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {tools.map((tool, idx) => (
-              <div key={idx} className={`${tool.color} rounded-2xl p-6 text-center hover:scale-105 transition-transform cursor-pointer`}>
-                <div className="text-4xl mb-2">{tool.icon}</div>
-                <div className="font-bold text-gray-900">{tool.name}</div>
+              <div key={idx} className="bg-white rounded-2xl p-6 text-center hover:shadow-md transition-shadow border border-gray-100">
+                <div className="text-4xl mb-3">{tool.icon}</div>
+                <div className="font-bold text-black">{tool.name}</div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Пример промпта */}
-      <section className="py-16 px-6 bg-gray-900">
+      {/* Пример промпта — тёмный блок */}
+      <section className="py-16 px-6">
         <div className="container mx-auto max-w-4xl">
-          <div className="bg-gray-800 rounded-3xl p-8 border border-gray-700">
+          <div className="bg-[#0a0a0a] rounded-3xl p-8">
             <div className="flex items-center gap-3 mb-4">
               <span className="text-3xl">💬</span>
               <h2 className="text-2xl font-bold text-white">Пример промпта</h2>
             </div>
-            <div className="bg-gray-900 rounded-xl p-6 font-mono text-sm text-green-400 mb-4">
+            <div className="bg-[#141414] rounded-xl p-6 font-mono text-sm text-gray-300 mb-4 border border-[#222]">
               "Создай еженедельный отчёт по продажам. Используй данные из таблицы. 
               Выдели ключевые метрики и аномалии. Формат — PDF на 2 страницы."
             </div>
@@ -215,9 +207,9 @@ export default function AutomationPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-16 px-6">
+      <section className="py-16 px-6 bg-[#fafafa]">
         <div className="container mx-auto max-w-4xl text-center">
-          <h2 className="text-3xl font-bold text-gray-900 mb-4">
+          <h2 className="text-3xl font-bold text-black mb-4">
             Хотите так же?
           </h2>
           <p className="text-xl text-gray-600 mb-8">
