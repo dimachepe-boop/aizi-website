@@ -62,7 +62,7 @@ export default function PricingPage() {
                     </li>
                   ))}
                 </ul>
-                <Link href="/#contact" className="block w-full bg-black text-white text-sm font-medium py-3 rounded-full hover:bg-gray-800 transition-all text-center">
+                <Link href="/#contact" className="block w-full btn-primary text-sm font-medium py-3 text-center">
                   {plan.cta}
                 </Link>
               </div>
@@ -74,7 +74,7 @@ export default function PricingPage() {
       {/* CTA — тёмный с декором */}
       <section className="section-dark py-24 px-6 text-center relative overflow-hidden">
         <Decor variant="white" />
-        <Link href="/#contact" className="inline-flex items-center gap-2 bg-white text-black text-sm font-medium px-8 py-4 rounded-full hover:bg-gray-200 transition-all scroll-reveal">
+        <Link href="/#contact" className="inline-flex items-center gap-2 btn-primary text-sm font-medium px-8 py-4 scroll-reveal">
           Получить консультацию
         </Link>
       </section>
