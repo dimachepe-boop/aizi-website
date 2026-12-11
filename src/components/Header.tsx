@@ -37,11 +37,7 @@ export default function Header() {
   return (
     <>
       <header 
-        className={`fixed top-0 w-full z-50 transition-all duration-500 ${
-          isScrolled 
-            ? 'bg-white border-b border-gray-200 shadow-sm' 
-            : 'bg-transparent'
-        }`}
+        className="fixed top-0 w-full z-50 bg-white border-b border-gray-200 shadow-sm transition-all duration-500"
       >
         <div className="container mx-auto px-6">
           <div className="flex items-center justify-between h-20">
@@ -53,7 +49,7 @@ export default function Header() {
                 height={36}
                 className="rounded-lg"
               />
-              <span className={`text-lg font-bold tracking-tight transition-colors ${isScrolled ? 'text-black' : 'text-white'}`}>
+              <span className="text-lg font-bold tracking-tight text-black">
                 AIzi
               </span>
             </Link>
@@ -65,8 +61,8 @@ export default function Header() {
                   href={item.href}
                   className={`text-sm font-medium transition-colors ${
                     isActive(item.href)
-                      ? isScrolled ? 'text-black' : 'text-white'
-                      : isScrolled ? 'text-gray-500 hover:text-black' : 'text-gray-400 hover:text-white'
+                      ? 'text-black'
+                      : 'text-gray-500 hover:text-black'
                   }`}
                 >
                   {item.label}
