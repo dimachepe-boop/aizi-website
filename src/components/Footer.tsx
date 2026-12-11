@@ -3,7 +3,7 @@ import Image from 'next/image'
 
 export default function Footer() {
   return (
-    <footer className="bg-white border-t border-gray-200">
+    <footer className="bg-white border-t border-gray-200 pb-4">
       <div className="container mx-auto px-6">
         <div className="flex flex-col md:flex-row items-center justify-between gap-8">
           {/* Логотип */}
@@ -38,7 +38,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 py-8 bg-black text-center text-sm text-gray-500">
+        <div className="mt-12 pt-8 pb-8 bg-black text-center text-sm text-gray-500">
           © 2024 AIzi. Все права защищены.
         </div>
       </div>
