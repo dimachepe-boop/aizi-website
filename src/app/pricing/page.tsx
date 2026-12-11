@@ -2,6 +2,8 @@
 
 import { useEffect } from 'react'
 import Link from 'next/link'
+import { useState } from 'react'
+import ContactModal from '@/components/ContactModal'
 import Decor from '@/components/Decor'
 
 const PLANS = [
@@ -11,6 +13,7 @@ const PLANS = [
 ]
 
 export default function PricingPage() {
+  const [isContactOpen, setIsContactOpen] = useState(false)
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -62,9 +65,9 @@ export default function PricingPage() {
                     </li>
                   ))}
                 </ul>
-                <Link href="/#contact" className="block w-full btn-primary text-sm font-medium py-3 text-center">
+                <button onClick={() => setIsContactOpen(true)} className="block w-full btn-primary text-sm font-medium py-3 text-center">
                   Связаться
-                </Link>
+                </button>
               </div>
             ))}
           </div>
@@ -78,6 +81,8 @@ export default function PricingPage() {
           Получить консультацию
         </Link>
       </section>
+    </div>
+      <ContactModal isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
     </div>
   )
 }
