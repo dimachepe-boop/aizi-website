@@ -50,7 +50,7 @@ export default function AutomationPage() {
     { icon: '📧', title: 'Подключить ИИ к почте', desc: 'API Gmail/Outlook', time: '1 день', num: '01' },
     { icon: '📋', title: 'Создать шаблоны', desc: 'Типовые документы', time: '2 дня', num: '02' },
     { icon: '🎯', title: 'Настроить правила', desc: 'Приоритизация писем', time: '1 день', num: '03' },
-    { icon: '🚀', title: 'Запустить пилот', desc: 'Тест на 2 недели', time: '2 недели', num: '04' }
+    { icon: '🚀', title: 'Запустить пилот', desc: 'Тест на 2 недели', time: '2 недели', num: '04' },
   ]
 
   const tools = [
