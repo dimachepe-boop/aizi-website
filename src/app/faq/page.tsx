@@ -48,7 +48,7 @@ export default function FAQPage() {
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white pt-20">
-      <section className="py-32 px-6">
+      <section className="section-dark py-32 px-6">
         <div className="container mx-auto max-w-4xl text-center">
           <p className="text-sm text-gray-500 mb-6 tracking-widest uppercase animate-fade-in">FAQ</p>
           <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-6 animate-fade-up delay-1">Вопросы</h1>
@@ -56,7 +56,7 @@ export default function FAQPage() {
         </div>
       </section>
 
-      <section className="py-32 px-6 border-t border-[#1a1a1a]">
+      <section className="section-dark py-32 px-6 border-t border-[#1a1a1a]">
         <div className="container mx-auto max-w-3xl">
           <div className="space-y-4">
             {FAQ_ITEMS.map((item, idx) => {
@@ -79,8 +79,8 @@ export default function FAQPage() {
         </div>
       </section>
 
-      <section className="py-24 px-6 border-t border-[#1a1a1a] text-center">
-        <Link href="/#contact" className="inline-flex items-center gap-2 bg-white text-black text-sm font-medium px-8 py-4 rounded-full hover:bg-gray-200 transition-all scroll-reveal">
+      <section className="section-dark py-24 px-6 border-t border-[#1a1a1a] text-center">
+        <Link href="/#contact" className="inline-flex items-center gap-2 bg-white text-white text-sm font-medium px-8 py-4 rounded-full hover:bg-gray-200 transition-all scroll-reveal">
           Задать вопрос
         </Link>
       </section>
