@@ -38,7 +38,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-gray-200 text-center text-sm text-gray-500">
+        <div className="mt-12 pt-8 border-t border-gray-200 text-center text-sm text-black">
           © 2024 AIzi. Все права защищены.
         </div>
       </div>
