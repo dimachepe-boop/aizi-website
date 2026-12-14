@@ -326,7 +326,7 @@ export default function AgentPage({ params }: { params: { slug: string } }) {
             <span className="text-gray-500 text-sm">{agent.company}</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-bold tracking-tighter text-white mb-6">
-            {agent.name}
+            {agent.name}<br /><span style={{color: "#FF6B4A"}}>{agent.category.toUpperCase()}</span>
           </h1>
           <p className="text-xl text-gray-400 max-w-3xl">{agent.tagline}</p>
         </div>
