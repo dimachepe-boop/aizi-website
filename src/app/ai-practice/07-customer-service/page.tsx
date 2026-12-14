@@ -125,28 +125,28 @@ export default function TopicPage() {
                 <div className="flex items-center gap-4">
                   <span className="text-gray-400 w-32">Очередь</span>
                   <div className="flex-1 h-2 bg-white/5 rounded-full overflow-hidden">
-                    <div className="h-full bg-red-500/80 rounded-full" style={width: '100%'}></div>
+                    <div className="h-full bg-red-500/80 rounded-full" style={{width: '100%'}}></div>
                   </div>
                   <span className="text-red-400 font-mono w-16 text-right">2 часа</span>
                 </div>
                 <div className="flex items-center gap-4">
                   <span className="text-gray-400 w-32">Ответ</span>
                   <div className="flex-1 h-2 bg-white/5 rounded-full overflow-hidden">
-                    <div className="h-full bg-red-500/60 rounded-full" style={width: '60%'}></div>
+                    <div className="h-full bg-red-500/60 rounded-full" style={{width: '60%'}}></div>
                   </div>
                   <span className="text-red-400 font-mono w-16 text-right">1 час</span>
                 </div>
                 <div className="flex items-center gap-4">
                   <span className="text-gray-400 w-32">Эскалация</span>
                   <div className="flex-1 h-2 bg-white/5 rounded-full overflow-hidden">
-                    <div className="h-full bg-red-500/40 rounded-full" style={width: '40%'}></div>
+                    <div className="h-full bg-red-500/40 rounded-full" style={{width: '40%'}}></div>
                   </div>
                   <span className="text-red-400 font-mono w-16 text-right">30 мин</span>
                 </div>
                 <div className="flex items-center gap-4">
                   <span className="text-gray-400 w-32">Решение</span>
                   <div className="flex-1 h-2 bg-white/5 rounded-full overflow-hidden">
-                    <div className="h-full bg-red-500/40 rounded-full" style={width: '40%'}></div>
+                    <div className="h-full bg-red-500/40 rounded-full" style={{width: '40%'}}></div>
                   </div>
                   <span className="text-red-400 font-mono w-16 text-right">30 мин</span>
                 </div>
@@ -229,7 +229,7 @@ export default function TopicPage() {
             <div className="grid md:grid-cols-4 gap-8">
                 <div 
                   className="relative scroll-reveal group cursor-pointer"
-                  style={{ animationDelay: 01 * 0.15 + 's' }}
+                  style={{ animationDelay: 1 * 0.15 + 's' }}
                   onMouseEnter={() => setActiveStep(0)}
                 >
                   <div className="absolute top-8 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full transition-all bg-white/20"></div>
@@ -246,7 +246,7 @@ export default function TopicPage() {
                 </div>
                 <div 
                   className="relative scroll-reveal group cursor-pointer"
-                  style={{ animationDelay: 02 * 0.15 + 's' }}
+                  style={{ animationDelay: 2 * 0.15 + 's' }}
                   onMouseEnter={() => setActiveStep(1)}
                 >
                   <div className="absolute top-8 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full transition-all bg-white/20"></div>
@@ -263,7 +263,7 @@ export default function TopicPage() {
                 </div>
                 <div 
                   className="relative scroll-reveal group cursor-pointer"
-                  style={{ animationDelay: 03 * 0.15 + 's' }}
+                  style={{ animationDelay: 3 * 0.15 + 's' }}
                   onMouseEnter={() => setActiveStep(2)}
                 >
                   <div className="absolute top-8 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full transition-all bg-white/20"></div>
@@ -280,7 +280,7 @@ export default function TopicPage() {
                 </div>
                 <div 
                   className="relative scroll-reveal group cursor-pointer"
-                  style={{ animationDelay: 04 * 0.15 + 's' }}
+                  style={{ animationDelay: 4 * 0.15 + 's' }}
                   onMouseEnter={() => setActiveStep(3)}
                 >
                   <div className="absolute top-8 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full transition-all bg-white/20"></div>
