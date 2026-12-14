@@ -38,6 +38,7 @@ export default function TopicPage() {
       clearInterval(timer)
       observer.disconnect()
     }
+  }
   }, [])
 
   return (
