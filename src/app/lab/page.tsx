@@ -73,9 +73,9 @@ export default function LabPage() {
                 </div>
                 <h3 className="text-xl font-bold text-black mb-2">{course.title}</h3>
                 <p className="text-gray-500 text-sm mb-6">{course.description}</p>
-                <button className="w-full btn-primary text-sm font-medium py-3">
+                <a href="#zapis" className="block w-full btn-primary text-sm font-medium py-3 text-center">
                   Узнать больше
-                </button>
+                </a>
               </div>
             ))}
           </div>
@@ -101,7 +101,7 @@ export default function LabPage() {
       </section>
 
       {/* CTA — тёмная секция */}
-      <section className="section-dark py-32 px-6 relative overflow-hidden">
+      <section id="zapis" className="section-dark py-32 px-6 relative overflow-hidden">
         <Decor variant="gray" />
         <div className="container mx-auto max-w-md">
           <div className="text-center mb-8 scroll-reveal">
