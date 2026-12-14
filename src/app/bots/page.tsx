@@ -6,6 +6,8 @@ import Link from 'next/link'
 const BOTS = [
   {
     slug: 'sales',
+    titleWhite: 'Чат-боты для',
+    titleOrange: 'ПРОДАЖ',
     name: 'Чат-боты для продаж',
     description: 'Автоматизация продаж в мессенджерах: квалификация лидов, ответы на вопросы, запись на встречи',
     platforms: ['Telegram', 'WhatsApp', 'VK', 'Сайт'],
@@ -14,6 +16,8 @@ const BOTS = [
   },
   {
     slug: 'support',
+    titleWhite: 'Боты',
+    titleOrange: 'ПОДДЕРЖКИ',
     name: 'Боты поддержки',
     description: 'Круглосуточная поддержка клиентов: ответы на типовые вопросы, эскалация сложных случаев',
     platforms: ['Сайт', 'Telegram', 'Email', 'Телефон'],
@@ -22,6 +26,8 @@ const BOTS = [
   },
   {
     slug: 'voice',
+    titleWhite: 'Голосовые',
+    titleOrange: 'БОТЫ',
     name: 'Голосовые боты',
     description: 'Исходящие и входящие звонки: обзвон базы, напоминания, опросы, запись на услуги',
     platforms: ['Телефон', 'Мессенджеры'],
@@ -30,6 +36,8 @@ const BOTS = [
   },
   {
     slug: 'hr',
+    titleWhite: 'Боты для',
+    titleOrange: 'HR',
     name: 'Боты для HR',
     description: 'Автоматизация рекрутинга: первичный скрининг, собеседования, ответы кандидатам',
     platforms: ['Telegram', 'WhatsApp', 'Email'],
@@ -38,6 +46,8 @@ const BOTS = [
   },
   {
     slug: 'documents',
+    titleWhite: 'Боты для',
+    titleOrange: 'ДОКУМЕНТОВ',
     name: 'Боты для документов',
     description: 'Обработка заявок, договоров, счетов: извлечение данных, проверка, маршрутизация',
     platforms: ['Email', 'Сайт', 'API'],
@@ -46,6 +56,8 @@ const BOTS = [
   },
   {
     slug: 'analytics',
+    titleWhite: 'Боты',
+    titleOrange: 'АНАЛИТИКИ',
     name: 'Боты аналитики',
     description: 'Автоматическая генерация отчётов, дашбордов, уведомлений об аномалиях',
     platforms: ['Email', 'Telegram', 'Slack'],
@@ -87,7 +99,7 @@ export default function BotsPage() {
               ИИ <span style={{color: "#FF6B4A"}}>БОТЫ</span>
             </h1>
             <p className="text-lg text-gray-400 max-w-2xl mx-auto animate-fade-up delay-2">
-              Чат-боты и голосовые помощники для автоматизации коммуникаций с клиентами и сотрудниками
+              Чат-боты и голосовые помощники для автоматизации коммуникаций с <span style={{color: "#FF6B4A"}}>клиентами и сотрудниками</span>
             </p>
           </div>
         </div>
@@ -101,16 +113,16 @@ export default function BotsPage() {
               <Link
                 key={idx}
                 href={`/bots/${bot.slug}`}
-                className="card-light group p-8 scroll-reveal bg-white hover:shadow-xl transition-all block"
+                className="card-light group p-8 scroll-reveal bg-white hover:shadow-xl hover:border-ORANGE-500/40 transition-all block border border-transparent"
                 style={{ animationDelay: `${idx * 0.1}s` }}
               >
                 {/* Иконка и заголовок */}
                 <div className="flex items-start gap-4 mb-4">
-                  <div className="w-14 h-14 bg-ORANGE-500/10 rounded-2xl flex items-center justify-center text-3xl">
+                  <div className="w-14 h-14 bg-ORANGE-500 rounded-2xl flex items-center justify-center text-3xl">
                     {bot.icon}
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold text-black mb-1">{bot.name}</h3>
+                    <h3 className="text-xl font-bold text-black mb-1">{bot.titleWhite}<br /><span style={{color: "#FF6B4A"}}>{bot.titleOrange}</span></h3>
                   </div>
                 </div>
 
@@ -148,7 +160,7 @@ export default function BotsPage() {
                 </div>
 
                 {/* CTA */}
-                <span className="block w-full py-3 border border-gray-200 text-black font-medium rounded-full group-hover:border-ORANGE-500 group-hover:text-ORANGE-500 transition-all text-center">
+                <span className="block w-full py-3 bg-ORANGE-500 text-white font-medium rounded-full group-hover:bg-ORANGE-600 transition-all text-center">
                   Подробнее
                 </span>
               </Link>
