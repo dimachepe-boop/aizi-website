@@ -4,6 +4,8 @@ import RevealInit from '@/components/RevealInit'
 
 interface BotDetail {
   name: string
+  titleWhite: string
+  titleOrange: string
   category: string
   tagline: string
   about: string[]
@@ -18,6 +20,8 @@ interface BotDetail {
 
 const BOTS: Record<string, BotDetail> = {
   sales: {
+    titleWhite: 'Чат-боты для',
+    titleOrange: 'ПРОДАЖ',
     name: 'Чат-боты для продаж',
     category: 'Продажи',
     tagline: 'Бот, который принимает заявки, квалифицирует лидов и доводит клиента до покупки — без участия менеджера',
@@ -70,6 +74,8 @@ const BOTS: Record<string, BotDetail> = {
     ],
   },
   support: {
+    titleWhite: 'Боты',
+    titleOrange: 'ПОДДЕРЖКИ',
     name: 'Боты поддержки',
     category: 'Клиентский сервис',
     tagline: 'Круглосуточная первая линия: отвечает на типовые вопросы, решает простые задачи, эскалирует сложные',
@@ -122,6 +128,8 @@ const BOTS: Record<string, BotDetail> = {
     ],
   },
   voice: {
+    titleWhite: 'Голосовые',
+    titleOrange: 'БОТЫ',
     name: 'Голосовые боты',
     category: 'Телефония',
     tagline: 'ИИ звонит и принимает звонки: обзвон базы, напоминания, опросы, запись клиентов — тысячи звонков в день',
@@ -173,6 +181,8 @@ const BOTS: Record<string, BotDetail> = {
     ],
   },
   hr: {
+    titleWhite: 'Боты для',
+    titleOrange: 'HR',
     name: 'Боты для HR',
     category: 'HR и рекрутинг',
     tagline: 'Автоматизация найма и адаптации: скрининг кандидатов, интервью, ответы сотрудникам — без рутины у HR-отдела',
@@ -224,6 +234,8 @@ const BOTS: Record<string, BotDetail> = {
     ],
   },
   documents: {
+    titleWhite: 'Боты для',
+    titleOrange: 'ДОКУМЕНТОВ',
     name: 'Боты для документов',
     category: 'Документооборот',
     tagline: 'Бот читает заявки, договоры и счета: извлекает данные, проверяет, заполняет системы и маршрутизирует дальше',
@@ -275,6 +287,8 @@ const BOTS: Record<string, BotDetail> = {
     ],
   },
   analytics: {
+    titleWhite: 'Боты',
+    titleOrange: 'АНАЛИТИКИ',
     name: 'Боты аналитики',
     category: 'Аналитика',
     tagline: 'Отчёты сами приходят вам в мессенджер: ежедневные сводки, контроль аномалий, ответы на вопросы о данных голосом или текстом',
@@ -350,9 +364,8 @@ export default function BotPage({ params }: { params: { slug: string } }) {
             </svg>
             <span className="uppercase tracking-widest text-sm">Все боты</span>
           </Link>
-          <span className="inline-block px-3 py-1 bg-ORANGE-500/10 text-ORANGE-500 text-xs font-bold rounded-full uppercase tracking-wider mb-6">{bot.category}</span>
           <h1 className="text-4xl md:text-6xl font-bold tracking-tighter text-white mb-6">
-            {bot.name}
+            {bot.titleWhite}<br /><span style={{color: "#FF6B4A"}}>{bot.titleOrange}</span>
           </h1>
           <p className="text-xl text-gray-400 max-w-3xl">{bot.tagline}</p>
         </div>
