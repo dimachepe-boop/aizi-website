@@ -93,7 +93,7 @@ export default function AgentsPage() {
               ИИ <span style={{color: "#FF6B4A"}}>АГЕНТЫ</span>
             </h1>
             <p className="text-lg text-gray-400 max-w-2xl mx-auto animate-fade-up delay-2">
-              Автономные ИИ-системы, которые выполняют задачи: от заполнения форм до сложных бизнес-процессов
+              Автономные ИИ-системы, которые выполняют задачи: от заполнения форм до <span style={{color: "#FF6B4A"}}>сложных бизнес-процессов</span>
             </p>
           </div>
         </div>
@@ -107,18 +107,15 @@ export default function AgentsPage() {
               <Link
                 key={idx}
                 href={`/agents/${agent.slug}`}
-                className="card-light group p-8 scroll-reveal bg-white hover:shadow-xl transition-all block"
+                className="card-light group p-8 scroll-reveal bg-white hover:shadow-xl hover:border-ORANGE-500/40 transition-all block border border-transparent"
                 style={{ animationDelay: `${idx * 0.1}s` }}
               >
                 {/* Заголовок */}
                 <div className="flex items-start justify-between mb-4">
                   <div>
-                    <h3 className="text-2xl font-bold text-black mb-1">{agent.name}</h3>
+                    <h3 className="text-2xl font-bold text-black mb-1">{agent.name}<br /><span style={{color: "#FF6B4A"}}>{agent.category.toUpperCase()}</span></h3>
                     <p className="text-gray-500 text-sm">{agent.company}</p>
                   </div>
-                  <span className="px-3 py-1 bg-ORANGE-500/10 text-ORANGE-500 text-xs font-bold rounded-full">
-                    {agent.category}
-                  </span>
                 </div>
 
                 {/* Описание */}
@@ -142,7 +139,7 @@ export default function AgentsPage() {
                     <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
                     {agent.status}
                   </span>
-                  <span className="text-ORANGE-500 font-medium text-sm group-hover:underline">
+                  <span className="inline-flex items-center gap-2 bg-ORANGE-500 text-white text-sm font-medium px-5 py-2.5 rounded-full group-hover:bg-ORANGE-600 transition-all">
                     Подробнее →
                   </span>
                 </div>
