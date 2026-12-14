@@ -5,6 +5,7 @@ import Link from 'next/link'
 
 const BOTS = [
   {
+    slug: 'sales',
     name: 'Чат-боты для продаж',
     description: 'Автоматизация продаж в мессенджерах: квалификация лидов, ответы на вопросы, запись на встречи',
     platforms: ['Telegram', 'WhatsApp', 'VK', 'Сайт'],
@@ -12,6 +13,7 @@ const BOTS = [
     icon: '💬'
   },
   {
+    slug: 'support',
     name: 'Боты поддержки',
     description: 'Круглосуточная поддержка клиентов: ответы на типовые вопросы, эскалация сложных случаев',
     platforms: ['Сайт', 'Telegram', 'Email', 'Телефон'],
@@ -19,6 +21,7 @@ const BOTS = [
     icon: '🎧'
   },
   {
+    slug: 'voice',
     name: 'Голосовые боты',
     description: 'Исходящие и входящие звонки: обзвон базы, напоминания, опросы, запись на услуги',
     platforms: ['Телефон', 'Мессенджеры'],
@@ -26,6 +29,7 @@ const BOTS = [
     icon: '📞'
   },
   {
+    slug: 'hr',
     name: 'Боты для HR',
     description: 'Автоматизация рекрутинга: первичный скрининг, собеседования, ответы кандидатам',
     platforms: ['Telegram', 'WhatsApp', 'Email'],
@@ -33,6 +37,7 @@ const BOTS = [
     icon: '👥'
   },
   {
+    slug: 'documents',
     name: 'Боты для документов',
     description: 'Обработка заявок, договоров, счетов: извлечение данных, проверка, маршрутизация',
     platforms: ['Email', 'Сайт', 'API'],
@@ -40,6 +45,7 @@ const BOTS = [
     icon: '📄'
   },
   {
+    slug: 'analytics',
     name: 'Боты аналитики',
     description: 'Автоматическая генерация отчётов, дашбордов, уведомлений об аномалиях',
     platforms: ['Email', 'Telegram', 'Slack'],
@@ -92,9 +98,10 @@ export default function BotsPage() {
         <div className="container mx-auto max-w-7xl">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {BOTS.map((bot, idx) => (
-              <div
+              <Link
                 key={idx}
-                className="card-light group p-8 scroll-reveal bg-white hover:shadow-xl transition-all"
+                href={`/bots/${bot.slug}`}
+                className="card-light group p-8 scroll-reveal bg-white hover:shadow-xl transition-all block"
                 style={{ animationDelay: `${idx * 0.1}s` }}
               >
                 {/* Иконка и заголовок */}
@@ -141,10 +148,10 @@ export default function BotsPage() {
                 </div>
 
                 {/* CTA */}
-                <button className="w-full py-3 border border-gray-200 text-black font-medium rounded-full hover:border-ORANGE-500 hover:text-ORANGE-500 transition-all">
+                <span className="block w-full py-3 border border-gray-200 text-black font-medium rounded-full group-hover:border-ORANGE-500 group-hover:text-ORANGE-500 transition-all text-center">
                   Подробнее
-                </button>
-              </div>
+                </span>
+              </Link>
             ))}
           </div>
         </div>
