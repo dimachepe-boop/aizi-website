@@ -91,7 +91,7 @@ export default function AutomationPage() {
               </div>
               <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-4">
                 Автоматизация<br />
-                <span className="text-ORANGE-500">рутины</span>
+                <span className="text-ORANGE-500">РУТИНЫ</span>
               </h1>
               <p className="text-xl text-gray-400 max-w-xl">
                 Освобождаем 15 часов в неделю с помощью ИИ-агентов
