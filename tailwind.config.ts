@@ -9,6 +9,10 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        ORANGE: {
+          500: '#FF6B4A',
+          600: '#e55a3a',
+        },
         azi: {
           blue: '#3B82F6',
           purple: '#8B5CF6',
