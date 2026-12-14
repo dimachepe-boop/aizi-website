@@ -1,130 +1,58 @@
 'use client'
 
 import Link from 'next/link'
-import Image from 'next/image'
-import { useState, useEffect } from 'react'
-import { usePathname } from 'next/navigation'
-import ContactModal from './ContactModal'
-
-const NAV_ITEMS = [
-  { href: '/', label: 'ГЛАВНАЯ' },
-  { href: '/hub', label: 'HUB' },
-  { href: '/lab', label: 'LAB' },
-  { href: '/pricing', label: 'ЦЕНЫ' },
-  { href: '/blog', label: 'БЛОГ' },
-  { href: '/faq', label: 'FAQ' },
-  { href: '/ai-practice', label: 'ПРАКТИКА' },
-]
+import { useState } from 'react'
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [isContactOpen, setIsContactOpen] = useState(false)
-  const [isScrolled, setIsScrolled] = useState(false)
-  const pathname = usePathname()
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50)
-    }
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
-  const isActive = (href: string) => {
-    if (href === '/') return pathname === '/'
-    return pathname.startsWith(href)
-  }
 
   return (
-    <>
-      <header 
-        className="fixed top-0 w-full z-50 bg-white border-b border-gray-200 shadow-sm transition-all duration-500"
-      >
-        <div className="container mx-auto px-6">
-          <div className="flex items-center justify-between h-20">
-            <Link href="/" className="flex items-center gap-3">
-              <Image 
-                src="/logo.png" 
-                alt="AIzi" 
-                width={36} 
-                height={36}
-                className="rounded-lg"
-              />
-              <span className="text-lg font-bold tracking-tight text-black">
-                AIzi
-              </span>
+    <header className="fixed top-0 w-full z-50 bg-slate-900/80 backdrop-blur-md border-b border-slate-800">
+      <nav className="container mx-auto px-4 py-4">
+        <div className="flex items-center justify-between">
+          <Link href="/" className="text-2xl font-bold gradient-text">
+            Azi
+          </Link>
+
+          <div className="hidden md:flex items-center gap-8">
+            <Link 
+              href="/hub" 
+              className="text-slate-300 hover:text-white transition-colors"
+            >
+              Azi Hub
             </Link>
-
-            <nav className="hidden lg:flex items-center gap-8">
-              {NAV_ITEMS.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`text-sm font-medium transition-colors ${
-                    isActive(item.href)
-                      ? 'text-black'
-                      : 'text-gray-500 hover:text-black'
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
-
-            <div className="flex items-center gap-4">
-              <button 
-                onClick={() => setIsContactOpen(true)}
-                className="hidden sm:inline-flex items-center bg-[#FF6B4A] text-white text-sm font-medium px-6 py-2.5 rounded-full hover:bg-[#e55a3a] transition-all"
-              >
-                Связаться
-              </button>
-
-              <button 
-                className={`lg:hidden p-2 transition-colors ${isScrolled ? 'text-gray-600' : 'text-gray-400'}`}
-                onClick={() => setIsMenuOpen(!isMenuOpen)}
-              >
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-              </button>
-            </div>
+            <Link 
+              href="/lab" 
+              className="text-slate-300 hover:text-white transition-colors"
+            >
+              Azi Lab
+            </Link>
+            <Link 
+              href="/#contact" 
+              className="bg-blue-600 hover:bg-blue-500 px-4 py-2 rounded-lg transition-colors"
+            >
+              Связаться
+            </Link>
           </div>
+
+          <button 
+            className="md:hidden text-slate-300"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+          >
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
         </div>
 
         {isMenuOpen && (
-          <div className={`lg:hidden border-t ${isScrolled ? 'bg-white border-gray-200' : 'bg-[#0a0a0a] border-[#1a1a1a]'}`}>
-            <nav className="container mx-auto px-6 py-6 flex flex-col gap-4">
-              {NAV_ITEMS.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setIsMenuOpen(false)}
-                  className={`text-base font-medium py-2 ${
-                    isActive(item.href) 
-                      ? isScrolled ? 'text-black' : 'text-white'
-                      : isScrolled ? 'text-gray-500' : 'text-gray-400'
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              ))}
-              <button 
-                onClick={() => {
-                  setIsContactOpen(true)
-                  setIsMenuOpen(false)
-                }}
-                className={`mt-4 px-6 py-3 rounded-full text-sm font-medium text-left ${
-                  isScrolled ? 'bg-black text-white' : 'bg-white text-black'
-                }`}
-              >
-                Связаться
-              </button>
-            </nav>
+          <div className="md:hidden mt-4 pb-4 flex flex-col gap-4">
+            <Link href="/hub" className="text-slate-300 hover:text-white">Azi Hub</Link>
+            <Link href="/lab" className="text-slate-300 hover:text-white">Azi Lab</Link>
+            <Link href="/#contact" className="text-blue-400">Связаться</Link>
           </div>
         )}
-      </header>
-
-      <ContactModal isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
-    </>
+      </nav>
+    </header>
   )
 }
