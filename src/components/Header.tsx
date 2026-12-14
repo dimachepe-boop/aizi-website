@@ -63,7 +63,9 @@ export default function Header() {
                   href={item.href}
                   className={`text-sm font-medium transition-colors ${
                     isActive(item.href)
-                      ? 'text-black'
+                      ? item.href === '/agents' || item.href === '/bots'
+                        ? 'text-ORANGE-500'
+                        : 'text-black'
                       : 'text-gray-500 hover:text-black'
                   }`}
                 >
