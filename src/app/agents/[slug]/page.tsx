@@ -1,8 +1,6 @@
-'use client'
-
-import { useEffect } from 'react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import RevealInit from '@/components/RevealInit'
 
 interface AgentDetail {
   name: string
@@ -306,21 +304,6 @@ export function generateStaticParams() {
 export default function AgentPage({ params }: { params: { slug: string } }) {
   const agent = AGENTS[params.slug]
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('revealed')
-          }
-        })
-      },
-      { threshold: 0.1 }
-    )
-    document.querySelectorAll('.scroll-reveal').forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
-  }, [])
-
   if (!agent) {
     notFound()
     return null
@@ -328,6 +311,7 @@ export default function AgentPage({ params }: { params: { slug: string } }) {
 
   return (
     <div className="min-h-screen">
+      <RevealInit />
       {/* Hero */}
       <section className="section-dark py-24 px-6">
         <div className="container mx-auto max-w-5xl">
