@@ -84,7 +84,7 @@ export default function AgentsPage() {
               Каталог решений
             </p>
             <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-6 animate-fade-up delay-1">
-              ИИ <span className="text-ORANGE-500">АГЕНТЫ</span>
+              ИИ <span style={{color: "#FF6B4A"}}>АГЕНТЫ</span>
             </h1>
             <p className="text-lg text-gray-400 max-w-2xl mx-auto animate-fade-up delay-2">
               Автономные ИИ-системы, которые выполняют задачи: от заполнения форм до сложных бизнес-процессов
