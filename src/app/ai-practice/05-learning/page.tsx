@@ -60,11 +60,11 @@ export default function TopicPage() {
             <div className="text-9xl font-bold text-white/5 leading-none select-none">05</div>
             <div className="pb-4">
               <div className="w-16 h-16 bg-orange-500 rounded-2xl flex items-center justify-center text-4xl mb-6 rotate-3 hover:rotate-0 transition-transform">
-                🎓
+                
               </div>
               <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-4">
-                Обучение<br />
-                <span style={{color: "#FF6B4A"}}>И РАЗВИТИЕ</span>
+                Обучение и<br />
+                <span style={{color: "#FF6B4A"}}>РАЗВИТИЕ</span>
               </h1>
               <p className="text-xl text-gray-400 max-w-xl">
                 Тренировка без риска
