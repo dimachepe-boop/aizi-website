@@ -5,6 +5,7 @@ import Link from 'next/link'
 
 const AGENTS = [
   {
+    slug: 'deystvuy',
     name: 'Действуй!',
     company: 'Яндекс',
     description: 'Агент сам заполняет формы на сайтах, звонит по телефону и выстраивает цепочки действий',
@@ -13,6 +14,7 @@ const AGENTS = [
     status: 'Доступен'
   },
   {
+    slug: 'gigaagent',
     name: 'ГигаАгент',
     company: 'Сбер',
     description: 'Корпоративный агент для автоматизации бизнес-процессов и работы с документами',
@@ -21,14 +23,16 @@ const AGENTS = [
     status: 'Доступен'
   },
   {
+    slug: 'albato',
     name: 'Альбато',
     company: 'Альбато',
     description: 'Платформа для создания ИИ-агентов без кода. Интеграции с 500+ сервисами',
-    features: ['No-code конструктор', '500+ интеграций', 'Автоматизация流程', 'Аналитика'],
+    features: ['No-code конструктор', '500+ интеграций', 'Автоматизация процессов', 'Аналитика'],
     category: 'Конструктор',
     status: 'Доступен'
   },
   {
+    slug: 'aimylogic',
     name: 'Aimylogic',
     company: 'Just AI',
     description: 'Платформа для создания голосовых агентов и чат-ботов с ИИ',
@@ -37,6 +41,7 @@ const AGENTS = [
     status: 'Доступен'
   },
   {
+    slug: 'twin',
     name: 'TWIN',
     company: 'TWIN',
     description: 'ИИ-агент для автоматизации коммуникаций с клиентами в мессенджерах',
@@ -45,6 +50,7 @@ const AGENTS = [
     status: 'Доступен'
   },
   {
+    slug: 'gigachat-business',
     name: 'GigaChat Business',
     company: 'Сбер',
     description: 'Корпоративное решение на базе GigaChat для автоматизации задач',
@@ -98,9 +104,10 @@ export default function AgentsPage() {
         <div className="container mx-auto max-w-7xl">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {AGENTS.map((agent, idx) => (
-              <div
+              <Link
                 key={idx}
-                className="card-light group p-8 scroll-reveal bg-white hover:shadow-xl transition-all"
+                href={`/agents/${agent.slug}`}
+                className="card-light group p-8 scroll-reveal bg-white hover:shadow-xl transition-all block"
                 style={{ animationDelay: `${idx * 0.1}s` }}
               >
                 {/* Заголовок */}
@@ -135,11 +142,11 @@ export default function AgentsPage() {
                     <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
                     {agent.status}
                   </span>
-                  <button className="text-ORANGE-500 font-medium text-sm hover:underline">
+                  <span className="text-ORANGE-500 font-medium text-sm group-hover:underline">
                     Подробнее →
-                  </button>
+                  </span>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
