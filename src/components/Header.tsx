@@ -1,58 +1,127 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
+import Image from 'next/image'
+import { useState, useEffect } from 'react'
+import { usePathname } from 'next/navigation'
+import ContactModal from './ContactModal'
+
+const NAV_ITEMS = [
+  { href: '/', label: 'ГЛАВНАЯ' },
+  { href: '/hub', label: 'HUB' },
+  { href: '/lab', label: 'LAB' },
+  { href: '/pricing', label: 'ЦЕНЫ' },
+  { href: '/blog', label: 'БЛОГ' },
+  { href: '/faq', label: 'FAQ' },
+  { href: '/ai-practice', label: 'ПРАКТИКА' },
+  { href: '/agents', label: 'ИИ АГЕНТЫ' },
+  { href: '/bots', label: 'ИИ БОТЫ' },
+  { href: '/#contact', label: 'КОНТАКТЫ' },
+]
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [isContactOpen, setIsContactOpen] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false)
+  const pathname = usePathname()
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50)
+    }
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  const isActive = (href: string) => {
+    if (href === '/') return pathname === '/'
+    return pathname.startsWith(href)
+  }
 
   return (
-    <header className="fixed top-0 w-full z-50 bg-slate-900/80 backdrop-blur-md border-b border-slate-800">
-      <nav className="container mx-auto px-4 py-4">
-        <div className="flex items-center justify-between">
-          <Link href="/" className="text-2xl font-bold gradient-text">
-            Azi
-          </Link>
+    <>
+      <header className="fixed top-0 w-full z-50 bg-white border-b border-gray-200 shadow-sm transition-all duration-500">
+        <div className="container mx-auto px-6">
+          <div className="flex items-center justify-between h-20">
+            <Link href="/" className="flex items-center gap-3">
+              <Image 
+                src="/logo.png" 
+                alt="AIzi" 
+                width={36} 
+                height={36}
+                className="rounded-lg"
+              />
+              <span className="text-lg font-bold tracking-tight text-black">
+                AIzi
+              </span>
+            </Link>
 
-          <div className="hidden md:flex items-center gap-8">
-            <Link 
-              href="/hub" 
-              className="text-slate-300 hover:text-white transition-colors"
-            >
-              Azi Hub
-            </Link>
-            <Link 
-              href="/lab" 
-              className="text-slate-300 hover:text-white transition-colors"
-            >
-              Azi Lab
-            </Link>
-            <Link 
-              href="/#contact" 
-              className="bg-blue-600 hover:bg-blue-500 px-4 py-2 rounded-lg transition-colors"
-            >
-              Связаться
-            </Link>
+            <nav className="hidden lg:flex items-center gap-6">
+              {NAV_ITEMS.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`text-sm font-medium transition-colors ${
+                    isActive(item.href)
+                      ? 'text-black'
+                      : 'text-gray-500 hover:text-black'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+
+            <div className="flex items-center gap-4">
+              <button 
+                onClick={() => setIsContactOpen(true)}
+                className="hidden sm:inline-flex items-center bg-ORANGE-500 text-white text-sm font-medium px-6 py-2.5 rounded-full hover:bg-ORANGE-600 transition-all"
+              >
+                Связаться
+              </button>
+
+              <button 
+                className="lg:hidden p-2 text-gray-600"
+                onClick={() => setIsMenuOpen(!isMenuOpen)}
+              >
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              </button>
+            </div>
           </div>
-
-          <button 
-            className="md:hidden text-slate-300"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-          >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </button>
         </div>
 
         {isMenuOpen && (
-          <div className="md:hidden mt-4 pb-4 flex flex-col gap-4">
-            <Link href="/hub" className="text-slate-300 hover:text-white">Azi Hub</Link>
-            <Link href="/lab" className="text-slate-300 hover:text-white">Azi Lab</Link>
-            <Link href="/#contact" className="text-blue-400">Связаться</Link>
+          <div className="lg:hidden bg-white border-t border-gray-200">
+            <nav className="container mx-auto px-6 py-6 flex flex-col gap-4">
+              {NAV_ITEMS.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setIsMenuOpen(false)}
+                  className={`text-base font-medium py-2 ${
+                    isActive(item.href) ? 'text-black' : 'text-gray-500'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <button 
+                onClick={() => {
+                  setIsContactOpen(true)
+                  setIsMenuOpen(false)
+                }}
+                className="mt-4 bg-ORANGE-500 text-white px-6 py-3 rounded-full text-sm font-medium text-left"
+              >
+                Связаться
+              </button>
+            </nav>
           </div>
         )}
-      </nav>
-    </header>
+      </header>
+
+      <ContactModal isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
+    </>
   )
 }
