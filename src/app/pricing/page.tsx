@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import ContactModal from '@/components/ContactModal'
 import HeroTitle from '@/components/HeroTitle'
+import HeroBlobs from '@/components/HeroBlobs'
 
 const PLANS = [
   { id: 'starter', name: 'Старт', description: 'До 20 сотрудников', features: ['1 модуль', 'До 5 пользователей', 'Базовая настройка', 'Excel интеграция', 'Email поддержка'] },
@@ -35,8 +36,9 @@ export default function PricingPage() {
   return (
     <div className="min-h-screen">
       {/* Hero — тёмный */}
-      <section className="section-dark py-32 px-6">
-        <div className="container mx-auto max-w-6xl text-center">
+      <section className="section-dark py-32 px-6 relative overflow-hidden">
+        <HeroBlobs />
+        <div className="container mx-auto max-w-6xl text-center relative z-10">
           <p className="text-sm text-gray-500 mb-6 tracking-widest uppercase animate-fade-up">Тарифы</p>
           <HeroTitle segments={[{ text: 'Цены' }]} className="text-5xl md:text-7xl font-bold tracking-tighter mb-6" />
           <p className="text-lg text-gray-400 max-w-2xl mx-auto animate-fade-up delay-2">
