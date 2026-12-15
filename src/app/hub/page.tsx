@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import EmailForm from '@/components/EmailForm'
+import HeroBlobs from '@/components/HeroBlobs'
 import Decor from '@/components/Decor'
 
 const MODULES = [
@@ -16,6 +17,17 @@ const MODULES = [
 
 export default function HubPage() {
   const [activeDemo, setActiveDemo] = useState<typeof MODULES[0] | null>(null)
+
+  const onTilt = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = e.currentTarget
+    const r = el.getBoundingClientRect()
+    const rx = ((e.clientY - r.top) / r.height - 0.5) * -6
+    const ry = ((e.clientX - r.left) / r.width - 0.5) * 6
+    el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`
+  }
+  const offTilt = (e: React.MouseEvent<HTMLDivElement>) => {
+    e.currentTarget.style.transform = ''
+  }
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -41,12 +53,15 @@ export default function HubPage() {
       {/* Hero — тёмный с декором */}
       <section className="section-dark py-32 px-6 relative overflow-hidden">
         <Decor variant="white" />
+        <HeroBlobs />
         <div className="container mx-auto max-w-6xl relative z-10 text-center">
           <p className="text-sm text-gray-500 mb-6 tracking-widest uppercase animate-fade-up">
             B2B-платформа
           </p>
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-6 animate-fade-up delay-1">
-            AIzi Hub
+          <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-6" aria-label="AIzi Hub">
+            {'AIzi Hub'.split('').map((ch, i) => (
+              <span key={i} className="hero-letter text-white" style={{ animationDelay: `${0.1 + i * 0.06}s` }}>{ch === ' ' ? '\u00A0' : ch}</span>
+            ))}
           </h1>
           <p className="text-lg text-gray-400 max-w-2xl mx-auto animate-fade-up delay-2">
             Операционная система бизнеса: затраты, прибыль, аренда, команда и задачи — в одном окне с ИИ-аналитикой. Локальное развертывание, ваши данные не покидают компанию.
@@ -172,8 +187,10 @@ export default function HubPage() {
             {MODULES.map((mod, idx) => (
               <div
                 key={mod.id}
-                className="card-dark group p-8 scroll-reveal text-center"
-                style={{ animationDelay: `${idx * 0.1}s` }}
+                className="card-dark group p-8 scroll-reveal text-center transition-transform duration-200 will-change-transform"
+                style={{ animationDelay: `${idx * 0.1}s`, transformStyle: 'preserve-3d' }}
+                onMouseMove={onTilt}
+                onMouseLeave={offTilt}
               >
                 <div className="flex items-center justify-center gap-2 mb-6">
                   <span className="text-xs px-3 py-1 bg-white/10 text-gray-400 rounded-full">
