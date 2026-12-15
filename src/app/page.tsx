@@ -8,6 +8,17 @@ import CountUp from '@/components/CountUp'
 import HeroBlobs from '@/components/HeroBlobs'
 
 export default function Home() {
+  const onTilt = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = e.currentTarget
+    const r = el.getBoundingClientRect()
+    const rx = ((e.clientY - r.top) / r.height - 0.5) * -5
+    const ry = ((e.clientX - r.left) / r.width - 0.5) * 5
+    el.style.transform = `perspective(1100px) rotateX(${rx}deg) rotateY(${ry}deg)`
+  }
+  const offTilt = (e: React.MouseEvent<HTMLDivElement>) => {
+    e.currentTarget.style.transform = ''
+  }
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -78,7 +89,7 @@ export default function Home() {
       </section>
 
       {/* Статистика — светлая */}
-      <section className="section-light py-32 px-6">
+      <section className="section-light py-20 px-6">
         <div className="container mx-auto max-w-6xl">
           <div className="grid grid-cols-3 gap-8">
             <div className="text-center scroll-reveal">
@@ -98,9 +109,9 @@ export default function Home() {
       </section>
 
       {/* Продукты — светлая */}
-      <section className="section-light py-32 px-6 bg-[#fafafa]">
+      <section className="section-light py-20 px-6 bg-[#fafafa]">
         <div className="container mx-auto max-w-6xl">
-          <div className="text-center mb-20 scroll-reveal">
+          <div className="text-center mb-12 scroll-reveal">
             <h2 className="text-4xl md:text-6xl font-bold tracking-tight mb-4 text-black">Продукты</h2>
             <p className="text-gray-500 text-lg">Два направления платформы</p>
           </div>
@@ -135,8 +146,102 @@ export default function Home() {
         </div>
       </section>
 
+
+      {/* Внутри AIzi Hub — живое превью */}
+      <section className="section-dark py-20 px-6 relative overflow-hidden">
+        <HeroBlobs intensity={0.6} />
+        <div className="container mx-auto max-w-6xl relative z-10">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="scroll-reveal order-2 lg:order-1">
+              <div
+                className="rounded-2xl overflow-hidden border border-white/10 shadow-2xl transition-transform duration-200 will-change-transform"
+                onMouseMove={onTilt}
+                onMouseLeave={offTilt}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/hub-preview.jpg" alt="Интерфейс AIzi Hub — Cost Control" className="w-full h-auto block" />
+              </div>
+            </div>
+            <div className="scroll-reveal order-1 lg:order-2">
+              <p className="text-sm text-gray-500 mb-4 tracking-widest uppercase">Внутри платформы</p>
+              <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6 text-white">Не презентация.<br />Рабочий интерфейс</h2>
+              <p className="text-gray-400 mb-8 leading-relaxed">Скриншот реального демо модуля Cost Control. Каждый экран — не макет, а действующий инструмент.</p>
+              <ul className="space-y-4 mb-10">
+                {[
+                  'Контроль затрат в реальном времени — не раз в квартал',
+                  'Алерты при перерасходе и выходе за бюджет',
+                  'Ваши данные остаются у вас — локальное развертывание',
+                ].map((item, i) => (
+                  <li key={i} className="flex gap-3 text-gray-300 text-sm leading-relaxed">
+                    <span className="w-5 h-5 rounded-full bg-ORANGE-500 text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">+</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <div className="flex flex-wrap gap-4">
+                <Link href="/demos/cost.html" target="_blank" className="btn-primary inline-flex items-center gap-2 text-sm font-medium px-7 py-3.5">
+                  Открыть демо
+                </Link>
+                <Link href="/hub" className="inline-flex items-center gap-2 text-sm font-medium px-7 py-3.5 rounded-full border border-white/20 text-white hover:border-ORANGE-500 hover:text-ORANGE-500 transition-all">
+                  Все модули Hub
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Результаты в цифрах */}
+      <section className="section-light py-20 px-6">
+        <div className="container mx-auto max-w-6xl">
+          <div className="text-center mb-12 scroll-reveal">
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-black">Результаты в цифрах</h2>
+            <p className="text-gray-500">Что меняется после внедрения модулей Hub</p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              { niche: 'Ритейл · 4 точки', module: 'Rent Control', result: '−180 000 ₽/год', desc: 'Обнаружены переплаты по индексации аренды и пустующие метры' },
+              { niche: 'Производство', module: 'Cost Control', result: '−30%', desc: 'Сокращение необоснованных операционных расходов за первый квартал' },
+              { niche: 'Служба найма', module: 'HR Hunter', result: '−40%', desc: 'Времени рекрутера на первичный скрининг кандидатов' },
+            ].map((c, idx) => (
+              <div key={idx} className="card-light p-8 scroll-reveal" style={{ animationDelay: `${idx * 0.08}s` }}>
+                <div className="text-xs text-gray-400 uppercase tracking-widest mb-3">{c.niche}</div>
+                <div className="text-xs font-bold text-ORANGE-500 mb-4">{c.module}</div>
+                <div className="text-4xl font-bold text-black mb-3">{c.result}</div>
+                <p className="text-gray-600 text-sm leading-relaxed">{c.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="section-light py-20 px-6 bg-[#fafafa]">
+        <div className="container mx-auto max-w-3xl">
+          <div className="text-center mb-12 scroll-reveal">
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-black">Частые вопросы</h2>
+          </div>
+          <div className="space-y-3">
+            {[
+              { q: 'Сколько стоит пилот?', a: 'Пилотный запуск одного модуля на месяц — бесплатно. Вместе доводим его под ваши процессы, вы получаете рабочую систему и персональные условия, мы — кейс с реальными цифрами.' },
+              { q: 'Нужно ли менять нашу 1С или Excel?', a: 'Нет. Hub подключается к вашему текущему учёту: данные забираем из Excel и 1С, результат показываем в единой панели. Менять привычные системы не придётся.' },
+              { q: 'Как быстро вы запускаетесь?', a: 'Аудит — 3–5 дней, пилот — 2–4 недели, полное внедрение — 2–6 недель в зависимости от числа модулей и интеграций.' },
+              { q: 'Куда попадают наши данные?', a: 'Данные разворачиваются локально, в контуре вашей компании. Они не покидают вашу инфраструктуру — это принципиальное отличие Hub от облачных сервисов.' },
+            ].map((f, idx) => (
+              <details key={idx} className="card-light bg-white scroll-reveal group" style={{ animationDelay: `${idx * 0.06}s` }}>
+                <summary className="flex items-center justify-between gap-4 p-6 cursor-pointer list-none font-bold text-black">
+                  {f.q}
+                  <span className="text-ORANGE-500 text-xl leading-none transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p className="px-6 pb-6 text-gray-600 text-sm leading-relaxed">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ROI и Блог — светлая */}
-      <section className="section-light py-32 px-6">
+      <section className="section-light py-20 px-6">
         <div className="container mx-auto max-w-4xl">
           <div className="grid md:grid-cols-2 gap-6">
             <Link href="/calculator" className="card-light group flex items-center justify-between p-8 scroll-reveal bg-white">
@@ -162,7 +267,7 @@ export default function Home() {
       </section>
 
       {/* CTA — тёмный */}
-      <section id="contact" className="section-dark py-32 px-6 relative overflow-hidden">
+      <section id="contact" className="section-dark py-24 px-6 relative overflow-hidden">
         <Decor variant="gray" position="bottom-left" />
         <div className="container mx-auto max-w-md relative z-10">
           <div className="text-center mb-12 scroll-reveal">
