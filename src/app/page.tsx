@@ -101,8 +101,8 @@ export default function Home() {
               <div className="text-sm text-gray-500">Поддержка</div>
             </div>
             <div className="text-center scroll-reveal delay-2">
-              <CountUp end={100} suffix="%" duration={2} className="text-5xl md:text-6xl font-bold text-black mb-3" />
-              <div className="text-sm text-gray-500">Локально</div>
+              <CountUp end={1} duration={1.2} className="text-5xl md:text-6xl font-bold text-black mb-3" />
+              <div className="text-sm text-gray-500">день до первого доступа</div>
             </div>
           </div>
         </div>
@@ -170,7 +170,7 @@ export default function Home() {
                 {[
                   'Контроль затрат в реальном времени — не раз в квартал',
                   'Алерты при перерасходе и выходе за бюджет',
-                  'Ваши данные остаются у вас — локальное развертывание',
+                  'Облачный сервис: доступ по подписке из любого браузера',
                 ].map((item, i) => (
                   <li key={i} className="flex gap-3 text-gray-300 text-sm leading-relaxed">
                     <span className="w-5 h-5 rounded-full bg-ORANGE-500 text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">+</span>
@@ -226,7 +226,7 @@ export default function Home() {
               { q: 'Сколько стоит пилот?', a: 'Пилотный запуск одного модуля на месяц — бесплатно. Вместе доводим его под ваши процессы, вы получаете рабочую систему и персональные условия, мы — кейс с реальными цифрами.' },
               { q: 'Нужно ли менять нашу 1С или Excel?', a: 'Нет. Hub подключается к вашему текущему учёту: данные забираем из Excel и 1С, результат показываем в единой панели. Менять привычные системы не придётся.' },
               { q: 'Как быстро вы запускаетесь?', a: 'Аудит — 3–5 дней, пилот — 2–4 недели, полное внедрение — 2–6 недель в зависимости от числа модулей и интеграций.' },
-              { q: 'Куда попадают наши данные?', a: 'Данные разворачиваются локально, в контуре вашей компании. Они не покидают вашу инфраструктуру — это принципиальное отличие Hub от облачных сервисов.' },
+              { q: 'Как устроен доступ?', a: 'Hub — облачный сервис по подписке. Вы регистрируетесь, получаете личный кабинет и работаете из браузера с любого устройства. Доступы и подписку управляем мы — вам не нужен ни свой сервер, ни IT-специалист.' },
             ].map((f, idx) => (
               <details key={idx} className="card-light bg-white scroll-reveal group" style={{ animationDelay: `${idx * 0.06}s` }}>
                 <summary className="flex items-center justify-between gap-4 p-6 cursor-pointer list-none font-bold text-black">
