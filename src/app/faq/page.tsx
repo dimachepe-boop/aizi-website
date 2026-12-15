@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import HeroTitle from '@/components/HeroTitle'
 
 const FAQ_ITEMS = [
   { q: 'Что такое AIzi Hub?', a: 'B2B-платформа с модулями для автоматизации: Cost Control, Profit, Rent, HR Hunter, VM, Priority.' },
@@ -51,7 +52,7 @@ export default function FAQPage() {
       <section className="section-dark py-32 px-6">
         <div className="container mx-auto max-w-4xl text-center">
           <p className="text-sm text-gray-500 mb-6 tracking-widest uppercase animate-fade-in">FAQ</p>
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-6 animate-fade-up delay-1">Вопросы</h1>
+          <HeroTitle segments={[{ text: 'Вопросы' }]} className="text-5xl md:text-7xl font-bold tracking-tighter mb-6" />
           <p className="text-lg text-gray-400 animate-fade-up delay-2">Ответы на популярные вопросы</p>
         </div>
       </section>
