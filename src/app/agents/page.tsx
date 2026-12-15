@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import HeroBlobs from '@/components/HeroBlobs'
 import Link from 'next/link'
 
 const AGENTS = [
@@ -83,14 +84,19 @@ export default function AgentsPage() {
   return (
     <div className="min-h-screen">
       {/* Hero */}
-      <section className="section-dark py-32 px-6">
-        <div className="container mx-auto max-w-6xl">
+      <section className="section-dark py-32 px-6 relative overflow-hidden">
+        <HeroBlobs />
+        <div className="container mx-auto max-w-6xl relative z-10">
           <div className="text-center">
             <p className="text-sm text-gray-500 mb-6 tracking-widest uppercase animate-fade-up">
               Каталог решений
             </p>
-            <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-6 animate-fade-up delay-1">
-              ИИ <span style={{color: "#FF6B4A"}}>АГЕНТЫ</span>
+            <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-6" aria-label="ИИ АГЕНТЫ">
+              {'ИИ АГЕНТЫ'.split(' ').map((w, i) => (
+                <span key={i} className="hero-letter" style={{ animationDelay: `${0.1 + i * 0.15}s` }}>
+                  <span style={{color: "#FF6B4A"}}>{w}</span>{'\u00A0'}
+                </span>
+              ))}
             </h1>
             <p className="text-lg text-gray-400 max-w-2xl mx-auto animate-fade-up delay-2">
               Автономные ИИ-системы, которые выполняют задачи: от заполнения форм до <span style={{color: "#FF6B4A"}}>сложных бизнес-процессов</span>
