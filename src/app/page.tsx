@@ -1,45 +1,13 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect } from 'react'
 import Link from 'next/link'
 import EmailForm from '@/components/EmailForm'
 import Decor from '@/components/Decor'
 import CountUp from '@/components/CountUp'
+import HeroBlobs from '@/components/HeroBlobs'
 
 export default function Home() {
-  const blob1 = useRef<HTMLDivElement>(null)
-  const blob2 = useRef<HTMLDivElement>(null)
-  const progress = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    let raf = 0
-    let tx = 0, ty = 0, cx = 0, cy = 0
-    const onMove = (e: MouseEvent) => {
-      tx = (e.clientX / window.innerWidth - 0.5) * 2
-      ty = (e.clientY / window.innerHeight - 0.5) * 2
-    }
-    const loop = () => {
-      cx += (tx - cx) * 0.06
-      cy += (ty - cy) * 0.06
-      if (blob1.current) blob1.current.style.transform = `translate(${cx * 30}px, ${cy * 20}px)`
-      if (blob2.current) blob2.current.style.transform = `translate(${cx * -40}px, ${cy * -25}px)`
-      raf = requestAnimationFrame(loop)
-    }
-    const onScroll = () => {
-      const h = document.documentElement
-      const p = h.scrollTop / (h.scrollHeight - h.clientHeight)
-      if (progress.current) progress.current.style.width = (p * 100).toFixed(2) + '%'
-    }
-    window.addEventListener('mousemove', onMove)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    raf = requestAnimationFrame(loop)
-    return () => {
-      window.removeEventListener('mousemove', onMove)
-      window.removeEventListener('scroll', onScroll)
-      cancelAnimationFrame(raf)
-    }
-  }, [])
-
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -61,16 +29,10 @@ export default function Home() {
 
   return (
     <div className="min-h-screen">
-      <div ref={progress} className="scroll-progress" />
       {/* Hero — тёмный */}
       <section className="section-dark min-h-screen flex items-center justify-center px-6 relative overflow-hidden">
         <Decor variant="white" />
-        <div ref={blob1} className="absolute -top-32 -left-24 pointer-events-none will-change-transform">
-          <div className="hero-blob w-[480px] h-[480px] bg-ORANGE-500/15" style={{ animation: 'blob-drift 16s ease-in-out infinite' }} />
-        </div>
-        <div ref={blob2} className="absolute bottom-0 right-0 pointer-events-none will-change-transform">
-          <div className="hero-blob w-[420px] h-[420px] bg-ORANGE-500/10" style={{ animation: 'blob-drift 20s ease-in-out infinite reverse' }} />
-        </div>
+        <HeroBlobs />
         <div className="container mx-auto max-w-6xl relative z-10">
           <div className="text-center">
             <p className="text-sm text-gray-500 mb-8 tracking-widest uppercase animate-fade-up">
