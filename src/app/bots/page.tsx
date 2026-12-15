@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react'
 import HeroBlobs from '@/components/HeroBlobs'
+import HeroTitle from '@/components/HeroTitle'
 import Link from 'next/link'
 
 const BOTS = [
@@ -97,13 +98,7 @@ export default function BotsPage() {
             <p className="text-sm text-gray-500 mb-6 tracking-widest uppercase animate-fade-up">
               Каталог решений
             </p>
-            <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-6" aria-label="ИИ БОТЫ">
-              {'ИИ БОТЫ'.split(' ').map((w, i) => (
-                <span key={i} className="hero-letter" style={{ animationDelay: `${0.1 + i * 0.15}s` }}>
-                  <span style={{color: "#FF6B4A"}}>{w}</span>{'\u00A0'}
-                </span>
-              ))}
-            </h1>
+            <HeroTitle segments={[{ text: 'ИИ' }, { text: 'БОТЫ', color: '#FF6B4A' }]} className="text-5xl md:text-7xl font-bold tracking-tighter mb-6" ariaLabel="ИИ БОТЫ" />
             <p className="text-lg text-gray-400 max-w-2xl mx-auto animate-fade-up delay-2">
               Чат-боты и голосовые помощники для автоматизации коммуникаций с <span style={{color: "#FF6B4A"}}>клиентами и сотрудниками</span>
             </p>
