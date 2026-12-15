@@ -42,8 +42,9 @@ export default function Footer() {
       </div>
 
       {/* Чёрная часть — на всю ширину */}
-      <div className="w-full bg-black py-8 text-center text-sm text-gray-500">
-        © 2024 AIzi. Все права защищены.
+      <div className="w-full bg-black py-8 px-6 text-center text-sm text-gray-500 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <span>© 2024 AIzi. Все права защищены.</span>
+        <Link href="/privacy" className="hover:text-white transition-colors underline underline-offset-4">Политика конфиденциальности</Link>
       </div>
     </footer>
   )
