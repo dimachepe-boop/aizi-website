@@ -49,8 +49,89 @@ export default function HubPage() {
             AIzi Hub
           </h1>
           <p className="text-lg text-gray-400 max-w-2xl mx-auto animate-fade-up delay-2">
-            6 модулей для автоматизации бизнеса. Локальное развертывание, Excel-интеграция.
+            Операционная система бизнеса: затраты, прибыль, аренда, команда и задачи — в одном окне с ИИ-аналитикой. Локальное развертывание, ваши данные не покидают компанию.
           </p>
+        </div>
+      </section>
+
+
+      {/* Почему Hub — боли бизнеса */}
+      <section className="section-light py-24 px-6 bg-gray-50">
+        <div className="container mx-auto max-w-6xl">
+          <div className="text-center mb-14 scroll-reveal">
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-black">Почему бизнес теряет деньги</h2>
+            <p className="text-gray-500 max-w-2xl mx-auto">Типичная картина в компании до внедрения Hub</p>
+          </div>
+          <div className="grid md:grid-cols-2 gap-6">
+            {[
+              { title: 'Затраты размазаны по таблицам', desc: 'Excel-файлы, чеки в мессенджерах, договоры в папках. Ни один человек не видит полной картины расходов компании.' },
+              { title: 'Прибыль считается раз в квартал', desc: 'К моменту, когда бухгалтерия закрывает период, узнать о проблеме уже поздно: деньги потрачены.' },
+              { title: 'Аренда растёт незаметно', desc: 'Каникулы по договору закончились, ставка проиндексировалась, лишние метры пустуют — и никто не заметил.' },
+              { title: 'Решения принимаются на ощущениях', desc: 'Нет единой панели: владелец спрашивает цифры у менеджеров, каждый приносит свою версию.' },
+            ].map((item, idx) => (
+              <div key={idx} className="card-light p-8 bg-white scroll-reveal" style={{ animationDelay: `${idx * 0.08}s` }}>
+                <h3 className="text-lg font-bold text-black mb-3">{item.title}</h3>
+                <p className="text-gray-600 text-sm leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-10 scroll-reveal">
+            <div className="card-dark p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+              <div>
+                <div className="text-2xl font-bold text-white mb-2">Hub собирает всё в одну систему</div>
+                <p className="text-gray-400 text-sm max-w-xl">Каждый модуль закрывает одну зону: затраты, прибыль, аренду, людей, задачи. Данные связываются между модулями — вы видите не отчёты, а причинно-следственные связи.</p>
+              </div>
+              <Link href="#contact" className="btn-primary text-sm font-medium px-8 py-4 whitespace-nowrap">Обсудить внедрение</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Для кого */}
+      <section className="section-light py-24 px-6">
+        <div className="container mx-auto max-w-6xl">
+          <div className="text-center mb-14 scroll-reveal">
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-black">Для какого бизнеса</h2>
+            <p className="text-gray-500 max-w-2xl mx-auto">Hub масштабируется от одной точки до сети</p>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+            {[
+              { name: 'Ритейл и сети', mod: 'Rent + VM + Profit' },
+              { name: 'Арендодатели', mod: 'Rent + Cost Control' },
+              { name: 'Общепит', mod: 'Cost + Profit' },
+              { name: 'Производство', mod: 'Cost + Priority' },
+              { name: 'Услуги и аутсорс', mod: 'HR Hunter + Profit' },
+            ].map((b, idx) => (
+              <div key={idx} className="card-light p-6 text-center scroll-reveal" style={{ animationDelay: `${idx * 0.07}s` }}>
+                <div className="text-base font-bold text-black mb-2">{b.name}</div>
+                <div className="text-xs text-gray-500">{b.mod}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Как это работает */}
+      <section className="section-dark py-24 px-6 relative overflow-hidden">
+        <Decor variant="gray" position="top-left" />
+        <div className="container mx-auto max-w-6xl relative z-10">
+          <div className="text-center mb-14 scroll-reveal">
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-white">Как это работает</h2>
+            <p className="text-gray-500 max-w-2xl mx-auto">Три уровня системы</p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              { num: '01', title: 'Данные', desc: 'Загрузка из Excel, 1С и ваших учётных систем. Подключение занимает дни, а не месяцы — не нужно менять привычный учёт.' },
+              { num: '02', title: 'Модули', desc: 'Каждый модуль обрабатывает свою зону: видит перерасходы, считает маржу по направлениям, следит за договорами аренды и дедлайнами.' },
+              { num: '03', title: 'ИИ-выводы', desc: 'Система не просто показывает цифры: она подсвечивает аномалии, объясняет отклонения и предлагает действия — владельцу остаётся принять решение.' },
+            ].map((s, idx) => (
+              <div key={idx} className="card-dark p-8 scroll-reveal" style={{ animationDelay: `${idx * 0.1}s` }}>
+                <div className="text-3xl font-bold mb-4" style={{color: '#FF6B4A'}}>{s.num}</div>
+                <h3 className="text-xl font-bold text-white mb-3">{s.title}</h3>
+                <p className="text-gray-400 text-sm leading-relaxed">{s.desc}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -84,7 +165,7 @@ export default function HubPage() {
         <div className="container mx-auto max-w-6xl relative z-10">
           <div className="text-center mb-16 scroll-reveal">
             <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-white">Модули</h2>
-            <p className="text-gray-500">Выберите для демо</p>
+            <p className="text-gray-500 max-w-2xl mx-auto">Каждое демо — работающий интерфейс в режиме просмотра. Откройте, потыкайте, представьте эти экраны с цифрами вашего бизнеса.</p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -129,10 +210,10 @@ export default function HubPage() {
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
-              { num: '1', title: 'Аудит', desc: 'Анализ процессов' },
-              { num: '2', title: 'Пилот', desc: 'Тестовый запуск' },
-              { num: '3', title: 'Внедрение', desc: 'Полный запуск' },
-              { num: '4', title: 'Поддержка', desc: '24/7 помощь' },
+              { num: '1', title: 'Аудит', desc: 'Смотрим ваш учёт и процессы, находим где теряются деньги. 3–5 дней, результат — карта потерь с оценкой в рублях.' },
+              { num: '2', title: 'Пилот', desc: 'Запускаем один модуль на реальных данных. 2–4 недели: измеряем эффект до того, как вы платите за внедрение.' },
+              { num: '3', title: 'Внедрение', desc: 'Подключаем нужные модули, обучаем команду, интегрируем с 1С и Excel. Полный запуск за 2–6 недель.' },
+              { num: '4', title: 'Поддержка', desc: 'Сопровождаем: обновления, доработки под новые задачи, помощь команде. Система живёт и развивается вместе с бизнесом.' },
             ].map((step, idx) => (
               <div key={step.num} className="text-center scroll-reveal" style={{ animationDelay: `${idx * 0.1}s` }}>
                 <div className="w-12 h-12 bg-[#FF6B4A] text-white rounded-full flex items-center justify-center mx-auto mb-4 text-lg font-bold">
@@ -142,6 +223,37 @@ export default function HubPage() {
                 <p className="text-sm text-gray-500">{step.desc}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+
+      {/* Пилот */}
+      <section className="section-light py-24 px-6 bg-gray-50">
+        <div className="container mx-auto max-w-4xl">
+          <div className="card-dark p-10 md:p-14 scroll-reveal">
+            <div className="text-xs font-bold tracking-widest uppercase mb-4" style={{color: '#FF6B4A'}}>Ранний доступ</div>
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Станьте пилотным клиентом</h2>
+            <p className="text-gray-400 mb-8 max-w-2xl leading-relaxed">
+              Ищем 3 компании для пилотного внедрения. Условия: запускаем один модуль бесплатно на месяц,
+              вместе доводим его под ваши процессы, вы получаете рабочую систему и персональные условия навсегда —
+              мы получаем кейс с реальными цифрами. Мест мало, берём по одной компании из каждой ниши.
+            </p>
+            <div className="grid grid-cols-3 gap-4 mb-10">
+              <div className="text-center">
+                <div className="text-3xl font-bold text-white">1</div>
+                <div className="text-xs text-gray-500 mt-1">модуль бесплатно</div>
+              </div>
+              <div className="text-center">
+                <div className="text-3xl font-bold text-white">30</div>
+                <div className="text-xs text-gray-500 mt-1">дней пилота</div>
+              </div>
+              <div className="text-center">
+                <div className="text-3xl font-bold text-white">3</div>
+                <div className="text-xs text-gray-500 mt-1">места осталось</div>
+              </div>
+            </div>
+            <Link href="#contact" className="btn-primary inline-flex text-sm font-medium px-8 py-4">Занять место в пилоте</Link>
           </div>
         </div>
       </section>
