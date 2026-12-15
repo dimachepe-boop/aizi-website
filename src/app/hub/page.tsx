@@ -113,7 +113,7 @@ export default function HubPage() {
 
       {/* Как это работает */}
       <section className="section-dark py-24 px-6 relative overflow-hidden">
-        <Decor variant="gray" position="top-left" />
+        <Decor variant="gray" position="bottom-left" />
         <div className="container mx-auto max-w-6xl relative z-10">
           <div className="text-center mb-14 scroll-reveal">
             <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-white">Как это работает</h2>
