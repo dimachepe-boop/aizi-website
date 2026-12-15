@@ -4,6 +4,7 @@ import { useEffect } from 'react'
 import Link from 'next/link'
 import EmailForm from '@/components/EmailForm'
 import HeroBlobs from '@/components/HeroBlobs'
+import HeroTitle from '@/components/HeroTitle'
 import Decor from '@/components/Decor'
 
 const COURSES = [
@@ -49,9 +50,7 @@ export default function LabPage() {
           <p className="text-sm text-gray-500 mb-6 tracking-widest uppercase animate-fade-up">
             Обучение
           </p>
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-6 animate-fade-up delay-1">
-            AIzi Lab
-          </h1>
+          <HeroTitle segments={[{ text: 'AIzi Lab' }]} className="text-5xl md:text-7xl font-bold tracking-tighter mb-6" />
           <p className="text-lg text-gray-400 max-w-2xl mx-auto animate-fade-up delay-2">
             Практические курсы по работе с искусственным интеллектом. Без воды — только рабочие инструменты.
           </p>
