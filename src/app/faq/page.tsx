@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import HeroTitle from '@/components/HeroTitle'
+import HeroBlobs from '@/components/HeroBlobs'
 
 const FAQ_ITEMS = [
   { q: 'Что такое AIzi Hub?', a: 'B2B-платформа с модулями для автоматизации: Cost Control, Profit, Rent, HR Hunter, VM, Priority.' },
@@ -49,8 +50,9 @@ export default function FAQPage() {
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white pt-20">
-      <section className="section-dark py-32 px-6">
-        <div className="container mx-auto max-w-4xl text-center">
+      <section className="section-dark py-32 px-6 relative overflow-hidden">
+        <HeroBlobs />
+        <div className="container mx-auto max-w-4xl text-center relative z-10">
           <p className="text-sm text-gray-500 mb-6 tracking-widest uppercase animate-fade-in">FAQ</p>
           <HeroTitle segments={[{ text: 'Вопросы' }]} className="text-5xl md:text-7xl font-bold tracking-tighter mb-6" />
           <p className="text-lg text-gray-400 animate-fade-up delay-2">Ответы на популярные вопросы</p>
