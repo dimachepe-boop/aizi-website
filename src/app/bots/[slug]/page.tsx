@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import RevealInit from '@/components/RevealInit'
+import HeroTitle from '@/components/HeroTitle'
 
 interface BotDetail {
   name: string
@@ -364,9 +365,7 @@ export default function BotPage({ params }: { params: { slug: string } }) {
             </svg>
             <span className="uppercase tracking-widest text-sm">Все боты</span>
           </Link>
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tighter text-white mb-6">
-            {bot.titleWhite}<br /><span style={{color: "#FF6B4A"}}>{bot.titleOrange}</span>
-          </h1>
+          <HeroTitle segments={[{ text: bot.titleWhite }, { text: bot.titleOrange, color: '#FF6B4A' }]} className="text-4xl md:text-6xl font-bold tracking-tighter text-white mb-6" />
           <p className="text-xl text-gray-400 max-w-3xl">{bot.tagline}</p>
         </div>
       </section>
