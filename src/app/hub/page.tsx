@@ -64,7 +64,7 @@ export default function HubPage() {
             ))}
           </h1>
           <p className="text-lg text-gray-400 max-w-2xl mx-auto animate-fade-up delay-2">
-            Операционная система бизнеса: затраты, прибыль, аренда, команда и задачи — в одном окне с ИИ-аналитикой. Локальное развертывание, ваши данные не покидают компанию.
+            Операционная система бизнеса: затраты, прибыль, аренда, команда и задачи — в одном окне с ИИ-аналитикой. Регистрация и доступ за один день, работает в браузере.
           </p>
         </div>
       </section>
@@ -167,8 +167,8 @@ export default function HubPage() {
               <div className="text-sm text-gray-500">поддержка</div>
             </div>
             <div className="text-center scroll-reveal delay-3">
-              <div className="text-4xl md:text-5xl font-bold text-black mb-2">100%</div>
-              <div className="text-sm text-gray-500">локально</div>
+              <div className="text-4xl md:text-5xl font-bold text-black mb-2">1 день</div>
+              <div className="text-sm text-gray-500">до первого доступа</div>
             </div>
           </div>
         </div>
