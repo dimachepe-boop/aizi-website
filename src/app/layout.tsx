@@ -4,6 +4,7 @@ import './globals.css'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import TelegramWidget from '@/components/TelegramWidget'
+import ScrollProgress from '@/components/ScrollProgress'
 
 const inter = Inter({ subsets: ['latin', 'cyrillic'] })
 
@@ -66,6 +67,7 @@ export default function RootLayout({
         {/* /Yandex.Metrika counter */}
       </head>
       <body className={inter.className}>
+        <ScrollProgress />
         <Header />
         <main className="min-h-screen">
           {children}
