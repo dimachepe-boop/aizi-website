@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import ContactModal from '@/components/ContactModal'
+import HeroTitle from '@/components/HeroTitle'
 
 const PLANS = [
   { id: 'starter', name: 'Старт', description: 'До 20 сотрудников', features: ['1 модуль', 'До 5 пользователей', 'Базовая настройка', 'Excel интеграция', 'Email поддержка'] },
@@ -37,7 +38,7 @@ export default function PricingPage() {
       <section className="section-dark py-32 px-6">
         <div className="container mx-auto max-w-6xl text-center">
           <p className="text-sm text-gray-500 mb-6 tracking-widest uppercase animate-fade-up">Тарифы</p>
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-6 animate-fade-up delay-1">Цены</h1>
+          <HeroTitle segments={[{ text: 'Цены' }]} className="text-5xl md:text-7xl font-bold tracking-tighter mb-6" />
           <p className="text-lg text-gray-400 max-w-2xl mx-auto animate-fade-up delay-2">
             Три варианта для разного масштаба. Стоимость рассчитываем индивидуально.
           </p>
