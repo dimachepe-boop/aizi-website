@@ -108,6 +108,13 @@ export default function EmailForm({
       >
         {isLoading ? 'Отправка...' : buttonText}
       </button>
+
+      <p className="text-xs text-gray-500 text-center">
+        Нажимая кнопку, вы соглашаетесь с{' '}
+        <a href="/privacy" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-gray-300">
+          политикой конфиденциальности
+        </a>
+      </p>
     </form>
   )
 }
