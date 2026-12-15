@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import RevealInit from '@/components/RevealInit'
+import HeroTitle from '@/components/HeroTitle'
 
 interface AgentDetail {
   name: string
@@ -325,9 +326,7 @@ export default function AgentPage({ params }: { params: { slug: string } }) {
             <span className="px-3 py-1 bg-ORANGE-500/10 text-ORANGE-500 text-xs font-bold rounded-full uppercase tracking-wider">{agent.category}</span>
             <span className="text-gray-500 text-sm">{agent.company}</span>
           </div>
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tighter text-white mb-6">
-            {agent.name}<br /><span style={{color: "#FF6B4A"}}>{agent.category.toUpperCase()}</span>
-          </h1>
+          <HeroTitle segments={[{ text: agent.name }, { text: agent.category.toUpperCase(), color: '#FF6B4A' }]} className="text-4xl md:text-6xl font-bold tracking-tighter text-white mb-6" />
           <p className="text-xl text-gray-400 max-w-3xl">{agent.tagline}</p>
         </div>
       </section>
