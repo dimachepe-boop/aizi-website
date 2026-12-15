@@ -388,4 +388,25 @@ el('aizi-menu-export-excel').onclick=()=>{const menu=el('menu');if(menu)menu.hid
   <a href="/hub" style="background:#1a2735;color:#ecf3fa;border:1px solid #304157;border-radius:100px;padding:11px 18px;text-decoration:none;font-weight:600;white-space:nowrap">← Назад в HUB</a>
   <a href="/#contact" style="background:#FF6B4A;color:#fff;border-radius:100px;padding:11px 18px;text-decoration:none;font-weight:600;white-space:nowrap">Записаться на демо</a>
 </div>
+
+<!-- Aizi Demo Mode: read-only -->
+<div id="aizi-demo-badge" style="position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:99999;background:#FF6B4A;color:#fff;font:700 12px/1 Inter,'Segoe UI',sans-serif;letter-spacing:1.2px;padding:9px 18px;border-radius:100px;box-shadow:0 4px 18px rgba(255,107,74,.4);pointer-events:none">РЕЖИМ ДЕМО — ТОЛЬКО ПРОСМОТР</div>
+<div id="aizi-demo-toast" style="position:fixed;bottom:80px;left:50%;transform:translateX(-50%);z-index:99999;background:#1a2735;color:#ecf3fa;border:1px solid #FF6B4A;font:600 13px/1.4 Inter,'Segoe UI',sans-serif;padding:12px 20px;border-radius:12px;opacity:0;transition:opacity .25s;pointer-events:none">В демо-режиме редактирование недоступно. Запишитесь на демо — покажем с вашими данными.</div>
+<script>
+(function(){
+  function toast(){var t=document.getElementById('aizi-demo-toast');t.style.opacity='1';clearTimeout(t._h);t._h=setTimeout(function(){t.style.opacity='0'},2200);}
+  document.addEventListener('submit',function(e){e.preventDefault();e.stopPropagation();toast();},true);
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('button');
+    if(!b)return;
+    if(b.type==='submit'||b.id==='saveProject'||b.id==='editBudget'||b.id==='template'||b.hasAttribute('data-save')||/добавить|сохранить|создать|удалить|загрузить|импорт/i.test(b.textContent||'')){
+      e.preventDefault();e.stopPropagation();toast();
+    }
+  },true);
+  document.addEventListener('DOMContentLoaded',function(){
+    document.querySelectorAll('input,select,textarea').forEach(function(el){el.setAttribute('disabled','disabled');});
+  });
+  if(document.readyState!=='loading'){document.querySelectorAll('input,select,textarea').forEach(function(el){el.setAttribute('disabled','disabled');});}
+})();
+</script>
 </body></html>
