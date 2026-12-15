@@ -1,11 +1,45 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import EmailForm from '@/components/EmailForm'
 import Decor from '@/components/Decor'
+import CountUp from '@/components/CountUp'
 
 export default function Home() {
+  const blob1 = useRef<HTMLDivElement>(null)
+  const blob2 = useRef<HTMLDivElement>(null)
+  const progress = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    let raf = 0
+    let tx = 0, ty = 0, cx = 0, cy = 0
+    const onMove = (e: MouseEvent) => {
+      tx = (e.clientX / window.innerWidth - 0.5) * 2
+      ty = (e.clientY / window.innerHeight - 0.5) * 2
+    }
+    const loop = () => {
+      cx += (tx - cx) * 0.06
+      cy += (ty - cy) * 0.06
+      if (blob1.current) blob1.current.style.transform = `translate(${cx * 30}px, ${cy * 20}px)`
+      if (blob2.current) blob2.current.style.transform = `translate(${cx * -40}px, ${cy * -25}px)`
+      raf = requestAnimationFrame(loop)
+    }
+    const onScroll = () => {
+      const h = document.documentElement
+      const p = h.scrollTop / (h.scrollHeight - h.clientHeight)
+      if (progress.current) progress.current.style.width = (p * 100).toFixed(2) + '%'
+    }
+    window.addEventListener('mousemove', onMove)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    raf = requestAnimationFrame(loop)
+    return () => {
+      window.removeEventListener('mousemove', onMove)
+      window.removeEventListener('scroll', onScroll)
+      cancelAnimationFrame(raf)
+    }
+  }, [])
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -27,16 +61,25 @@ export default function Home() {
 
   return (
     <div className="min-h-screen">
+      <div ref={progress} className="scroll-progress" />
       {/* Hero — тёмный */}
       <section className="section-dark min-h-screen flex items-center justify-center px-6 relative overflow-hidden">
         <Decor variant="white" />
+        <div ref={blob1} className="absolute -top-32 -left-24 pointer-events-none will-change-transform">
+          <div className="hero-blob w-[480px] h-[480px] bg-ORANGE-500/15" style={{ animation: 'blob-drift 16s ease-in-out infinite' }} />
+        </div>
+        <div ref={blob2} className="absolute bottom-0 right-0 pointer-events-none will-change-transform">
+          <div className="hero-blob w-[420px] h-[420px] bg-ORANGE-500/10" style={{ animation: 'blob-drift 20s ease-in-out infinite reverse' }} />
+        </div>
         <div className="container mx-auto max-w-6xl relative z-10">
           <div className="text-center">
             <p className="text-sm text-gray-500 mb-8 tracking-widest uppercase animate-fade-up">
               ИИ-платформа для бизнеса
             </p>
-            <h1 className="text-6xl md:text-8xl lg:text-9xl font-bold tracking-tighter leading-none mb-8 animate-fade-up delay-1">
-              <span className="text-white">AIzi</span>
+            <h1 className="text-6xl md:text-8xl lg:text-9xl font-bold tracking-tighter leading-none mb-8" aria-label="AIzi">
+              {'AIzi'.split('').map((ch, i) => (
+                <span key={i} className="hero-letter text-white" style={{ animationDelay: `${0.15 + i * 0.09}s` }}>{ch}</span>
+              ))}
             </h1>
             <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-12 leading-relaxed animate-fade-up delay-2">
               Готовые B2B-решения для автоматизации процессов.
@@ -55,12 +98,29 @@ export default function Home() {
         </div>
       </section>
 
+
+      {/* Бегущая лента */}
+      <section className="bg-black border-y border-white/10 py-5 overflow-hidden">
+        <div className="marquee-track">
+          {[0, 1].map((copy) => (
+            <div key={copy} className="flex items-center gap-8 pr-8 whitespace-nowrap" aria-hidden={copy === 1}>
+              {['Затраты', 'Прибыль', 'Аренда', 'Команда', 'Задачи', 'ИИ-аналитика', 'Автоматизация', 'Отчёты'].map((w, i) => (
+                <span key={i} className="flex items-center gap-8 text-sm tracking-widest uppercase text-gray-600">
+                  {w}
+                  <span className="w-1.5 h-1.5 rounded-full bg-ORANGE-500 inline-block"></span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Статистика — светлая */}
       <section className="section-light py-32 px-6">
         <div className="container mx-auto max-w-6xl">
           <div className="grid grid-cols-3 gap-8">
             <div className="text-center scroll-reveal">
-              <div className="text-5xl md:text-6xl font-bold text-black mb-3">35%</div>
+              <CountUp end={35} suffix="%" className="text-5xl md:text-6xl font-bold text-black mb-3" />
               <div className="text-sm text-gray-500">Рост эффективности</div>
             </div>
             <div className="text-center scroll-reveal delay-1">
@@ -68,7 +128,7 @@ export default function Home() {
               <div className="text-sm text-gray-500">Поддержка</div>
             </div>
             <div className="text-center scroll-reveal delay-2">
-              <div className="text-5xl md:text-6xl font-bold text-black mb-3">100%</div>
+              <CountUp end={100} suffix="%" duration={2} className="text-5xl md:text-6xl font-bold text-black mb-3" />
               <div className="text-sm text-gray-500">Локально</div>
             </div>
           </div>
