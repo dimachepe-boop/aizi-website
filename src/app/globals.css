@@ -130,3 +130,72 @@ body {
   font-weight: bold;
   font-size: 18px;
 }
+
+/* === Живой hero: буквы, блобы, лента, глубина === */
+@keyframes letter-in {
+  0% { opacity: 0; transform: translateY(0.6em) rotate(4deg); filter: blur(8px); }
+  100% { opacity: 1; transform: translateY(0) rotate(0); filter: blur(0); }
+}
+.hero-letter {
+  display: inline-block;
+  opacity: 0;
+  animation: letter-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  will-change: transform, opacity, filter;
+}
+
+@keyframes blob-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(40px, -30px) scale(1.08); }
+  66% { transform: translate(-30px, 25px) scale(0.95); }
+}
+.hero-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(110px);
+  pointer-events: none;
+  animation: blob-drift 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Зерно на тёмных секциях — текстура */
+.section-dark::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+/* Бегущая лента */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 26s linear infinite;
+}
+.marquee-track:hover { animation-play-state: paused; }
+
+/* Глубина карточек: подъём + оранжевое свечение */
+.card-light {
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;
+}
+.card-light:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 48px -12px rgba(255, 107, 74, 0.18), 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Полоса прогресса скролла */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: #FF6B4A;
+  z-index: 100;
+  width: 0%;
+  transition: width 0.1s linear;
+}
