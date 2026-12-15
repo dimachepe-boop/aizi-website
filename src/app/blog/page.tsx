@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react'
 import Link from 'next/link'
+import HeroTitle from '@/components/HeroTitle'
 
 const POSTS = [
   { id: '1', title: 'Как считать ROI от ИИ', excerpt: 'Оценка окупаемости ИИ-проектов', date: '15 янв', category: 'Бизнес', readTime: '8 мин' },
@@ -37,7 +38,7 @@ export default function BlogPage() {
       <section className="section-dark py-32 px-6">
         <div className="container mx-auto max-w-6xl text-center">
           <p className="text-sm text-gray-500 mb-6 tracking-widest uppercase animate-fade-in">Блог</p>
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-6 animate-fade-up delay-1">Статьи</h1>
+          <HeroTitle segments={[{ text: 'Статьи' }]} className="text-5xl md:text-7xl font-bold tracking-tighter mb-6" />
           <p className="text-lg text-gray-400 max-w-2xl mx-auto animate-fade-up delay-2">Практические материалы о внедрении ИИ</p>
         </div>
       </section>
