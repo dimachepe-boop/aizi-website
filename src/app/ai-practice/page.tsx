@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react'
 import Link from 'next/link'
+import HeroBlobs from '@/components/HeroBlobs'
 
 const TOPICS = [
   { id: '01-automation', title: 'Автоматизация рутины', subtitle: 'Освобождаем 15 часов в неделю', icon: '🎯', color: 'from-blue-500 to-cyan-500', before: '15 часов', after: '2 часа', savings: '87%' },
@@ -41,6 +42,7 @@ export default function AIPracticePage() {
       {/* Hero */}
       <section className="section-dark py-32 px-6 relative overflow-hidden">
         <div className="absolute top-20 right-20 w-96 h-96 bg-[#FF6B4A]/10 rounded-full blur-3xl"></div>
+        <HeroBlobs />
         <div className="container mx-auto max-w-6xl relative z-10">
           <div className="text-center">
             <p className="text-sm text-gray-500 mb-6 tracking-widest uppercase animate-fade-up">
