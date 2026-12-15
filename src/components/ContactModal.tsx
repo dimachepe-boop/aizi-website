@@ -199,7 +199,10 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
               </button>
 
               <p className="text-xs text-slate-400 dark:text-slate-500 text-center">
-                Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности
+                Нажимая кнопку, вы соглашаетесь с{' '}
+                <a href="/privacy" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-slate-600 dark:hover:text-slate-300">
+                  политикой конфиденциальности
+                </a>
               </p>
             </form>
           )}
