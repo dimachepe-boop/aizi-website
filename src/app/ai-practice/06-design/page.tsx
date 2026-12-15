@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState, useRef } from 'react'
+import HeroTitle from '@/components/HeroTitle'
 import Link from 'next/link'
 
 export default function TopicPage() {
@@ -59,10 +60,7 @@ export default function TopicPage() {
           <div className="flex items-end gap-8 mb-16">
             <div className="text-9xl font-bold text-white/5 leading-none select-none">06</div>
             <div className="pb-4">
-              <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-4">
-                Дизайн и<br />
-                <span style={{color: "#FF6B4A"}}>ВИЗУАЛ</span>
-              </h1>
+              <HeroTitle segments={[{ text: 'Дизайн и' }, { text: 'ВИЗУАЛ', color: '#FF6B4A' }]} className="text-5xl md:text-7xl font-bold tracking-tighter mb-4" />
               <p className="text-xl text-gray-400 max-w-xl">
                 Бренд-концепция за вечер
               </p>
