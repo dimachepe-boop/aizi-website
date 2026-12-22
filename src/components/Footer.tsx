@@ -8,7 +8,7 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row items-center justify-between gap-8">
           {/* Логотип */}
           <div className="flex items-center gap-3">
-            <Image src="/logo.png" alt="AIzi" width={32} height={32} className="rounded-lg" />
+            <Image src="/logo.png?v=2" alt="AIzi" width={32} height={32} className="rounded-lg" />
             <span className="text-xl font-bold text-black">AIzi</span>
           </div>
 
