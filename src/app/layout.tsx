@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   icons: {
     icon: '/favicon.png',
     shortcut: '/favicon.ico',
-    apple: '/logo.png',
+    apple: '/apple-touch-icon.png',
   },
   openGraph: {
     title: 'AIzi — ИИ инфраструктура',
