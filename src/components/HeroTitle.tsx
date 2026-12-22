@@ -40,7 +40,7 @@ export default function HeroTitle({
               </span>
             )
           })}
-          {si < segments.length - 1 && !oneLine ? <br /> : null}
+          {si < segments.length - 1 && (oneLine ? '\u00A0' : <br />)}
         </span>
       ))}
     </h1>
