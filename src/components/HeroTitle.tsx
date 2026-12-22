@@ -6,28 +6,26 @@ type Segment = {
 function AiDot() {
   return (
     <span
-      className="absolute left-1/2 -translate-x-1/2 pointer-events-none"
-      style={{ top: '-0.05em' }}
+      className="absolute pointer-events-none"
+      style={{ left: 'calc(50% + 0.03em)', transform: 'translateX(-50%)', bottom: '0.62em' }}
       aria-hidden="true"
     >
       <svg
-        width="0.34em"
-        height="0.34em"
+        width="0.3em"
+        height="0.3em"
         viewBox="0 0 24 24"
         style={{ display: 'block' }}
       >
         <circle cx="12" cy="12" r="11" fill="#161616" stroke="#ffffff" strokeWidth="1.6" />
-        <text
-          x="12"
-          y="15.6"
-          textAnchor="middle"
-          fontSize="9.5"
-          fontWeight="800"
-          fill="#ffffff"
-          fontFamily="Arial, Helvetica, sans-serif"
-        >
-          AI
-        </text>
+        <path
+          d="M6.5 16.5 L10 8.5 L13.5 16.5 M8 13.5 L11.8 13.5"
+          stroke="#ffffff"
+          strokeWidth="2.2"
+          fill="none"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <rect x="16" y="8.5" width="2.4" height="8" fill="#ffffff" />
       </svg>
     </span>
   )
