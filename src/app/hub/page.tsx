@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import EmailForm from '@/components/EmailForm'
 import HeroBlobs from '@/components/HeroBlobs'
+import HeroTitle from '@/components/HeroTitle'
 import Decor from '@/components/Decor'
 
 const MODULES = [
@@ -58,11 +59,7 @@ export default function HubPage() {
           <p className="text-sm text-gray-500 mb-6 tracking-widest uppercase animate-fade-up">
             B2B-платформа
           </p>
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-6" aria-label="AIzi Hub">
-            {'AIzi Hub'.split('').map((ch, i) => (
-              <span key={i} className="hero-letter text-white" style={{ animationDelay: `${0.1 + i * 0.06}s` }}>{ch === ' ' ? '\u00A0' : ch}</span>
-            ))}
-          </h1>
+          <HeroTitle segments={[{ text: 'AIzi' }, { text: 'HUB', color: '#FF6B4A' }]} className="text-5xl md:text-7xl font-bold tracking-tighter mb-6" ariaLabel="AIzi Hub" />
           <p className="text-lg text-gray-400 max-w-2xl mx-auto animate-fade-up delay-2">
             Операционная система бизнеса: затраты, прибыль, аренда, команда и задачи — в одном окне с ИИ-аналитикой. Регистрация и доступ за один день, работает в браузере.
           </p>
