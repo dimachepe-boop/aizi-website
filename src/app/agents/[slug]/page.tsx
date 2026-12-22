@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import RevealInit from '@/components/RevealInit'
 import HeroTitle from '@/components/HeroTitle'
+import { ROLES, RolePage } from '../roles'
 
 interface AgentDetail {
   name: string
@@ -298,11 +299,23 @@ const AGENTS: Record<string, AgentDetail> = {
   },
 }
 
+const ALL_AGENTS: Record<string, unknown> = { ...AGENTS, ...ROLES }
+
 export function generateStaticParams() {
-  return Object.keys(AGENTS).map((slug) => ({ slug }))
+  return Object.keys(ALL_AGENTS).map((slug) => ({ slug }))
 }
 
 export default function AgentPage({ params }: { params: { slug: string } }) {
+  const role = ROLES[params.slug]
+  if (role) {
+    return (
+      <div>
+        <RevealInit />
+        <RolePage role={role} />
+      </div>
+    )
+  }
+
   const agent = AGENTS[params.slug]
 
   if (!agent) {
