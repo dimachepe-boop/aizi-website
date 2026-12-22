@@ -6,6 +6,7 @@ import EmailForm from '@/components/EmailForm'
 import Decor from '@/components/Decor'
 import CountUp from '@/components/CountUp'
 import HeroBlobs from '@/components/HeroBlobs'
+import HeroTitle from '@/components/HeroTitle'
 
 export default function Home() {
   const onTilt = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -49,11 +50,7 @@ export default function Home() {
             <p className="text-sm text-gray-500 mb-8 tracking-widest uppercase animate-fade-up">
               ИИ-платформа для бизнеса
             </p>
-            <h1 className="text-6xl md:text-8xl lg:text-9xl font-bold tracking-tighter leading-none mb-8" aria-label="AIzi">
-              {'AIzi'.split('').map((ch, i) => (
-                <span key={i} className="hero-letter text-white" style={{ animationDelay: `${0.15 + i * 0.09}s` }}>{ch}</span>
-              ))}
-            </h1>
+            <HeroTitle segments={[{ text: 'AIzi' }]} className="text-6xl md:text-8xl lg:text-9xl font-bold tracking-tighter leading-none mb-8" ariaLabel="AIzi" start={0.15} step={0.09} aiDot />
             <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-12 leading-relaxed animate-fade-up delay-2">
               Готовые B2B-решения для автоматизации процессов.
               <br />
