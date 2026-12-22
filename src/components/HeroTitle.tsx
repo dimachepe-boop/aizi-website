@@ -9,12 +9,14 @@ export default function HeroTitle({
   start = 0.1,
   step = 0.05,
   ariaLabel,
+  oneLine = false,
 }: {
   segments: Segment[]
   className?: string
   start?: number
   step?: number
   ariaLabel?: string
+  oneLine?: boolean
 }) {
   let idx = 0
   return (
@@ -38,7 +40,7 @@ export default function HeroTitle({
               </span>
             )
           })}
-          {si < segments.length - 1 ? <br /> : null}
+          {si < segments.length - 1 && !oneLine ? <br /> : null}
         </span>
       ))}
     </h1>
