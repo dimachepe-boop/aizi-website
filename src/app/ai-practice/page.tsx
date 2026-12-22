@@ -3,6 +3,7 @@
 import { useEffect } from 'react'
 import Link from 'next/link'
 import HeroBlobs from '@/components/HeroBlobs'
+import HeroTitle from '@/components/HeroTitle'
 
 const TOPICS = [
   { id: '01-automation', title: 'Автоматизация рутины', subtitle: 'Освобождаем 15 часов в неделю', icon: '🎯', color: 'from-blue-500 to-cyan-500', before: '15 часов', after: '2 часа', savings: '87%' },
@@ -48,9 +49,7 @@ export default function AIPracticePage() {
             <p className="text-sm text-gray-500 mb-6 tracking-widest uppercase animate-fade-up">
               Практические материалы
             </p>
-            <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-6 animate-fade-up delay-1">
-              ИИ на <span className="text-[#FF6B4A]">практике</span>
-            </h1>
+            <HeroTitle segments={[{ text: 'ИИ на' }, { text: 'практике', color: '#FF6B4A' }]} className="text-5xl md:text-7xl font-bold tracking-tighter mb-6" ariaLabel="ИИ на практике" />
             <p className="text-lg text-gray-400 max-w-2xl mx-auto animate-fade-up delay-2">
               10 тем, где искусственный интеллект уже экономит время и деньги. 
               Реальные задачи, решения, результаты.
