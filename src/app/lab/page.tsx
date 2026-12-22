@@ -50,7 +50,7 @@ export default function LabPage() {
           <p className="text-sm text-gray-500 mb-6 tracking-widest uppercase animate-fade-up">
             Обучение
           </p>
-          <HeroTitle segments={[{ text: 'AIzi' }, { text: 'LAB', color: '#FF6B4A' }]} className="text-5xl md:text-7xl font-bold tracking-tighter mb-6" ariaLabel="AIzi Lab" />
+          <HeroTitle segments={[{ text: 'AIzi' }, { text: 'LAB', color: '#FF6B4A' }]} className="text-5xl md:text-7xl font-bold tracking-tighter mb-6" ariaLabel="AIzi Lab" oneLine />
           <p className="text-lg text-gray-400 max-w-2xl mx-auto animate-fade-up delay-2">
             Практические курсы по работе с искусственным интеллектом. Без воды — только рабочие инструменты.
           </p>
