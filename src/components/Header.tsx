@@ -14,9 +14,6 @@ const NAV_ITEMS = [
   { href: '/pricing', label: 'ЦЕНЫ' },
   { href: '/blog', label: 'БЛОГ' },
   { href: '/faq', label: 'FAQ' },
-  { href: '/ai-practice', label: 'ПРАКТИКА' },
-  { href: '/agents', label: 'ИИ АГЕНТЫ' },
-  { href: '/bots', label: 'ИИ БОТЫ' },
   { href: '/#contact', label: 'КОНТАКТЫ' },
 ]
 
@@ -30,8 +27,13 @@ export default function Header() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50)
     }
+    const openContact = () => setIsContactOpen(true)
+    window.addEventListener('open-contact', openContact)
     window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('open-contact', openContact)
+    }
   }, [])
 
   const isActive = (href: string) => {
