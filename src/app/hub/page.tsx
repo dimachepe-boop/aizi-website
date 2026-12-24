@@ -67,6 +67,50 @@ export default function HubPage() {
       </section>
 
 
+      {/* Модули — тёмная секция */}
+      <section className="section-dark py-32 px-6 relative overflow-hidden">
+        <Decor variant="gray" position="top-right" />
+        <div className="container mx-auto max-w-6xl relative z-10">
+          <div className="text-center mb-16 scroll-reveal">
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-white">Модули</h2>
+            <p className="text-gray-500 max-w-2xl mx-auto">Каждое демо — работающий интерфейс в режиме просмотра. Откройте, потыкайте, представьте эти экраны с цифрами вашего бизнеса.</p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {MODULES.map((mod, idx) => (
+              <div
+                key={mod.id}
+                className="card-dark group p-8 scroll-reveal text-center transition-transform duration-200 will-change-transform"
+                style={{ animationDelay: `${idx * 0.1}s`, transformStyle: 'preserve-3d' }}
+                onMouseMove={onTilt}
+                onMouseLeave={offTilt}
+              >
+                <div className="flex items-center justify-center gap-2 mb-6">
+                  <span className="text-xs px-3 py-1 bg-white/10 text-gray-400 rounded-full">
+                    {mod.version}
+                  </span>
+                </div>
+
+                <h3 className="text-xl font-bold text-white mb-2">{mod.name}</h3>
+                <p className="text-gray-500 text-sm mb-4">{mod.description}</p>
+
+                <div className="flex items-center justify-center gap-2 mb-6">
+                  <span className="text-2xl font-bold text-white">{mod.stat}</span>
+                  <span className="text-xs text-gray-500">{mod.statLabel}</span>
+                </div>
+
+                <button
+                  onClick={() => setActiveDemo(mod)}
+                  className="w-full btn-primary text-sm font-medium py-3"
+                >
+                  Открыть демо
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Почему Hub — боли бизнеса */}
       <section className="section-light py-24 px-6 bg-gray-50">
         <div className="container mx-auto max-w-6xl">
@@ -167,50 +211,6 @@ export default function HubPage() {
               <div className="text-4xl md:text-5xl font-bold text-black mb-2">1 день</div>
               <div className="text-sm text-gray-500">до первого доступа</div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Модули — тёмная секция */}
-      <section className="section-dark py-32 px-6 relative overflow-hidden">
-        <Decor variant="gray" position="top-right" />
-        <div className="container mx-auto max-w-6xl relative z-10">
-          <div className="text-center mb-16 scroll-reveal">
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-white">Модули</h2>
-            <p className="text-gray-500 max-w-2xl mx-auto">Каждое демо — работающий интерфейс в режиме просмотра. Откройте, потыкайте, представьте эти экраны с цифрами вашего бизнеса.</p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {MODULES.map((mod, idx) => (
-              <div
-                key={mod.id}
-                className="card-dark group p-8 scroll-reveal text-center transition-transform duration-200 will-change-transform"
-                style={{ animationDelay: `${idx * 0.1}s`, transformStyle: 'preserve-3d' }}
-                onMouseMove={onTilt}
-                onMouseLeave={offTilt}
-              >
-                <div className="flex items-center justify-center gap-2 mb-6">
-                  <span className="text-xs px-3 py-1 bg-white/10 text-gray-400 rounded-full">
-                    {mod.version}
-                  </span>
-                </div>
-
-                <h3 className="text-xl font-bold text-white mb-2">{mod.name}</h3>
-                <p className="text-gray-500 text-sm mb-4">{mod.description}</p>
-
-                <div className="flex items-center justify-center gap-2 mb-6">
-                  <span className="text-2xl font-bold text-white">{mod.stat}</span>
-                  <span className="text-xs text-gray-500">{mod.statLabel}</span>
-                </div>
-
-                <button
-                  onClick={() => setActiveDemo(mod)}
-                  className="w-full btn-primary text-sm font-medium py-3"
-                >
-                  Открыть демо
-                </button>
-              </div>
-            ))}
           </div>
         </div>
       </section>
