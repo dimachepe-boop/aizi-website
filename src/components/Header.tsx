@@ -10,6 +10,7 @@ const NAV_ITEMS = [
   { href: '/', label: 'ГЛАВНАЯ' },
   { href: '/hub', label: 'HUB' },
   { href: '/lab', label: 'LAB' },
+  { href: '/consulting', label: 'КОНСАЛТИНГ' },
   { href: '/pricing', label: 'ЦЕНЫ' },
   { href: '/blog', label: 'БЛОГ' },
   { href: '/faq', label: 'FAQ' },
