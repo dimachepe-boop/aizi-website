@@ -63,7 +63,7 @@ export default function Home() {
               </p>
               <p className="flex gap-3 text-lg text-gray-300">
                 <span className="text-ORANGE-500 font-bold shrink-0">→</span>
-                <span>Доступ за 1 день, пилот — <span className="text-white">30 дней бесплатно</span>. Без внедрения на полгода</span>
+                <span>Доступ за 1 день. <span className="text-white">Бесплатный демо-период</span> — условия определим в диалоге</span>
               </p>
             </div>
             <p className="text-sm text-gray-500 max-w-2xl mx-auto mb-10 animate-fade-up delay-2">
@@ -81,7 +81,7 @@ export default function Home() {
               </Link>
             </div>
             <p className="text-base text-gray-500 max-w-2xl mx-auto mb-8 animate-fade-up delay-3">
-              Найдём, где бизнес теряет деньги. Покажем, что можно улучшить. Поможем внедрить решение.
+              Хватит управлять на ощущениях. ИИ — не будущее, которое где-то там: это инструмент, которым вы начинаете пользоваться уже сегодня.
             </p>
             <div className="flex flex-wrap justify-center gap-4 animate-fade-up delay-4">
               <AuditButton />
@@ -245,7 +245,7 @@ export default function Home() {
           </div>
           <div className="space-y-3">
             {[
-              { q: 'Сколько стоит пилот?', a: 'Пилотный запуск одного модуля на месяц — бесплатно. Вместе доводим его под ваши процессы, вы получаете рабочую систему и персональные условия, мы — кейс с реальными цифрами.' },
+              { q: 'Сколько стоит пилот?', a: 'Запуск одного модуля на бесплатном демо-периоде. Вместе доводим его под ваши процессы, вы получаете рабочую систему и персональные условия, мы — кейс с реальными цифрами. Длительность и объём определим в диалоге.' },
               { q: 'Нужно ли менять нашу 1С или Excel?', a: 'Нет. Hub подключается к вашему текущему учёту: данные забираем из Excel и 1С, результат показываем в единой панели. Менять привычные системы не придётся.' },
               { q: 'Как быстро вы запускаетесь?', a: 'Аудит — 3–5 дней, пилот — 2–4 недели, полное внедрение — 2–6 недель в зависимости от числа модулей и интеграций.' },
               { q: 'Как устроен доступ?', a: 'Hub — облачный сервис по подписке. Вы регистрируетесь, получаете личный кабинет и работаете из браузера с любого устройства. Доступы и подписку управляем мы — вам не нужен ни свой сервер, ни IT-специалист.' },
@@ -293,8 +293,8 @@ export default function Home() {
         <Decor variant="gray" position="bottom-left" />
         <div className="container mx-auto max-w-md relative z-10">
           <div className="text-center mb-12 scroll-reveal">
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">Связаться</h2>
-            <p className="text-gray-500 text-lg">Ответим в течение часа</p>
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">Первый шаг — 2 минуты</h2>
+            <p className="text-gray-500 text-lg max-w-lg mx-auto">Каждая неделя без данных — деньги, которые не вернуть. Оставьте заявку: разберём вашу ситуацию и покажем, как закрыть главную дыру в экономике. Ответим в течение часа.</p>
           </div>
           <div className="card-dark p-10 scroll-reveal delay-1">
             <EmailForm source="general" title="" description="" buttonText="Отправить" />
