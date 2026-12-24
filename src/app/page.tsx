@@ -47,21 +47,23 @@ export default function Home() {
         <HeroBlobs />
         <div className="container mx-auto max-w-6xl relative z-10">
           <div className="text-center">
-            <p className="text-sm text-gray-500 mb-8 tracking-widest uppercase animate-fade-up">
-              ИИ-платформа для бизнеса
+            <p className="text-sm text-ORANGE-500 mb-8 tracking-widest uppercase animate-fade-up font-bold">
+              Видно каждую утечку денег
             </p>
             <HeroTitle segments={[{ text: 'AIzi' }]} className="text-6xl md:text-8xl lg:text-9xl font-bold tracking-tighter leading-none mb-8" ariaLabel="AIzi" start={0.15} step={0.09} />
-            <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-12 leading-relaxed animate-fade-up delay-2">
-              Готовые B2B-решения для автоматизации процессов.
-              <br />
-              Практическое обучение работе с искусственным интеллектом.
+            <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-4 leading-relaxed animate-fade-up delay-2">
+              Рентген вашего бизнеса: три модуля — <span className="text-white">затраты, прибыль, аренда</span> — показывают,
+              где компания теряет деньги. А ИИ-агенты сами находят отклонения и готовят решения.
+            </p>
+            <p className="text-base text-gray-500 max-w-2xl mx-auto mb-12 animate-fade-up delay-2">
+              Не проект на полгода, а подписка: доступ за 1 день. Пилот — 30 дней бесплатно.
             </p>
             <div className="flex flex-wrap justify-center gap-4 animate-fade-up delay-3">
-              <Link href="/hub" className="btn-primary inline-flex items-center gap-2 text-sm font-medium px-8 py-4">
-                AIzi Hub
+              <Link href="/demos/cost.html" className="btn-primary inline-flex items-center gap-2 text-sm font-medium px-8 py-4">
+                Потрогать демо
               </Link>
-              <Link href="/lab" className="btn-primary inline-flex items-center gap-2 text-sm font-medium px-8 py-4">
-                AIzi Lab
+              <Link href="/#contact" className="inline-flex items-center gap-2 border border-white/20 text-white text-sm font-medium px-8 py-4 rounded-full hover:bg-white/10 transition-all">
+                Обсудить внедрение
               </Link>
             </div>
           </div>
