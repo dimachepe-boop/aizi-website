@@ -7,6 +7,7 @@ import Decor from '@/components/Decor'
 import CountUp from '@/components/CountUp'
 import HeroBlobs from '@/components/HeroBlobs'
 import HeroTitle from '@/components/HeroTitle'
+import AuditButton from '@/components/AuditButton'
 
 export default function Home() {
   const onTilt = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -70,9 +71,7 @@ export default function Home() {
               Найдём, где бизнес теряет деньги. Покажем, что можно улучшить. Поможем внедрить решение.
             </p>
             <div className="flex flex-wrap justify-center gap-4 animate-fade-up delay-4">
-              <Link href="/#contact" className="inline-flex items-center gap-2 bg-ORANGE-500 text-white text-sm font-semibold px-8 py-4 rounded-full hover:bg-ORANGE-600 transition-all">
-                Получить аудит бизнеса
-              </Link>
+              <AuditButton />
               <Link href="/demos/cost.html" className="inline-flex items-center gap-2 border border-white/20 text-white text-sm font-medium px-8 py-4 rounded-full hover:bg-white/10 transition-all">
                 Посмотреть демо
               </Link>
