@@ -249,14 +249,14 @@ export default function HubPage() {
             <div className="text-xs font-bold tracking-widest uppercase mb-4" style={{color: '#FF6B4A'}}>Ранний доступ</div>
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Станьте пилотным клиентом</h2>
             <p className="text-gray-400 mb-8 max-w-2xl leading-relaxed">
-              Ищем 3 компании для пилотного внедрения. Условия: запускаем один модуль бесплатно на месяц,
+              Ищем 3 компании для пилотного внедрения. Условия: запускаем один модуль на бесплатном демо-периоде,
               вместе доводим его под ваши процессы, вы получаете рабочую систему и персональные условия навсегда —
-              мы получаем кейс с реальными цифрами. Мест мало, берём по одной компании из каждой ниши.
+              мы получаем кейс с реальными цифрами. Длительность определим в диалоге. Мест мало, берём по одной компании из каждой ниши.
             </p>
             <div className="grid grid-cols-3 gap-4 mb-10">
               <div className="text-center">
                 <div className="text-3xl font-bold text-white">1</div>
-                <div className="text-xs text-gray-500 mt-1">модуль бесплатно</div>
+                <div className="text-xs text-gray-500 mt-1">бесплатный демо-период</div>
               </div>
               <div className="text-center">
                 <div className="text-3xl font-bold text-white">30</div>
