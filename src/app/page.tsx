@@ -47,23 +47,34 @@ export default function Home() {
         <HeroBlobs />
         <div className="container mx-auto max-w-6xl relative z-10">
           <div className="text-center">
-            <p className="text-sm text-ORANGE-500 mb-8 tracking-widest uppercase animate-fade-up font-bold">
-              Видно каждую утечку денег
+            <HeroTitle segments={[{ text: 'AIzi' }]} className="text-5xl md:text-7xl font-bold tracking-tighter leading-none mb-6" ariaLabel="AIzi" start={0.15} step={0.09} />
+            <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white max-w-4xl mx-auto mb-6 animate-fade-up delay-1">
+              Управляйте бизнесом на основе <span style={{color: "#FF6B4A"}}>данных</span>, а не предположений
+            </h2>
+            <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed animate-fade-up delay-2">
+              AIzi объединяет контроль затрат, анализ прибыли, управление командой
+              и автоматизацию процессов в единой цифровой платформе.
             </p>
-            <HeroTitle segments={[{ text: 'AIzi' }]} className="text-6xl md:text-8xl lg:text-9xl font-bold tracking-tighter leading-none mb-8" ariaLabel="AIzi" start={0.15} step={0.09} />
-            <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-4 leading-relaxed animate-fade-up delay-2">
-              Рентген вашего бизнеса: три модуля — <span className="text-white">затраты, прибыль, аренда</span> — показывают,
-              где компания теряет деньги. А ИИ-агенты сами находят отклонения и готовят решения.
-            </p>
-            <p className="text-base text-gray-500 max-w-2xl mx-auto mb-12 animate-fade-up delay-2">
-              Не проект на полгода, а подписка: доступ за 1 день. Пилот — 30 дней бесплатно.
-            </p>
-            <div className="flex flex-wrap justify-center gap-4 animate-fade-up delay-3">
-              <Link href="/demos/cost.html" className="btn-primary inline-flex items-center gap-2 text-sm font-medium px-8 py-4">
-                Потрогать демо
+            <div className="flex flex-wrap justify-center gap-4 mb-10 animate-fade-up delay-3">
+              <Link href="/hub" className="btn-primary inline-flex items-center gap-2 text-sm font-medium px-8 py-4">
+                AIzi Hub
               </Link>
-              <Link href="/#contact" className="inline-flex items-center gap-2 border border-white/20 text-white text-sm font-medium px-8 py-4 rounded-full hover:bg-white/10 transition-all">
-                Обсудить внедрение
+              <Link href="/lab" className="btn-primary inline-flex items-center gap-2 text-sm font-medium px-8 py-4">
+                AIzi Lab
+              </Link>
+              <Link href="/consulting" className="btn-primary inline-flex items-center gap-2 text-sm font-medium px-8 py-4">
+                AIzi Consulting
+              </Link>
+            </div>
+            <p className="text-base text-gray-500 max-w-2xl mx-auto mb-8 animate-fade-up delay-3">
+              Найдём, где бизнес теряет деньги. Покажем, что можно улучшить. Поможем внедрить решение.
+            </p>
+            <div className="flex flex-wrap justify-center gap-4 animate-fade-up delay-4">
+              <Link href="/#contact" className="inline-flex items-center gap-2 bg-ORANGE-500 text-white text-sm font-semibold px-8 py-4 rounded-full hover:bg-ORANGE-600 transition-all">
+                Получить аудит бизнеса
+              </Link>
+              <Link href="/demos/cost.html" className="inline-flex items-center gap-2 border border-white/20 text-white text-sm font-medium px-8 py-4 rounded-full hover:bg-white/10 transition-all">
+                Посмотреть демо
               </Link>
             </div>
           </div>
