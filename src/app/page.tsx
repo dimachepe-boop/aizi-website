@@ -43,18 +43,31 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       {/* Hero — тёмный */}
-      <section className="section-dark min-h-screen flex items-center justify-center px-6 relative overflow-hidden">
+      <section className="section-dark min-h-screen flex items-center justify-center px-6 pt-28 pb-16 relative overflow-hidden">
         <Decor variant="white" />
         <HeroBlobs />
         <div className="container mx-auto max-w-6xl relative z-10">
           <div className="text-center">
             <HeroTitle segments={[{ text: 'AIzi' }]} className="text-5xl md:text-7xl font-bold tracking-tighter leading-none mb-6" ariaLabel="AIzi" start={0.15} step={0.09} />
-            <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white max-w-4xl mx-auto mb-6 animate-fade-up delay-1">
+            <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white max-w-4xl mx-auto mb-8 animate-fade-up delay-1">
               Управляйте бизнесом на основе <span style={{color: "#FF6B4A"}}>данных</span>, а не предположений
             </h2>
-            <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed animate-fade-up delay-2">
-              AIzi объединяет контроль затрат, анализ прибыли, управление командой
-              и автоматизацию процессов в единой цифровой платформе.
+            <div className="max-w-2xl mx-auto mb-6 space-y-3 text-left animate-fade-up delay-2">
+              <p className="flex gap-3 text-lg text-gray-300">
+                <span className="text-ORANGE-500 font-bold shrink-0">→</span>
+                <span>Затраты, прибыль и аренда — в одном окне: видно, <span className="text-white">где бизнес теряет деньги каждый месяц</span></span>
+              </p>
+              <p className="flex gap-3 text-lg text-gray-300">
+                <span className="text-ORANGE-500 font-bold shrink-0">→</span>
+                <span>ИИ-агенты сами находят отклонения и готовят решения — <span className="text-white">вы управляете, а не собираете таблицы</span></span>
+              </p>
+              <p className="flex gap-3 text-lg text-gray-300">
+                <span className="text-ORANGE-500 font-bold shrink-0">→</span>
+                <span>Доступ за 1 день, пилот — <span className="text-white">30 дней бесплатно</span>. Без внедрения на полгода</span>
+              </p>
+            </div>
+            <p className="text-sm text-gray-500 max-w-2xl mx-auto mb-10 animate-fade-up delay-2">
+              Для розницы, e-commerce и компаний услуг — от 5 сотрудников.
             </p>
             <div className="flex flex-wrap justify-center gap-4 mb-10 animate-fade-up delay-3">
               <Link href="/hub" className="btn-primary inline-flex items-center gap-2 text-sm font-medium px-8 py-4">
