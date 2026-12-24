@@ -495,7 +495,7 @@ export function RolePage({ role }: { role: RoleDetail }) {
           Хотите такого агента для {role.name.toLowerCase()}?
         </h2>
         <p className="text-gray-400 mb-8 max-w-xl mx-auto">
-          Запустим пилот за 30 дней: один процесс, реальные данные, измеримый эффект
+          Запустим пилот на бесплатном демо-периоде: один процесс, реальные данные, измеримый эффект
         </p>
         <Link
           href="/#contact"
