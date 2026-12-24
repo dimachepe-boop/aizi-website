@@ -2,6 +2,7 @@ import Link from 'next/link'
 import HeroBlobs from '@/components/HeroBlobs'
 import HeroTitle from '@/components/HeroTitle'
 import RevealInit from '@/components/RevealInit'
+import AuditButton from '@/components/AuditButton'
 
 const DIRECTIONS = [
   {
@@ -50,9 +51,7 @@ export default function ConsultingPage() {
             от ИИ-агентов для отделов до обучения команды.
           </p>
           <div className="flex flex-wrap justify-center gap-4 animate-fade-up delay-3">
-            <Link href="/#contact" className="inline-flex items-center gap-2 bg-ORANGE-500 text-white text-sm font-semibold px-8 py-4 rounded-full hover:bg-ORANGE-600 transition-all">
-              Получить аудит бизнеса
-            </Link>
+<AuditButton />
             <Link href="/agents" className="inline-flex items-center gap-2 border border-white/20 text-white text-sm font-medium px-8 py-4 rounded-full hover:bg-white/10 transition-all">
               Смотреть агентов
             </Link>
@@ -124,9 +123,7 @@ export default function ConsultingPage() {
         <p className="text-gray-400 mb-8 max-w-xl mx-auto">
           Начните с аудита: покажем, где теряются деньги, и предложим план. Это бесплатно и ни к чему не обязывает.
         </p>
-        <Link href="/#contact" className="inline-flex items-center gap-2 bg-ORANGE-500 text-white text-sm font-semibold px-8 py-4 rounded-full hover:bg-ORANGE-600 transition-all">
-          Получить аудит бизнеса
-        </Link>
+<AuditButton />
       </section>
     </div>
   )
