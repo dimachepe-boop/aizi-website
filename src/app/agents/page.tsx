@@ -162,7 +162,7 @@ export default function AgentsPage() {
                 <div className="flex items-center justify-between pt-4 border-t border-gray-100">
                   <span className="flex items-center gap-2 text-sm text-ORANGE-600 font-medium">
                     <span className="w-2 h-2 bg-ORANGE-500 rounded-full animate-pulse"></span>
-                    Пилот — 30 дней
+                    Бесплатный демо-период
                   </span>
                   <span className="inline-flex items-center gap-2 bg-ORANGE-500 text-white text-sm font-medium px-5 py-2.5 rounded-full group-hover:bg-ORANGE-600 transition-all">
                     Подробнее →
