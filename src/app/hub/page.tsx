@@ -52,7 +52,7 @@ export default function HubPage() {
   return (
     <div className="min-h-screen">
       {/* Hero — тёмный с декором */}
-      <section className="section-dark py-32 px-6 relative overflow-hidden">
+      <section className="section-dark pt-28 pb-10 px-6 relative overflow-hidden">
         <Decor variant="white" />
         <HeroBlobs />
         <div className="container mx-auto max-w-6xl relative z-10 text-center">
@@ -68,7 +68,7 @@ export default function HubPage() {
 
 
       {/* Модули — тёмная секция */}
-      <section className="section-dark py-32 px-6 relative overflow-hidden">
+      <section className="section-dark pt-10 pb-28 px-6 relative overflow-hidden">
         <Decor variant="gray" position="top-right" />
         <div className="container mx-auto max-w-6xl relative z-10">
           <div className="text-center mb-16 scroll-reveal">
